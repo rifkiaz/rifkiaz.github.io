@@ -2,7 +2,7 @@
 title: "The Current Beyblade X Meta"
 description: "The combos, blades, ratchets, and bits winning Beyblade X tournaments right now, updated regularly from tournament data."
 date: 2026-10-12
-lastmod: 2026-11-15
+lastmod: 2026-12-01
 url: "/en/hobi/beyblade-x-meta/"
 categories: ["hobby"]
 tags: ["beyblade x"]
@@ -11,18 +11,18 @@ TocOpen: false
 ShowPostNavLinks: false
 ---
 
-> **Last updated: November 15, 2026.** Data comes from tournament results up to November 10, 2026. The Beyblade X meta moves fast with every new release, so treat this page as a snapshot of right now, not a fixed rulebook.
+> **Last updated: December 1, 2026.** Data comes from tournament results up to November 29, 2026. The Beyblade X meta moves fast with every new release, so treat this page as a snapshot of right now, not a fixed rulebook.
 
 ## The short version
 
 If you just want the gist:
 
-- **Shark Scale** and **Wizard Rod** are still sharing the top spot. In the winning decks from November 4 to 10, Shark Scale showed up 25 times and Wizard Rod 17 times. The single combo that wins most is still **Wizard Rod 1-60 Hexa**.
-- Shark Scale is changing its style: this week its most frequent winning combo is **3-60 Narrow**, not 1-70 Low Rush. On BEYWATCH.GG, **7-60 Rush** and 3-60 Narrow have the highest win rates in tier X.
-- **Aero Pegasus** is getting stronger in third place. BEYWATCH.GG's tier X now holds only Shark Scale and Aero Pegasus, so attack types are still king.
-- The most popular ratchet is **1-60**, followed by **9-60** and **3-60**.
-- The bits that show up most in winning decks: **Narrow** (on the rise), **Free Ball**, **Hexa**, **Low Rush**, and **Rush**.
-- On the rise: **Knight Shield** (up 8 places, mostly with 9-60 Free Ball) and newcomer **Dran Sword**.
+- **Shark Scale** and **Wizard Rod** are still sharing the top spot. In the winning decks from November 22 to 28, Shark Scale showed up 15 times and Wizard Rod 13 times. The single combo that won most across November is still **Wizard Rod 1-60 Hexa** (41 times).
+- Shark Scale now wins most often with **3-60 Narrow** (25 times in November), far ahead of 1-70 Low Rush. On BEYWATCH.GG, 1-70 Low Rush has even dropped from tier X to tier S.
+- **Glory Valkyrie** moved up to third this week (9 times), and Glory Valkyrie Rush is now in BEYWATCH.GG's tier X. Glory Valkyrie Kick has also entered the top 10 winning combos of the last 6 months.
+- The most popular ratchet this week is **1-60**, followed by **3-60** and **9-60**.
+- The bits that showed up most in this week's winning decks: **Narrow**, then **Kick**, **Low Rush**, **Rush**, and **Free Ball**.
+- On the rise: **Hover Wyvern** (up 5 places) and **Cobalt Dragoon** (up 4).
 
 ## How to read a combo name
 
@@ -54,13 +54,13 @@ Each combo is shown part by part: blade, ratchet, then bit. When there are two r
 
 {{< beyblade-combo "blade-wizard-rod" "ratchet-1-60" "bit-hexa" >}}
 
-The combo with the most volume: over 3,000 top cuts and about 27% of all wins in the BEYWATCH.GG data. Burst-resistant and spins for ages.
+The combo with the most volume: over 3,000 top cuts and about 27.5% of all wins in the BEYWATCH.GG data. Burst-resistant and spins for ages.
 
 ### Shark Scale 1-70 Low Rush
 
 {{< beyblade-combo "blade-shark-scale" "ratchet-1-70" "bit-low-rush" >}}
 
-The most feared pick against stamina types. Lately the **3-60 Narrow** variant actually wins more often, and together with **7-60 Rush** it has the highest win rate in BEYWATCH.GG's tier X.
+The most feared pick against stamina types, but it's now being outshone by its own variants: **3-60 Narrow** wins far more often, and **7-60 Rush** has the highest win rate (about 53%) on BEYWATCH.GG. The 1-70 Low Rush combo itself has dropped to tier S.
 
 ### Aero Pegasus 1-60 / 3-60 Rush
 
@@ -92,30 +92,30 @@ It attacks with grinding contact. Some older data uses 9-60 Kick, while 2026 dat
 
 A taller Wizard Rod variant that still wins often.
 
-Rising fast: **Knight Shield 9-60 Free Ball** was in 6 winning decks from November 4 to 10 (two of them at the Ai no Athlete Cup in Japan), **Glory Valkyrie** keeps winning with Kick or Rush, and **Scorpio Spear 9-60 Free Ball** made BEYWATCH.GG's tier S.
+Rising fast: **Glory Valkyrie Kick** is now the third most frequent winning combo in November (20 times), and its Rush version made BEYWATCH.GG's tier X. **Knight Shield** is also showing up more, usually with 1-60 or 9-60 Free Ball.
 
 Tournament results from late August to early September 2026 show the same pattern: Shark Scale 7-60 Rush, Shark Scale 1-50 Low Rush, Wizard Rod 7-60 Narrow, Aero Pegasus 1-60 Rush, and Phoenix Wing 3-60 Rush all won at different events.
 
 ## Trends from the past week
 
-The blades that showed up most in first-place decks during the latest week with complete data (November 4 to 10), with how their rank moved compared to the week before (October 28 to November 3). The bar shows how many times the blade was in a winning deck, and under each blade name is the combo that won most often with it. The list goes all the way to the last place, 10 blades per page, and blades with the same count are sorted alphabetically. Glory Valkyrie, Bullet Griffon, Hells Nether, and Valor Bison don't use a separate ratchet, which is why their combos are just a bit name.
+The blades that showed up most in first-place decks during the latest week with complete data (November 22 to 28), with how their rank moved compared to the week before (November 15 to 21). The bar shows how many times the blade was in a winning deck, and under each blade name is the combo that won most often with it (on a tie, the one that won most over 6 months). The list goes all the way to the last place, 10 blades per page, and blades with the same count are sorted alphabetically. Glory Valkyrie, Bullet Griffon, Hells Nether, and Cutter Shinobi don't use a separate ratchet, which is why their combos are just a bit name.
 
-Starting with this update, I count the data myself from the winning decks on BEYWATCH.GG. The BBXHub weekly ranking I used before now has wrong dates (January tournaments listed as November), so it can't be trusted for now.
+I count the data myself from the winning decks on BEYWATCH.GG. BBXHub's weekly ranking is still stuck on October 26 to November 2 and its contents look like January tournaments, so I'm not using it yet.
 
 {{< beyblade-tren >}}
 
-The sample is small, so moving up or down a few places doesn't necessarily mean much, especially for blades that only showed up once. What stays consistent week to week is Shark Scale, Wizard Rod, and Aero Pegasus.
+This week had US Thanksgiving, so there were fewer tournaments (22 events). The sample is small, so moving up or down a few places doesn't necessarily mean much, especially for blades that only showed up once. What stays consistent week to week is Shark Scale and Wizard Rod.
 
 ## Winning decks from the last 6 months
 
-Every first-place deck from tournaments recorded on BEYWATCH.GG from May 15 to November 14, 2026. The monthly boxes show the combo that appeared most in that month's winning decks. Below them are the combos and blades that won most over the 6 months, then the full list of winning decks. You can pick a month, and the list shows 10 tournaments per page, newest first.
+Every first-place deck from tournaments recorded on BEYWATCH.GG from June 1 to November 28, 2026. The monthly boxes show the combo that appeared most in that month's winning decks. Below them are the combos and blades that won most over the 6 months, then the full list of winning decks. You can pick a month, and the list shows 10 tournaments per page, newest first.
 
 {{< beyblade-juara >}}
 
 A few notes so you don't misread it:
 
 - Some tournaments use special formats (teams, Limited, CX only, or just-for-fun themes), so the number of combos per deck can be more or less than three.
-- May only covers half a month (from May 15), and November still has little data because results usually reach BEYWATCH.GG a few weeks after the event.
+- Late November still has little data because results usually reach BEYWATCH.GG a few days to a few weeks after the event.
 - Tournaments that didn't list their winning deck aren't included.
 
 ## Favorite combos for each blade
@@ -128,15 +128,15 @@ Blades with an integrated ratchet, like Glory Valkyrie and Bullet Griffon, have 
 
 ## Most used parts
 
-**Blades**: Shark Scale, Wizard Rod, Aero Pegasus, Glory Valkyrie, Cobalt Dragoon, plus the rising Knight Shield and Sieg Superion. Meteor Dragoon and Hover Wyvern are still strong over 6 months, but each only won once this week.
+**Blades**: Shark Scale, Wizard Rod, Aero Pegasus, Glory Valkyrie, Cobalt Dragoon, then Sieg Superion, Hells Nether, and Knight Shield, which showed up more in November. Meteor Dragoon and Hover Wyvern are still strong over 6 months.
 
-**Ratchets**: 1-60 far ahead, then 9-60, 3-60, 7-60, 1-70, and 9-70.
+**Ratchets**: 1-60 far ahead, then 9-60, 3-60, 1-50, 7-60, and 1-70 (6-month count). In November, 3-60 climbed thanks to Shark Scale 3-60 Narrow.
 
-**Bits**: Narrow, Free Ball, Hexa, Low Rush, and Rush. Below those are Kick, Elevate, Level, Jolt, and Ball.
+**Bits**: Narrow, Rush, Hexa, Free Ball, and Low Rush (November count). Below those are Kick, Elevate, Level, Jolt, and Ball.
 
 ## Custom Line (CX)
 
-Custom Line parts like the **Emperor** and **Cerberus** Lock Chips, the **Blast** and **Flame** Over Blades, and the **Heavy** and **Wheel** Assist Blades are starting to show up among the winners. In late October, **Blast** (Emperor Blast Heavy 9-60 Kick) briefly sat in BEYWATCH.GG's tier X, but as of November 10 none of its top 15 combos are CX. In the winning decks from November 4 to 10, CX still shows up one at a time: Emperor Delta Peak Heavy 9-60 Free Ball, Emperor Tread Flow Heavy 1-70 Kick, Bahamut Blitz Break Heavy 1-50 Low Rush, and Brachio Blast Wheel 9-60 Taper. So CX is still a supporting pick and hasn't pushed out BX and UX blades. If you want to start collecting CX, Emperor with Heavy is still the one that shows up most.
+Custom Line parts like the **Emperor** and **Cerberus** Lock Chips, the **Blast** and **Flame** Over Blades, and the **Heavy** and **Wheel** Assist Blades are starting to show up among the winners. In late October, **Blast** (Emperor Blast Heavy 9-60 Kick) briefly sat in BEYWATCH.GG's tier X, but since mid-November none of its top 15 combos are CX. In the winning decks from the second half of November, CX only showed up a few times, such as Pegasus Blast Heavy 9-60 Free Ball and Emperor Delta Peak Heavy 9-60 Narrow. So CX is still a supporting pick and hasn't pushed out BX and UX blades. If you want to start collecting CX, Emperor with Heavy is still the one that shows up most.
 
 ## Building a deck
 
@@ -156,8 +156,8 @@ This is just a starting point. Stadium condition, your launch style, and your lo
 
 ## Sources
 
-- [BEYWATCH.GG: Best Beyblade X Combos](https://beywatch.gg/combos), tournament top cut stats up to November 10, 2026
-- [BEYWATCH.GG: Tournaments](https://beywatch.gg/tournaments), tournament winning decks from May 15 to November 14, 2026, including the November 4 to 10 weekly trend
+- [BEYWATCH.GG: Best Beyblade X Combos](https://beywatch.gg/combos), tournament top cut stats up to November 29, 2026
+- [BEYWATCH.GG: Tournaments](https://beywatch.gg/tournaments), tournament winning decks from June 1 to November 28, 2026, including the November 22 to 28 weekly trend
 - [BBXHub: Meta Tier List & Best Combos](https://bbxhub.net/), used up to the November 1, 2026 update
 - [BeyX Hub: Best Beyblade X Combos 2026](https://beyxhub.org/en/guide/best-beyblade-x-combos-2026), June 2026 meta guide
 - [beybladewiki.com: Tournament Results](https://beybladewiki.com/competitive/results), latest tournament podiums
