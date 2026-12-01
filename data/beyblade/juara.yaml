@@ -1,325 +1,321 @@
 # Deck juara 6 bulan terakhir di /hobi/beyblade-x-meta/ (shortcode beyblade-juara).
 # Dibuat oleh gen-juara.py dari daftar turnamen BEYWATCH.GG; jangan edit manual.
-periode: "15 Mei 2026 – 14 November 2026"
-turnamen: 1096
-dengan_deck: 1052
+periode: "1 Juni 2026 – 28 November 2026"
+turnamen: 1017
+dengan_deck: 972
 sumber: { nama: BEYWATCH.GG, url: https://beywatch.gg/tournaments }
 combo_teratas:
-  - { nama: "Wizard Rod", combo: "1-60 Hexa", pakai: 355 }
-  - { nama: "Shark Scale", combo: "1-70 Low Rush", pakai: 126 }
-  - { nama: "Wizard Rod", combo: "1-60 Free Ball", pakai: 89 }
-  - { nama: "Cobalt Dragoon", combo: "9-60 Elevate", pakai: 88 }
-  - { nama: "Aero Pegasus", combo: "1-50 Rush", pakai: 71 }
-  - { nama: "Aero Pegasus", combo: "1-60 Rush", pakai: 70 }
-  - { nama: "Cobalt Dragoon", combo: "5-60 Elevate", pakai: 65 }
-  - { nama: "Meteor Dragoon", combo: "7-60 Level", pakai: 61 }
-  - { nama: "Silver Wolf", combo: "9-60 Free Ball", pakai: 58 }
-  - { nama: "Shark Scale", combo: "9-60 Free Ball", pakai: 57 }
+  - { nama: "Wizard Rod", combo: "1-60 Hexa", pakai: 329 }
+  - { nama: "Shark Scale", combo: "1-70 Low Rush", pakai: 104 }
+  - { nama: "Wizard Rod", combo: "1-60 Free Ball", pakai: 90 }
+  - { nama: "Cobalt Dragoon", combo: "9-60 Elevate", pakai: 89 }
+  - { nama: "Aero Pegasus", combo: "1-50 Rush", pakai: 68 }
+  - { nama: "Meteor Dragoon", combo: "7-60 Level", pakai: 60 }
+  - { nama: "Aero Pegasus", combo: "1-60 Rush", pakai: 58 }
+  - { nama: "Cobalt Dragoon", combo: "5-60 Elevate", pakai: 55 }
+  - { nama: "Silver Wolf", combo: "9-60 Free Ball", pakai: 52 }
+  - { nama: "Glory Valkyrie", combo: "Kick", pakai: 49 }
 blade_teratas:
-  - { nama: "Shark Scale", pakai: 707 }
-  - { nama: "Wizard Rod", pakai: 645 }
-  - { nama: "Aero Pegasus", pakai: 336 }
-  - { nama: "Cobalt Dragoon", pakai: 180 }
-  - { nama: "Meteor Dragoon", pakai: 146 }
-  - { nama: "Hover Wyvern", pakai: 129 }
-  - { nama: "Silver Wolf", pakai: 128 }
-  - { nama: "Dran Strike", pakai: 110 }
-  - { nama: "Glory Valkyrie", pakai: 104 }
-  - { nama: "Phoenix Wing", pakai: 94 }
+  - { nama: "Shark Scale", pakai: 662 }
+  - { nama: "Wizard Rod", pakai: 603 }
+  - { nama: "Aero Pegasus", pakai: 289 }
+  - { nama: "Cobalt Dragoon", pakai: 169 }
+  - { nama: "Meteor Dragoon", pakai: 134 }
+  - { nama: "Glory Valkyrie", pakai: 129 }
+  - { nama: "Hover Wyvern", pakai: 115 }
+  - { nama: "Silver Wolf", pakai: 114 }
+  - { nama: "Dran Strike", pakai: 107 }
+  - { nama: "Phoenix Wing", pakai: 79 }
 bulan:
-  - { id: "2026-11", nama: "November 2026", event: 47, top: { nama: "Wizard Rod", combo: "1-60 Hexa", pakai: 16 } }
+  - { id: "2026-11", nama: "November 2026", event: 124, top: { nama: "Wizard Rod", combo: "1-60 Hexa", pakai: 41 } }
   - { id: "2026-10", nama: "Oktober 2026", event: 122, top: { nama: "Wizard Rod", combo: "1-60 Hexa", pakai: 43 } }
   - { id: "2026-09", nama: "September 2026", event: 114, top: { nama: "Wizard Rod", combo: "1-60 Hexa", pakai: 34 } }
   - { id: "2026-08", nama: "Agustus 2026", event: 210, top: { nama: "Wizard Rod", combo: "1-60 Hexa", pakai: 72 } }
   - { id: "2026-07", nama: "Juli 2026", event: 171, top: { nama: "Wizard Rod", combo: "1-60 Hexa", pakai: 54 } }
   - { id: "2026-06", nama: "Juni 2026", event: 231, top: { nama: "Wizard Rod", combo: "1-60 Hexa", pakai: 85 } }
-  - { id: "2026-05", nama: "Mei 2026", event: 157, top: { nama: "Wizard Rod", combo: "1-60 Hexa", pakai: 51 } }
 per_blade:
   - nama: "Shark Scale"
-    deck: 707
-    combo_total: 729
-    variasi: 104
+    deck: 662
+    combo_total: 680
+    variasi: 96
     combo:
-      - { combo: "1-70 Low Rush", pakai: 126 }
-      - { combo: "9-60 Free Ball", pakai: 57 }
-      - { combo: "1-60 Low Rush", pakai: 39 }
-      - { combo: "3-60 Low Rush", pakai: 35 }
-      - { combo: "3-60 Free Ball", pakai: 32 }
-      - { combo: "3-60 Narrow", pakai: 29 }
-      - { combo: "1-60 Rush", pakai: 27 }
-      - { combo: "1-50 Low Rush", pakai: 24 }
-      - { combo: "7-60 Rush", pakai: 23 }
-      - { combo: "3-60 Rush", pakai: 23 }
-  - nama: "Wizard Rod"
-    deck: 645
-    combo_total: 661
-    variasi: 54
-    combo:
-      - { combo: "1-60 Hexa", pakai: 355 }
-      - { combo: "1-60 Free Ball", pakai: 89 }
-      - { combo: "6-60 Hexa", pakai: 33 }
-      - { combo: "9-60 Free Ball", pakai: 31 }
-      - { combo: "1-60 Narrow", pakai: 22 }
-      - { combo: "9-60 Ball", pakai: 11 }
-      - { combo: "9-60 Hexa", pakai: 9 }
-      - { combo: "9-60 Narrow", pakai: 8 }
-      - { combo: "3-60 Ball", pakai: 7 }
-      - { combo: "1-60 Low Orb", pakai: 7 }
-  - nama: "Aero Pegasus"
-    deck: 336
-    combo_total: 348
-    variasi: 65
-    combo:
-      - { combo: "1-50 Rush", pakai: 71 }
-      - { combo: "1-60 Rush", pakai: 70 }
+      - { combo: "1-70 Low Rush", pakai: 104 }
+      - { combo: "9-60 Free Ball", pakai: 49 }
+      - { combo: "3-60 Narrow", pakai: 45 }
+      - { combo: "3-60 Low Rush", pakai: 38 }
+      - { combo: "1-60 Low Rush", pakai: 37 }
+      - { combo: "3-60 Free Ball", pakai: 31 }
+      - { combo: "9-60 Narrow", pakai: 24 }
       - { combo: "7-60 Rush", pakai: 24 }
-      - { combo: "1-50 Kick", pakai: 16 }
-      - { combo: "1-50 Low Rush", pakai: 15 }
-      - { combo: "1-60 Kick", pakai: 14 }
-      - { combo: "1-70 Rush", pakai: 14 }
-      - { combo: "3-60 Rush", pakai: 11 }
-      - { combo: "1-70 Low Rush", pakai: 8 }
-      - { combo: "1-80 Rush", pakai: 7 }
-  - nama: "Cobalt Dragoon"
-    deck: 180
-    combo_total: 182
-    variasi: 21
+      - { combo: "3-60 Rush", pakai: 23 }
+      - { combo: "1-50 Low Rush", pakai: 22 }
+  - nama: "Wizard Rod"
+    deck: 603
+    combo_total: 618
+    variasi: 49
     combo:
-      - { combo: "9-60 Elevate", pakai: 88 }
-      - { combo: "5-60 Elevate", pakai: 65 }
+      - { combo: "1-60 Hexa", pakai: 329 }
+      - { combo: "1-60 Free Ball", pakai: 90 }
+      - { combo: "9-60 Free Ball", pakai: 30 }
+      - { combo: "6-60 Hexa", pakai: 27 }
+      - { combo: "1-60 Narrow", pakai: 26 }
+      - { combo: "9-60 Narrow", pakai: 10 }
+      - { combo: "9-60 Ball", pakai: 10 }
+      - { combo: "1-60 Low Orb", pakai: 7 }
+      - { combo: "1-60 Ball", pakai: 6 }
+      - { combo: "1-70 Hexa", pakai: 6 }
+  - nama: "Aero Pegasus"
+    deck: 289
+    combo_total: 301
+    variasi: 59
+    combo:
+      - { combo: "1-50 Rush", pakai: 68 }
+      - { combo: "1-60 Rush", pakai: 58 }
+      - { combo: "7-60 Rush", pakai: 21 }
+      - { combo: "1-50 Low Rush", pakai: 13 }
+      - { combo: "1-50 Kick", pakai: 13 }
+      - { combo: "1-60 Kick", pakai: 12 }
+      - { combo: "1-70 Rush", pakai: 12 }
+      - { combo: "3-60 Rush", pakai: 10 }
+      - { combo: "9-60 Rush", pakai: 5 }
+      - { combo: "1-70 Low Rush", pakai: 5 }
+  - nama: "Cobalt Dragoon"
+    deck: 169
+    combo_total: 172
+    variasi: 19
+    combo:
+      - { combo: "9-60 Elevate", pakai: 89 }
+      - { combo: "5-60 Elevate", pakai: 55 }
       - { combo: "1-50 Elevate", pakai: 5 }
       - { combo: "5-50 Elevate", pakai: 4 }
+      - { combo: "9-70 Elevate", pakai: 3 }
       - { combo: "6-70 Elevate", pakai: 3 }
-      - { combo: "9-70 Elevate", pakai: 2 }
-      - { combo: "5-60 Level", pakai: 1 }
-      - { combo: "1-60 Elevate", pakai: 1 }
-      - { combo: "7-60 Low Rush", pakai: 1 }
-      - { combo: "3-60 Elevate", pakai: 1 }
+      - { combo: "5-60 Point", pakai: 1 }
+      - { combo: "9-60 Level", pakai: 1 }
+      - { combo: "5-50 Level", pakai: 1 }
+      - { combo: "5-70 Elevate", pakai: 1 }
   - nama: "Meteor Dragoon"
-    deck: 146
-    combo_total: 148
-    variasi: 23
+    deck: 134
+    combo_total: 136
+    variasi: 21
     combo:
-      - { combo: "7-60 Level", pakai: 61 }
-      - { combo: "9-60 Elevate", pakai: 30 }
-      - { combo: "7-70 Level", pakai: 29 }
+      - { combo: "7-60 Level", pakai: 60 }
+      - { combo: "9-60 Elevate", pakai: 28 }
+      - { combo: "7-70 Level", pakai: 24 }
       - { combo: "7-70 Elevate", pakai: 3 }
-      - { combo: "9-70 Elevate", pakai: 2 }
+      - { combo: "5-60 Level", pakai: 2 }
       - { combo: "0-60 Level", pakai: 2 }
       - { combo: "9-65 Elevate", pakai: 2 }
-      - { combo: "5-60 Elevate", pakai: 2 }
       - { combo: "7-60 Elevate", pakai: 2 }
-      - { combo: "1-70 Level", pakai: 2 }
-  - nama: "Hover Wyvern"
-    deck: 129
-    combo_total: 131
-    variasi: 37
-    combo:
-      - { combo: "9-60 Kick", pakai: 42 }
-      - { combo: "9-60 Rush", pakai: 15 }
-      - { combo: "9-60 Jolt", pakai: 10 }
-      - { combo: "1-60 Kick", pakai: 9 }
-      - { combo: "1-60 Rush", pakai: 7 }
-      - { combo: "1-50 Kick", pakai: 4 }
-      - { combo: "3-60 Kick", pakai: 3 }
-      - { combo: "9-60 Low Rush", pakai: 3 }
-      - { combo: "3-60 Low Rush", pakai: 3 }
-      - { combo: "9-70 Kick", pakai: 2 }
-  - nama: "Silver Wolf"
-    deck: 128
-    combo_total: 130
-    variasi: 26
-    combo:
-      - { combo: "9-60 Free Ball", pakai: 58 }
-      - { combo: "9-70 Free Ball", pakai: 13 }
-      - { combo: "9-60 Low Orb", pakai: 6 }
-      - { combo: "9-60 Ball", pakai: 6 }
-      - { combo: "9-60 Narrow", pakai: 5 }
-      - { combo: "9-60 Wedge", pakai: 4 }
-      - { combo: "9-60 Hexa", pakai: 4 }
-      - { combo: "9-70 Low Orb", pakai: 4 }
-      - { combo: "7-70 Hexa", pakai: 3 }
-      - { combo: "9-60 Orb", pakai: 3 }
-  - nama: "Dran Strike"
-    deck: 110
-    combo_total: 111
-    variasi: 55
-    combo:
-      - { combo: "9-60 Kick", pakai: 16 }
-      - { combo: "3-60 Kick", pakai: 7 }
-      - { combo: "7-60 Kick", pakai: 5 }
-      - { combo: "9-60 Rush", pakai: 4 }
-      - { combo: "3-60 Rush", pakai: 4 }
-      - { combo: "3-60 Low Rush", pakai: 4 }
-      - { combo: "3-70 Jolt", pakai: 3 }
-      - { combo: "5-50 Kick", pakai: 3 }
-      - { combo: "3-70 Rush", pakai: 3 }
-      - { combo: "3-60 Level", pakai: 3 }
+      - { combo: "9-70 Elevate", pakai: 1 }
+      - { combo: "0-60 Free Flat", pakai: 1 }
   - nama: "Glory Valkyrie"
-    deck: 104
-    combo_total: 111
-    variasi: 20
+    deck: 129
+    combo_total: 138
+    variasi: 21
     combo:
-      - { combo: "Kick", pakai: 34 }
-      - { combo: "Rush", pakai: 24 }
-      - { combo: "Low Rush", pakai: 13 }
-      - { combo: "Level", pakai: 8 }
+      - { combo: "Kick", pakai: 49 }
+      - { combo: "Rush", pakai: 29 }
+      - { combo: "Low Rush", pakai: 16 }
+      - { combo: "Level", pakai: 9 }
+      - { combo: "Free Flat", pakai: 5 }
       - { combo: "Taper", pakai: 5 }
       - { combo: "Elevate", pakai: 3 }
       - { combo: "Narrow", pakai: 3 }
-      - { combo: "Free Flat", pakai: 3 }
       - { combo: "Point", pakai: 3 }
       - { combo: "Jolt", pakai: 2 }
-  - nama: "Phoenix Wing"
-    deck: 94
-    combo_total: 95
-    variasi: 32
+  - nama: "Hover Wyvern"
+    deck: 115
+    combo_total: 116
+    variasi: 35
     combo:
-      - { combo: "3-60 Rush", pakai: 17 }
-      - { combo: "7-60 Rush", pakai: 9 }
-      - { combo: "1-60 Low Rush", pakai: 8 }
-      - { combo: "1-50 Rush", pakai: 8 }
-      - { combo: "3-60 Low Rush", pakai: 7 }
+      - { combo: "9-60 Kick", pakai: 38 }
+      - { combo: "9-60 Rush", pakai: 12 }
+      - { combo: "9-60 Jolt", pakai: 8 }
       - { combo: "1-60 Rush", pakai: 6 }
+      - { combo: "1-60 Kick", pakai: 6 }
+      - { combo: "1-50 Kick", pakai: 4 }
+      - { combo: "3-60 Rush", pakai: 3 }
+      - { combo: "3-60 Kick", pakai: 3 }
+      - { combo: "9-60 Low Rush", pakai: 3 }
+      - { combo: "3-60 Low Rush", pakai: 3 }
+  - nama: "Silver Wolf"
+    deck: 114
+    combo_total: 115
+    variasi: 22
+    combo:
+      - { combo: "9-60 Free Ball", pakai: 52 }
+      - { combo: "9-70 Free Ball", pakai: 13 }
+      - { combo: "9-60 Low Orb", pakai: 6 }
+      - { combo: "9-60 Wedge", pakai: 5 }
+      - { combo: "9-60 Narrow", pakai: 5 }
+      - { combo: "9-60 Ball", pakai: 5 }
+      - { combo: "9-60 Hexa", pakai: 4 }
+      - { combo: "9-70 Low Orb", pakai: 4 }
+      - { combo: "7-70 Hexa", pakai: 3 }
+      - { combo: "3-80 Free Ball", pakai: 3 }
+  - nama: "Dran Strike"
+    deck: 107
+    combo_total: 109
+    variasi: 53
+    combo:
+      - { combo: "9-60 Kick", pakai: 16 }
+      - { combo: "3-60 Kick", pakai: 7 }
+      - { combo: "3-60 Rush", pakai: 5 }
+      - { combo: "7-60 Kick", pakai: 5 }
+      - { combo: "3-70 Jolt", pakai: 4 }
       - { combo: "9-60 Rush", pakai: 4 }
+      - { combo: "3-60 Jolt", pakai: 3 }
+      - { combo: "5-50 Kick", pakai: 3 }
+      - { combo: "3-70 Rush", pakai: 3 }
+      - { combo: "3-60 Low Rush", pakai: 3 }
+  - nama: "Phoenix Wing"
+    deck: 79
+    combo_total: 80
+    variasi: 29
+    combo:
+      - { combo: "3-60 Rush", pakai: 13 }
+      - { combo: "1-50 Rush", pakai: 9 }
+      - { combo: "1-60 Low Rush", pakai: 9 }
+      - { combo: "7-60 Rush", pakai: 8 }
+      - { combo: "3-60 Low Rush", pakai: 4 }
+      - { combo: "1-60 Rush", pakai: 4 }
       - { combo: "7-60 Level", pakai: 4 }
+      - { combo: "9-60 Rush", pakai: 2 }
       - { combo: "1-50 Low Rush", pakai: 2 }
       - { combo: "3-60 Level", pakai: 2 }
   - nama: "Bullet Griffon"
-    deck: 82
-    combo_total: 85
+    deck: 62
+    combo_total: 64
     variasi: 15
     combo:
-      - { combo: "Hexa", pakai: 29 }
-      - { combo: "Jolt", pakai: 15 }
-      - { combo: "Unite", pakai: 10 }
-      - { combo: "Level", pakai: 9 }
-      - { combo: "Merge", pakai: 8 }
+      - { combo: "Hexa", pakai: 15 }
+      - { combo: "Jolt", pakai: 14 }
+      - { combo: "Unite", pakai: 8 }
+      - { combo: "Level", pakai: 8 }
+      - { combo: "Merge", pakai: 5 }
       - { combo: "Kick", pakai: 3 }
-      - { combo: "Taper", pakai: 2 }
       - { combo: "Rubber Accel", pakai: 2 }
+      - { combo: "Taper", pakai: 2 }
       - { combo: "Rush", pakai: 1 }
       - { combo: "Zap", pakai: 1 }
-  - nama: "Golem Rock"
-    deck: 51
-    combo_total: 51
-    variasi: 32
-    combo:
-      - { combo: "9-60 Free Ball", pakai: 8 }
-      - { combo: "1-60 Under Needle", pakai: 5 }
-      - { combo: "9-60 Low Orb", pakai: 3 }
-      - { combo: "9-70 Ball", pakai: 2 }
-      - { combo: "3-60 Narrow", pakai: 2 }
-      - { combo: "1-60 Free Ball", pakai: 2 }
-      - { combo: "7-60 Hexa", pakai: 2 }
-      - { combo: "3-60 Free Ball", pakai: 2 }
-      - { combo: "9-60 Wedge", pakai: 2 }
-      - { combo: "7-60 Taper", pakai: 1 }
   - nama: "Hells Nether"
-    deck: 34
-    combo_total: 36
-    variasi: 10
+    deck: 43
+    combo_total: 46
+    variasi: 11
     combo:
+      - { combo: "Free Ball", pakai: 10 }
       - { combo: "Narrow", pakai: 8 }
-      - { combo: "Free Ball", pakai: 7 }
+      - { combo: "Kick", pakai: 6 }
+      - { combo: "Rush", pakai: 6 }
       - { combo: "Level", pakai: 4 }
-      - { combo: "Kick", pakai: 4 }
       - { combo: "Hexa", pakai: 3 }
-      - { combo: "Rush", pakai: 3 }
+      - { combo: "Wedge", pakai: 2 }
       - { combo: "Ball", pakai: 2 }
       - { combo: "Taper", pakai: 2 }
       - { combo: "Wall Ball", pakai: 2 }
-      - { combo: "Wedge", pakai: 1 }
+  - nama: "Sieg Superion"
+    deck: 42
+    combo_total: 44
+    variasi: 24
+    combo:
+      - { combo: "7-60 Hexa", pakai: 4 }
+      - { combo: "1-60 Hexa", pakai: 4 }
+      - { combo: "9-60 Kick", pakai: 3 }
+      - { combo: "9-60 Narrow", pakai: 3 }
+      - { combo: "7-60 Kick", pakai: 3 }
+      - { combo: "1-60 Rubber Accel", pakai: 2 }
+      - { combo: "7-70 Low Point", pakai: 2 }
+      - { combo: "7-60 Level", pakai: 2 }
+      - { combo: "1-60 Free Ball", pakai: 2 }
+      - { combo: "1-60 Kick", pakai: 2 }
+  - nama: "Golem Rock"
+    deck: 40
+    combo_total: 40
+    variasi: 26
+    combo:
+      - { combo: "9-60 Free Ball", pakai: 6 }
+      - { combo: "1-60 Under Needle", pakai: 3 }
+      - { combo: "1-50 Rush", pakai: 2 }
+      - { combo: "9-70 Ball", pakai: 2 }
+      - { combo: "3-60 Narrow", pakai: 2 }
+      - { combo: "1-60 Free Ball", pakai: 2 }
+      - { combo: "9-60 Low Orb", pakai: 2 }
+      - { combo: "7-60 Hexa", pakai: 2 }
+      - { combo: "3-60 Free Ball", pakai: 2 }
+      - { combo: "9-60 Orb", pakai: 1 }
   - nama: "Emperor Blast Heavy"
-    deck: 33
-    combo_total: 33
-    variasi: 25
+    deck: 31
+    combo_total: 31
+    variasi: 24
     combo:
       - { combo: "9-60 Kick", pakai: 4 }
       - { combo: "1-60 Kick", pakai: 3 }
       - { combo: "1-60 Rush", pakai: 2 }
       - { combo: "3-60 Rush", pakai: 2 }
-      - { combo: "7-60 Kick", pakai: 2 }
       - { combo: "9-60 Jolt", pakai: 1 }
       - { combo: "3-70 Low Rush", pakai: 1 }
       - { combo: "7-70 Low Rush", pakai: 1 }
       - { combo: "1-60 Point", pakai: 1 }
       - { combo: "5-50 Free Ball", pakai: 1 }
+      - { combo: "9-60 Rush", pakai: 1 }
   - nama: "Tyranno Beat"
-    deck: 29
-    combo_total: 32
-    variasi: 24
+    deck: 27
+    combo_total: 30
+    variasi: 23
     combo:
-      - { combo: "1-70 Kick", pakai: 4 }
+      - { combo: "1-70 Kick", pakai: 3 }
+      - { combo: "7-70 Rush", pakai: 2 }
       - { combo: "5-70 Point", pakai: 2 }
       - { combo: "7-70 Point", pakai: 2 }
       - { combo: "1-50 Rush", pakai: 2 }
       - { combo: "7-60 Point", pakai: 2 }
-      - { combo: "3-60 Low Rush", pakai: 2 }
       - { combo: "1-50 Zap", pakai: 1 }
       - { combo: "9-70 Kick", pakai: 1 }
       - { combo: "7-60 Unite", pakai: 1 }
       - { combo: "6-70 Hexa", pakai: 1 }
-  - nama: "Sieg Superion"
-    deck: 27
-    combo_total: 29
-    variasi: 20
-    combo:
-      - { combo: "1-60 Hexa", pakai: 3 }
-      - { combo: "7-60 Kick", pakai: 3 }
-      - { combo: "7-60 Hexa", pakai: 2 }
-      - { combo: "1-60 Kick", pakai: 2 }
-      - { combo: "1-50 Kick", pakai: 2 }
-      - { combo: "1-60 Level", pakai: 2 }
-      - { combo: "9-60 Taper", pakai: 2 }
-      - { combo: "7-60 Level", pakai: 1 }
-      - { combo: "7-70 Low Rush", pakai: 1 }
-      - { combo: "7-60 Low Rush", pakai: 1 }
   - nama: "Mummy Curse"
-    deck: 27
-    combo_total: 31
+    deck: 25
+    combo_total: 28
     variasi: 23
     combo:
-      - { combo: "9-60 Wedge", pakai: 3 }
-      - { combo: "1-60 Under Needle", pakai: 2 }
       - { combo: "3-60 Hexa", pakai: 2 }
       - { combo: "9-60 Hexa", pakai: 2 }
       - { combo: "9-60 Free Ball", pakai: 2 }
+      - { combo: "9-60 Wedge", pakai: 2 }
       - { combo: "1-60 Wedge", pakai: 2 }
-      - { combo: "7-60 Low Orb", pakai: 2 }
+      - { combo: "9-60 Kick", pakai: 1 }
+      - { combo: "1-50 Narrow", pakai: 1 }
+      - { combo: "1-60 Under Needle", pakai: 1 }
       - { combo: "7-60 Narrow", pakai: 1 }
       - { combo: "1-60 Rubber Accel", pakai: 1 }
-      - { combo: "1-60 Rush", pakai: 1 }
-  - nama: "Clock Mirage"
-    deck: 26
-    combo_total: 26
+  - nama: "Knight Shield"
+    deck: 20
+    combo_total: 21
     variasi: 10
     combo:
-      - { combo: "7-55 Low Orb", pakai: 9 }
-      - { combo: "4-55 Under Needle", pakai: 5 }
-      - { combo: "4-55 Free Ball", pakai: 2 }
-      - { combo: "7-55 Free Ball", pakai: 2 }
-      - { combo: "7-55 Under Needle", pakai: 2 }
-      - { combo: "4-55 Low Orb", pakai: 2 }
-      - { combo: "3-85 Under Needle", pakai: 1 }
-      - { combo: "9-65 Ball", pakai: 1 }
-      - { combo: "7-55 Elevate", pakai: 1 }
-      - { combo: "3-85 Disk Ball", pakai: 1 }
-  - nama: "Knight Shield"
-    deck: 17
-    combo_total: 19
-    variasi: 12
-    combo:
       - { combo: "9-60 Free Ball", pakai: 5 }
-      - { combo: "9-60 Narrow", pakai: 3 }
-      - { combo: "1-60 Free Ball", pakai: 2 }
-      - { combo: "1-60 Narrow", pakai: 1 }
+      - { combo: "1-60 Free Ball", pakai: 4 }
+      - { combo: "9-60 Narrow", pakai: 4 }
+      - { combo: "1-60 Narrow", pakai: 2 }
+      - { combo: "3-60 Narrow", pakai: 1 }
+      - { combo: "9-60 Low Orb", pakai: 1 }
       - { combo: "1-50 Point", pakai: 1 }
       - { combo: "7-60 Under Needle", pakai: 1 }
       - { combo: "9-60 Wedge", pakai: 1 }
       - { combo: "1-80 Wedge", pakai: 1 }
-      - { combo: "7-70 Hexa", pakai: 1 }
-      - { combo: "1-60 Under Needle", pakai: 1 }
+  - nama: "Clock Mirage"
+    deck: 20
+    combo_total: 20
+    variasi: 7
+    combo:
+      - { combo: "7-55 Low Orb", pakai: 9 }
+      - { combo: "4-55 Under Needle", pakai: 5 }
+      - { combo: "4-55 Free Ball", pakai: 2 }
+      - { combo: "3-85 Under Needle", pakai: 1 }
+      - { combo: "7-55 Free Ball", pakai: 1 }
+      - { combo: "9-65 Ball", pakai: 1 }
+      - { combo: "7-55 Under Needle", pakai: 1 }
   - nama: "Heavens Ring"
     deck: 16
     combo_total: 17
@@ -336,12 +332,12 @@ per_blade:
       - { combo: "9-60 Free Ball", pakai: 1 }
       - { combo: "3-60 Hexa", pakai: 1 }
   - nama: "Scorpio Spear"
-    deck: 16
-    combo_total: 17
+    deck: 14
+    combo_total: 15
     variasi: 10
     combo:
-      - { combo: "9-60 Free Ball", pakai: 5 }
-      - { combo: "9-60 Kick", pakai: 3 }
+      - { combo: "9-60 Free Ball", pakai: 4 }
+      - { combo: "9-60 Kick", pakai: 2 }
       - { combo: "9-70 Kick", pakai: 2 }
       - { combo: "7-60 Wall Wedge", pakai: 1 }
       - { combo: "3-60 Hexa", pakai: 1 }
@@ -350,34 +346,36 @@ per_blade:
       - { combo: "7-60 Elevate", pakai: 1 }
       - { combo: "5-60 Point", pakai: 1 }
       - { combo: "3-60 Low Orb", pakai: 1 }
-  - nama: "Unicorn Delta Peak Heavy"
-    deck: 16
-    combo_total: 16
-    variasi: 7
+  - nama: "Knight Mail"
+    deck: 13
+    combo_total: 13
+    variasi: 10
     combo:
-      - { combo: "3-60 Kick", pakai: 5 }
-      - { combo: "1-50 Kick", pakai: 4 }
-      - { combo: "9-60 Kick", pakai: 2 }
-      - { combo: "3-60 Low Rush", pakai: 2 }
-      - { combo: "6-60 Kick", pakai: 1 }
-      - { combo: "3-60 Rush", pakai: 1 }
+      - { combo: "7-60 Rush", pakai: 2 }
+      - { combo: "1-60 Rush", pakai: 2 }
+      - { combo: "3-60 Point", pakai: 2 }
+      - { combo: "3-60 Low Rush", pakai: 1 }
+      - { combo: "1-60 Rubber Accel", pakai: 1 }
+      - { combo: "7-70 Kick", pakai: 1 }
+      - { combo: "4-70 Rush", pakai: 1 }
+      - { combo: "1-60 Low Rush", pakai: 1 }
+      - { combo: "7-70 Wedge", pakai: 1 }
       - { combo: "7-60 Low Rush", pakai: 1 }
   - nama: "Emperor Delta Peak Heavy"
-    deck: 15
-    combo_total: 15
-    variasi: 7
+    deck: 13
+    combo_total: 13
+    variasi: 6
     combo:
-      - { combo: "9-60 Kick", pakai: 6 }
+      - { combo: "9-60 Kick", pakai: 5 }
+      - { combo: "9-60 Narrow", pakai: 3 }
       - { combo: "9-60 Free Ball", pakai: 2 }
-      - { combo: "9-60 Narrow", pakai: 2 }
-      - { combo: "3-60 Low Rush", pakai: 2 }
       - { combo: "9-60 Low Rush", pakai: 1 }
       - { combo: "3-60 Kick", pakai: 1 }
-      - { combo: "7-60 Hexa", pakai: 1 }
+      - { combo: "3-60 Low Rush", pakai: 1 }
   - nama: "Samurai Calibur"
-    deck: 15
-    combo_total: 15
-    variasi: 15
+    deck: 13
+    combo_total: 13
+    variasi: 13
     combo:
       - { combo: "9-60 Ball", pakai: 1 }
       - { combo: "6-60 Unite", pakai: 1 }
@@ -389,28 +387,13 @@ per_blade:
       - { combo: "1-70 Level", pakai: 1 }
       - { combo: "1-60 Narrow", pakai: 1 }
       - { combo: "1-70 Taper", pakai: 1 }
-  - nama: "Knight Mail"
-    deck: 14
-    combo_total: 14
-    variasi: 11
-    combo:
-      - { combo: "7-60 Rush", pakai: 2 }
-      - { combo: "1-60 Rush", pakai: 2 }
-      - { combo: "3-60 Point", pakai: 2 }
-      - { combo: "1-60 Rubber Accel", pakai: 1 }
-      - { combo: "7-70 Kick", pakai: 1 }
-      - { combo: "4-70 Rush", pakai: 1 }
-      - { combo: "1-60 Low Rush", pakai: 1 }
-      - { combo: "7-70 Wedge", pakai: 1 }
-      - { combo: "7-60 Low Rush", pakai: 1 }
-      - { combo: "9-60 Low Rush", pakai: 1 }
   - nama: "Valor Bison"
-    deck: 13
-    combo_total: 13
+    deck: 12
+    combo_total: 12
     variasi: 9
     combo:
       - { combo: "Free Ball", pakai: 4 }
-      - { combo: "Kick", pakai: 2 }
+      - { combo: "Kick", pakai: 1 }
       - { combo: "Narrow", pakai: 1 }
       - { combo: "Orb", pakai: 1 }
       - { combo: "Low Rush", pakai: 1 }
@@ -423,19 +406,44 @@ per_blade:
     combo_total: 11
     variasi: 8
     combo:
+      - { combo: "9-60 Free Ball", pakai: 2 }
       - { combo: "3-60 Kick", pakai: 2 }
       - { combo: "9-60 Rush", pakai: 2 }
-      - { combo: "1-60 Kick", pakai: 2 }
+      - { combo: "7-60 Level", pakai: 1 }
       - { combo: "1-50 Level", pakai: 1 }
       - { combo: "5-80 Kick", pakai: 1 }
       - { combo: "9-60 Kick", pakai: 1 }
       - { combo: "3-60 Level", pakai: 1 }
-      - { combo: "9-60 Level", pakai: 1 }
-  - nama: "Shark Edge"
-    deck: 10
-    combo_total: 10
-    variasi: 10
+  - nama: "Unicorn Delta Peak Heavy"
+    deck: 11
+    combo_total: 11
+    variasi: 6
     combo:
+      - { combo: "1-50 Kick", pakai: 4 }
+      - { combo: "9-60 Kick", pakai: 2 }
+      - { combo: "3-60 Low Rush", pakai: 2 }
+      - { combo: "6-60 Kick", pakai: 1 }
+      - { combo: "3-60 Rush", pakai: 1 }
+      - { combo: "3-60 Kick", pakai: 1 }
+  - nama: "Hells Scythe"
+    deck: 9
+    combo_total: 9
+    variasi: 8
+    combo:
+      - { combo: "9-60 Free Ball", pakai: 2 }
+      - { combo: "1-60 Free Ball", pakai: 1 }
+      - { combo: "5-60 Hexa", pakai: 1 }
+      - { combo: "9-60 Ball", pakai: 1 }
+      - { combo: "1-60 Hexa", pakai: 1 }
+      - { combo: "9-70 Low Orb", pakai: 1 }
+      - { combo: "9-60 Point", pakai: 1 }
+      - { combo: "1-60 Taper", pakai: 1 }
+  - nama: "Shark Edge"
+    deck: 8
+    combo_total: 8
+    variasi: 8
+    combo:
+      - { combo: "1-60 Wedge", pakai: 1 }
       - { combo: "1-70 Free Ball", pakai: 1 }
       - { combo: "9-60 Low Rush", pakai: 1 }
       - { combo: "7-60 Low Rush", pakai: 1 }
@@ -443,36 +451,6 @@ per_blade:
       - { combo: "1-60 Low Rush", pakai: 1 }
       - { combo: "1-50 Low Rush", pakai: 1 }
       - { combo: "3-60 Low Flat", pakai: 1 }
-      - { combo: "1-50 Hexa", pakai: 1 }
-      - { combo: "9-60 Kick", pakai: 1 }
-      - { combo: "3-60 Hexa", pakai: 1 }
-  - nama: "Hells Scythe"
-    deck: 9
-    combo_total: 9
-    variasi: 8
-    combo:
-      - { combo: "9-60 Free Ball", pakai: 2 }
-      - { combo: "5-60 Hexa", pakai: 1 }
-      - { combo: "9-60 Ball", pakai: 1 }
-      - { combo: "1-60 Hexa", pakai: 1 }
-      - { combo: "9-70 Low Orb", pakai: 1 }
-      - { combo: "9-60 Point", pakai: 1 }
-      - { combo: "1-60 Taper", pakai: 1 }
-      - { combo: "7-80 Hexa", pakai: 1 }
-  - nama: "Phoenix Rudder"
-    deck: 9
-    combo_total: 9
-    variasi: 9
-    combo:
-      - { combo: "5-60 Ball", pakai: 1 }
-      - { combo: "3-60 Ball", pakai: 1 }
-      - { combo: "9-60 Low Orb", pakai: 1 }
-      - { combo: "3-60 Wedge", pakai: 1 }
-      - { combo: "3-60 Jolt", pakai: 1 }
-      - { combo: "1-60 Rubber Accel", pakai: 1 }
-      - { combo: "1-50 Rush", pakai: 1 }
-      - { combo: "9-70 Low Rush", pakai: 1 }
-      - { combo: "9-70 Free Ball", pakai: 1 }
   - nama: "Dran Sword"
     deck: 8
     combo_total: 9
@@ -485,10 +463,46 @@ per_blade:
       - { combo: "3-60 Jolt", pakai: 1 }
       - { combo: "1-50 Kick", pakai: 1 }
       - { combo: "3-60 Flat", pakai: 1 }
-  - nama: "Dran Buster"
-    deck: 8
+  - nama: "Wizard Arrow"
+    deck: 7
     combo_total: 8
     variasi: 7
+    combo:
+      - { combo: "1-60 Narrow", pakai: 2 }
+      - { combo: "9-70 Narrow", pakai: 1 }
+      - { combo: "1-70 Narrow", pakai: 1 }
+      - { combo: "9-60 Narrow", pakai: 1 }
+      - { combo: "1-60 Glide", pakai: 1 }
+      - { combo: "9-60 Vortex", pakai: 1 }
+      - { combo: "3-60 Wall Ball", pakai: 1 }
+  - nama: "Dran Dagger"
+    deck: 7
+    combo_total: 7
+    variasi: 7
+    combo:
+      - { combo: "8-70 Jolt", pakai: 1 }
+      - { combo: "5-60 Level", pakai: 1 }
+      - { combo: "5-70 Taper", pakai: 1 }
+      - { combo: "3-60 Rush", pakai: 1 }
+      - { combo: "6-60 Taper", pakai: 1 }
+      - { combo: "7-60 Unite", pakai: 1 }
+      - { combo: "4-60 Rush", pakai: 1 }
+  - nama: "Hells Hammer"
+    deck: 7
+    combo_total: 8
+    variasi: 7
+    combo:
+      - { combo: "9-60 Kick", pakai: 2 }
+      - { combo: "3-60 Unite", pakai: 1 }
+      - { combo: "1-50 Ignition", pakai: 1 }
+      - { combo: "1-50 Level", pakai: 1 }
+      - { combo: "3-60 Kick", pakai: 1 }
+      - { combo: "9-70 Kick", pakai: 1 }
+      - { combo: "3-60 Low Rush", pakai: 1 }
+  - nama: "Dran Buster"
+    deck: 7
+    combo_total: 7
+    variasi: 6
     combo:
       - { combo: "1-50 Low Rush", pakai: 2 }
       - { combo: "1-60 Hexa", pakai: 1 }
@@ -496,99 +510,56 @@ per_blade:
       - { combo: "1-60 Accel", pakai: 1 }
       - { combo: "1-60 Rush", pakai: 1 }
       - { combo: "1-80 Kick", pakai: 1 }
-      - { combo: "3-60 Low Rush", pakai: 1 }
-  - nama: "Samurai Saber"
+  - nama: "Phoenix Rudder"
     deck: 7
-    combo_total: 9
-    variasi: 5
-    combo:
-      - { combo: "1-60 Hexa", pakai: 5 }
-      - { combo: "9-60 Jolt", pakai: 1 }
-      - { combo: "1-70 Hexa", pakai: 1 }
-      - { combo: "9-60 Elevate", pakai: 1 }
-      - { combo: "3-60 Elevate", pakai: 1 }
-  - nama: "Hells Hammer"
-    deck: 7
-    combo_total: 8
+    combo_total: 7
     variasi: 7
     combo:
-      - { combo: "9-60 Kick", pakai: 2 }
-      - { combo: "1-50 Ignition", pakai: 1 }
-      - { combo: "1-50 Level", pakai: 1 }
-      - { combo: "3-60 Kick", pakai: 1 }
-      - { combo: "9-70 Kick", pakai: 1 }
-      - { combo: "3-60 Low Rush", pakai: 1 }
-      - { combo: "7-60 Taper", pakai: 1 }
-  - nama: "Wizard Arrow"
-    deck: 6
-    combo_total: 7
-    variasi: 6
-    combo:
-      - { combo: "1-60 Narrow", pakai: 2 }
-      - { combo: "1-70 Narrow", pakai: 1 }
-      - { combo: "9-60 Narrow", pakai: 1 }
-      - { combo: "1-60 Glide", pakai: 1 }
-      - { combo: "9-60 Vortex", pakai: 1 }
-      - { combo: "3-60 Wall Ball", pakai: 1 }
-  - nama: "Emperor Blast Wheel"
-    deck: 6
-    combo_total: 6
-    variasi: 4
-    combo:
-      - { combo: "9-60 Level", pakai: 2 }
-      - { combo: "9-60 Hexa", pakai: 2 }
-      - { combo: "9-60 Free Ball", pakai: 1 }
-      - { combo: "7-70 Kick", pakai: 1 }
-  - nama: "Valkyrie Blast Heavy"
-    deck: 6
-    combo_total: 6
-    variasi: 3
-    combo:
-      - { combo: "9-60 Rush", pakai: 4 }
-      - { combo: "3-60 Low Rush", pakai: 1 }
-      - { combo: "7-60 Rush", pakai: 1 }
-  - nama: "Dran Dagger"
-    deck: 6
-    combo_total: 6
-    variasi: 6
-    combo:
-      - { combo: "5-60 Level", pakai: 1 }
-      - { combo: "5-70 Taper", pakai: 1 }
-      - { combo: "3-60 Rush", pakai: 1 }
-      - { combo: "6-60 Taper", pakai: 1 }
-      - { combo: "7-60 Unite", pakai: 1 }
-      - { combo: "4-60 Rush", pakai: 1 }
-  - nama: "Impact Drake"
-    deck: 6
-    combo_total: 6
-    variasi: 6
-    combo:
-      - { combo: "9-70 Kick", pakai: 1 }
-      - { combo: "7-80 Hexa", pakai: 1 }
-      - { combo: "9-60 Low Rush", pakai: 1 }
-      - { combo: "7-80 Kick", pakai: 1 }
-      - { combo: "3-60 Low Rush", pakai: 1 }
-      - { combo: "1-60 Level", pakai: 1 }
+      - { combo: "5-60 Ball", pakai: 1 }
+      - { combo: "3-60 Ball", pakai: 1 }
+      - { combo: "9-60 Low Orb", pakai: 1 }
+      - { combo: "3-60 Wedge", pakai: 1 }
+      - { combo: "3-60 Jolt", pakai: 1 }
+      - { combo: "1-60 Rubber Accel", pakai: 1 }
+      - { combo: "1-50 Rush", pakai: 1 }
   - nama: "Unicorn Sting"
-    deck: 5
-    combo_total: 5
-    variasi: 5
+    deck: 6
+    combo_total: 6
+    variasi: 6
     combo:
+      - { combo: "5-60 Taper", pakai: 1 }
       - { combo: "5-60 Needle", pakai: 1 }
       - { combo: "1-50 Rush", pakai: 1 }
       - { combo: "3-60 Point", pakai: 1 }
       - { combo: "9-60 Low Orb", pakai: 1 }
       - { combo: "5-60 High Needle", pakai: 1 }
-  - nama: "Knight Lance"
+  - nama: "Samurai Saber"
+    deck: 6
+    combo_total: 7
+    variasi: 3
+    combo:
+      - { combo: "1-60 Hexa", pakai: 5 }
+      - { combo: "9-60 Jolt", pakai: 1 }
+      - { combo: "1-70 Hexa", pakai: 1 }
+  - nama: "Luster Dragoon"
     deck: 5
-    combo_total: 6
+    combo_total: 5
     variasi: 5
     combo:
-      - { combo: "9-60 Low Orb", pakai: 2 }
-      - { combo: "0-60 Low Point", pakai: 1 }
-      - { combo: "1-60 Under Needle", pakai: 1 }
-      - { combo: "6-60 Low Flat", pakai: 1 }
-      - { combo: "3-60 Flat", pakai: 1 }
+      - { combo: "8-70 Rubber Accel", pakai: 1 }
+      - { combo: "8-80 Low Rush", pakai: 1 }
+      - { combo: "1-60 Rubber Accel", pakai: 1 }
+      - { combo: "5-50 Jolt", pakai: 1 }
+      - { combo: "1-60 Low Point", pakai: 1 }
+  - nama: "Emperor Blast Wheel"
+    deck: 5
+    combo_total: 5
+    variasi: 4
+    combo:
+      - { combo: "9-60 Level", pakai: 2 }
+      - { combo: "9-60 Free Ball", pakai: 1 }
+      - { combo: "7-70 Kick", pakai: 1 }
+      - { combo: "9-60 Hexa", pakai: 1 }
   - nama: "Whale Wave"
     deck: 5
     combo_total: 5
@@ -598,14 +569,6 @@ per_blade:
       - { combo: "7-70 Level", pakai: 1 }
       - { combo: "1-60 Low Rush", pakai: 1 }
       - { combo: "3-60 Taper", pakai: 1 }
-  - nama: "Lightning L-Drago (Rapid-Hit Type)"
-    deck: 5
-    combo_total: 5
-    variasi: 3
-    combo:
-      - { combo: "9-60 Elevate", pakai: 2 }
-      - { combo: "7-60 Level", pakai: 2 }
-      - { combo: "3-85 Disk Ball", pakai: 1 }
   - nama: "Leon Crest"
     deck: 4
     combo_total: 4
@@ -615,15 +578,6 @@ per_blade:
       - { combo: "9-70 Gear Point", pakai: 1 }
       - { combo: "7-80 Gear Needle", pakai: 1 }
       - { combo: "6-60 Kick", pakai: 1 }
-  - nama: "Luster Dragoon"
-    deck: 4
-    combo_total: 4
-    variasi: 4
-    combo:
-      - { combo: "8-80 Low Rush", pakai: 1 }
-      - { combo: "1-60 Rubber Accel", pakai: 1 }
-      - { combo: "5-50 Jolt", pakai: 1 }
-      - { combo: "1-60 Low Point", pakai: 1 }
   - nama: "Crimson Garuda"
     deck: 4
     combo_total: 4
@@ -641,31 +595,30 @@ per_blade:
       - { combo: "7-60 Low Rush", pakai: 1 }
       - { combo: "M-85 Bound Spike", pakai: 1 }
       - { combo: "9-60 Ball", pakai: 1 }
-  - nama: "Bite Croc"
+  - nama: "Valkyrie Blast Heavy"
+    deck: 4
+    combo_total: 4
+    variasi: 2
+    combo:
+      - { combo: "9-60 Rush", pakai: 3 }
+      - { combo: "3-60 Low Rush", pakai: 1 }
+  - nama: "Impact Drake"
     deck: 4
     combo_total: 4
     variasi: 4
     combo:
-      - { combo: "3-70 Kick", pakai: 1 }
-      - { combo: "6-60 Kick", pakai: 1 }
-      - { combo: "3-60 Low Rush", pakai: 1 }
-      - { combo: "5-60 Low Rush", pakai: 1 }
-  - nama: "Emperor Rage Flow Heavy"
+      - { combo: "9-70 Kick", pakai: 1 }
+      - { combo: "7-80 Hexa", pakai: 1 }
+      - { combo: "9-60 Low Rush", pakai: 1 }
+      - { combo: "7-80 Kick", pakai: 1 }
+  - nama: "Orochi Cluster"
     deck: 3
     combo_total: 3
     variasi: 3
     combo:
-      - { combo: "7-70 Taper", pakai: 1 }
-      - { combo: "9-60 Level", pakai: 1 }
-      - { combo: "9-60 Low Rush", pakai: 1 }
-  - nama: "Rhino Horn"
-    deck: 3
-    combo_total: 4
-    variasi: 3
-    combo:
-      - { combo: "1-80 Low Rush", pakai: 2 }
-      - { combo: "5-60 Rush", pakai: 1 }
-      - { combo: "7-70 Flat", pakai: 1 }
+      - { combo: "9-70 Low Point", pakai: 1 }
+      - { combo: "7-60 Rush", pakai: 1 }
+      - { combo: "7-60 Level", pakai: 1 }
   - nama: "Valkyrie Blast Wheel"
     deck: 3
     combo_total: 3
@@ -674,14 +627,6 @@ per_blade:
       - { combo: "7-60 Hexa", pakai: 1 }
       - { combo: "9-70 Hexa", pakai: 1 }
       - { combo: "9-60 Hexa", pakai: 1 }
-  - nama: "Pegasus Blast Wheel"
-    deck: 3
-    combo_total: 3
-    variasi: 3
-    combo:
-      - { combo: "9-70 Rush", pakai: 1 }
-      - { combo: "9-60 Taper", pakai: 1 }
-      - { combo: "3-60 Hexa", pakai: 1 }
   - nama: "Optimus Primal"
     deck: 3
     combo_total: 3
@@ -705,14 +650,6 @@ per_blade:
     combo:
       - { combo: "3-60 Low Rush", pakai: 2 }
       - { combo: "9-60 Kick", pakai: 1 }
-  - nama: "Red Hulk"
-    deck: 3
-    combo_total: 3
-    variasi: 3
-    combo:
-      - { combo: "7-60 Point", pakai: 1 }
-      - { combo: "9-70 Rush", pakai: 1 }
-      - { combo: "4-50 Unite", pakai: 1 }
   - nama: "Valkyrie Delta Flow Heavy"
     deck: 3
     combo_total: 3
@@ -721,21 +658,34 @@ per_blade:
       - { combo: "9-60 Kick", pakai: 1 }
       - { combo: "1-50 Low Rush", pakai: 1 }
       - { combo: "1-60 Point", pakai: 1 }
-  - nama: "Pegasus Blast Slash"
+  - nama: "Lightning L-Drago (Rapid-Hit Type)"
     deck: 3
     combo_total: 3
-    variasi: 3
+    variasi: 2
     combo:
-      - { combo: "3-60 Point", pakai: 1 }
-      - { combo: "3-60 Low Rush", pakai: 1 }
-      - { combo: "9-60 Point", pakai: 1 }
-  - nama: "Bahamut Blitz Break Heavy"
+      - { combo: "9-60 Elevate", pakai: 2 }
+      - { combo: "3-85 Disk Ball", pakai: 1 }
+  - nama: "Hells Chain"
     deck: 2
     combo_total: 2
     variasi: 2
     combo:
+      - { combo: "9-60 Ball", pakai: 1 }
+      - { combo: "1-60 Hexa", pakai: 1 }
+  - nama: "Bahamut Blitz Break Knuckle"
+    deck: 2
+    combo_total: 3
+    variasi: 3
+    combo:
+      - { combo: "9-60 Low Flat", pakai: 1 }
+      - { combo: "9-60 GB", pakai: 1 }
       - { combo: "1-50 Low Rush", pakai: 1 }
-      - { combo: "1-60 Low Rush", pakai: 1 }
+  - nama: "Bahamut Blitz Break Heavy"
+    deck: 2
+    combo_total: 2
+    variasi: 1
+    combo:
+      - { combo: "1-50 Low Rush", pakai: 2 }
   - nama: "Brachio Blast Wheel"
     deck: 2
     combo_total: 2
@@ -757,6 +707,13 @@ per_blade:
     combo:
       - { combo: "9-60 Narrow", pakai: 1 }
       - { combo: "5-50 Low Point", pakai: 1 }
+  - nama: "Emperor Rage Flow Heavy"
+    deck: 2
+    combo_total: 2
+    variasi: 2
+    combo:
+      - { combo: "7-70 Taper", pakai: 1 }
+      - { combo: "9-60 Level", pakai: 1 }
   - nama: "Gust Bat"
     deck: 2
     combo_total: 2
@@ -764,13 +721,13 @@ per_blade:
     combo:
       - { combo: "9-70 Taper", pakai: 1 }
       - { combo: "9-60 Unite", pakai: 1 }
-  - nama: "Emperor Delta Flow Heavy"
+  - nama: "Bite Croc"
     deck: 2
     combo_total: 2
     variasi: 2
     combo:
-      - { combo: "9-60 Narrow", pakai: 1 }
-      - { combo: "9-60 Kick", pakai: 1 }
+      - { combo: "3-70 Kick", pakai: 1 }
+      - { combo: "6-60 Kick", pakai: 1 }
   - nama: "Cerberus Flame Wheel"
     deck: 2
     combo_total: 2
@@ -792,13 +749,6 @@ per_blade:
     combo:
       - { combo: "6-70 Hexa", pakai: 1 }
       - { combo: "4-50 Under Flat", pakai: 1 }
-  - nama: "Cerberus Blast Wheel"
-    deck: 2
-    combo_total: 2
-    variasi: 2
-    combo:
-      - { combo: "7-70 Kick", pakai: 1 }
-      - { combo: "9-60 Hexa", pakai: 1 }
   - nama: "Victory Valkyrie"
     deck: 2
     combo_total: 2
@@ -806,6 +756,13 @@ per_blade:
     combo:
       - { combo: "3-60 Unite", pakai: 1 }
       - { combo: "7-60 Rush", pakai: 1 }
+  - nama: "Pegasus Blast Wheel"
+    deck: 2
+    combo_total: 2
+    variasi: 2
+    combo:
+      - { combo: "9-70 Rush", pakai: 1 }
+      - { combo: "9-60 Taper", pakai: 1 }
   - nama: "Viper Tail"
     deck: 2
     combo_total: 2
@@ -841,60 +798,12 @@ per_blade:
     combo:
       - { combo: "0-60 Cyclone", pakai: 1 }
       - { combo: "M-85 Ignition", pakai: 1 }
-  - nama: "Bahamut Blast Heavy"
-    deck: 2
-    combo_total: 2
-    variasi: 2
-    combo:
-      - { combo: "9-60 Hexa", pakai: 1 }
-      - { combo: "9-60 Kick", pakai: 1 }
-  - nama: "Emperor Blitz Break Heavy"
-    deck: 2
-    combo_total: 2
-    variasi: 2
-    combo:
-      - { combo: "4-60 Hexa", pakai: 1 }
-      - { combo: "1-50 Flat", pakai: 1 }
   - nama: "Rhino Blast Heavy"
     deck: 2
     combo_total: 2
     variasi: 1
     combo:
       - { combo: "3-60 Low Rush", pakai: 2 }
-  - nama: "Valkyrie Rage Flow Heavy"
-    deck: 2
-    combo_total: 2
-    variasi: 1
-    combo:
-      - { combo: "9-60 Low Rush", pakai: 2 }
-  - nama: "Emperor Blitz Break Massive"
-    deck: 2
-    combo_total: 2
-    variasi: 2
-    combo:
-      - { combo: "1-50 Low Rush", pakai: 1 }
-      - { combo: "1-50 Rush", pakai: 1 }
-  - nama: "Rhino Blast Wheel"
-    deck: 2
-    combo_total: 2
-    variasi: 2
-    combo:
-      - { combo: "3-70 Rush", pakai: 1 }
-      - { combo: "9-60 Y", pakai: 1 }
-  - nama: "Orochi Cluster"
-    deck: 2
-    combo_total: 2
-    variasi: 2
-    combo:
-      - { combo: "7-60 Rush", pakai: 1 }
-      - { combo: "7-60 Level", pakai: 1 }
-  - nama: "Fox Blast Heavy"
-    deck: 2
-    combo_total: 2
-    variasi: 2
-    combo:
-      - { combo: "5-60 Kick", pakai: 1 }
-      - { combo: "1-50 Kick", pakai: 1 }
   - nama: "Unicorn Delta Peak Jaggy"
     deck: 2
     combo_total: 2
@@ -902,26 +811,30 @@ per_blade:
     combo:
       - { combo: "9-60 Orb", pakai: 1 }
       - { combo: "1-60 Kick", pakai: 1 }
-  - nama: "Unicorn Blast Heavy"
-    deck: 2
-    combo_total: 2
-    variasi: 2
-    combo:
-      - { combo: "3-60 Kick", pakai: 1 }
-      - { combo: "1-50 Kick", pakai: 1 }
-  - nama: "Wolf Blast Free"
-    deck: 2
-    combo_total: 2
-    variasi: 2
-    combo:
-      - { combo: "9-60 Free Ball", pakai: 1 }
-      - { combo: "6-60 Free Ball", pakai: 1 }
-  - nama: "Wolf Delta Peak Heavy"
-    deck: 2
-    combo_total: 2
+  - nama: "Cutter Shinobi"
+    deck: 1
+    combo_total: 1
     variasi: 1
     combo:
-      - { combo: "3-60 Low Rush", pakai: 2 }
+      - { combo: "Narrow", pakai: 1 }
+  - nama: "Pegasus Blast Assault"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "3-60 Point", pakai: 1 }
+  - nama: "Glare Cyclops"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "1-50 Low Rush", pakai: 1 }
+  - nama: "Brachio Tread Tough Heavy"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "9-60 Narrow", pakai: 1 }
   - nama: "Emperor Tread Flow Heavy"
     deck: 1
     combo_total: 1
@@ -940,18 +853,18 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "9-80 Low Flat", pakai: 1 }
-  - nama: "Brachio Whip Break Quell"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "3-80 Low Rush", pakai: 1 }
   - nama: "Croco Tread Tough Bumper"
     deck: 1
     combo_total: 1
     variasi: 1
     combo:
       - { combo: "1-60 Hexa", pakai: 1 }
+  - nama: "Brachio Whip Break Quell"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "3-80 Low Rush", pakai: 1 }
   - nama: "Unicorn Delta Flow Slash"
     deck: 1
     combo_total: 1
@@ -964,6 +877,12 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "5-50 Wedge", pakai: 1 }
+  - nama: "Knight Lance"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "0-60 Low Point", pakai: 1 }
   - nama: "Phoenix Flare Wheel"
     deck: 1
     combo_total: 1
@@ -976,6 +895,12 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "9-60 Elevate", pakai: 1 }
+  - nama: "Emperor Delta Flow Heavy"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "9-60 Narrow", pakai: 1 }
   - nama: "Croc Tread Heavy"
     deck: 1
     combo_total: 1
@@ -988,6 +913,12 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "9-60 Point", pakai: 1 }
+  - nama: "Rhino Horn"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "5-60 Rush", pakai: 1 }
   - nama: "Brachio Whip Outer Wheel"
     deck: 1
     combo_total: 1
@@ -1000,36 +931,30 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "1-60 Kick", pakai: 1 }
-  - nama: "Bahamut Blitz Break Knuckle"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "1-50 Low Rush", pakai: 1 }
-  - nama: "Ragna Flare Zillion"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "3-60 Free Flat", pakai: 1 }
   - nama: "Brachio Rage Flow Erase"
     deck: 1
     combo_total: 1
     variasi: 1
     combo:
       - { combo: "9-60 Narrow", pakai: 1 }
+  - nama: "Ragna Flare Zillion"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "3-60 Free Flat", pakai: 1 }
   - nama: "Bahamut Eclipse Slash"
     deck: 1
     combo_total: 1
     variasi: 1
     combo:
       - { combo: "1-70 Level", pakai: 1 }
-  - nama: "Hells Chain"
+  - nama: "Cerberus Blast Wheel"
     deck: 1
     combo_total: 1
     variasi: 1
     combo:
-      - { combo: "1-60 Hexa", pakai: 1 }
+      - { combo: "7-70 Kick", pakai: 1 }
   - nama: "Emperor Delta Outer Gravity"
     deck: 1
     combo_total: 1
@@ -1042,6 +967,12 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "5-70 Kick", pakai: 1 }
+  - nama: "Leon Fang Jaggy"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "1-60 Rush", pakai: 1 }
   - nama: "Pegasus Blast Turn"
     deck: 1
     combo_total: 1
@@ -1054,24 +985,18 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "9-60 Hexa", pakai: 1 }
-  - nama: "Leon Fang Jaggy"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "1-60 Rush", pakai: 1 }
-  - nama: "Pegasus Blitz Break Heavy"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "1-50 Rush", pakai: 1 }
   - nama: "Bahamut Blast Wheel"
     deck: 1
     combo_total: 1
     variasi: 1
     combo:
       - { combo: "3-60 Hexa", pakai: 1 }
+  - nama: "Pegasus Blitz Break Heavy"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "1-50 Rush", pakai: 1 }
   - nama: "Emperor Whip Flow Heavy"
     deck: 1
     combo_total: 1
@@ -1126,6 +1051,12 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "5-60 Unite", pakai: 1 }
+  - nama: "Bahamut Blast Heavy"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "9-60 Hexa", pakai: 1 }
   - nama: "Knight Blast Wheel"
     deck: 1
     combo_total: 1
@@ -1138,12 +1069,6 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "3-60 Kick", pakai: 1 }
-  - nama: "Hornet Fortress Outer Wheel"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "9-60 Low Orb", pakai: 1 }
   - nama: "Valkyrie Flare Heavy"
     deck: 1
     combo_total: 1
@@ -1156,24 +1081,30 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "1-60 Hexa", pakai: 1 }
+  - nama: "Hornet Fortress Outer Wheel"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "9-60 Low Orb", pakai: 1 }
   - nama: "Emperor Fortress Outer Wheel"
     deck: 1
     combo_total: 1
     variasi: 1
     combo:
       - { combo: "6-60 Hexa", pakai: 1 }
-  - nama: "Glory Valkyrie Y"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "(tanpa ratchet/bit tercatat)", pakai: 1 }
   - nama: "Steel Samurai"
     deck: 1
     combo_total: 1
     variasi: 1
     combo:
       - { combo: "1-60 Dot", pakai: 1 }
+  - nama: "Glory Valkyrie Y"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "(tanpa ratchet/bit tercatat)", pakai: 1 }
   - nama: "Dran Arc Turn"
     deck: 1
     combo_total: 1
@@ -1198,6 +1129,18 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "9-70 Orb", pakai: 1 }
+  - nama: "Emperor Blitz Break Heavy"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "4-60 Hexa", pakai: 1 }
+  - nama: "Valkyrie Rage Flow Heavy"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "9-60 Low Rush", pakai: 1 }
   - nama: "Kraken Fortress Wheel"
     deck: 1
     combo_total: 1
@@ -1210,6 +1153,12 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "9-60 Low Rush", pakai: 1 }
+  - nama: "Red Hulk"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "7-60 Point", pakai: 1 }
   - nama: "Pegasus Blast Round"
     deck: 1
     combo_total: 1
@@ -1246,12 +1195,24 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "9-60 Narrow", pakai: 1 }
+  - nama: "Emperor Blitz Break Massive"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "1-50 Low Rush", pakai: 1 }
   - nama: "Wizard Arc Bumper"
     deck: 1
     combo_total: 1
     variasi: 1
     combo:
       - { combo: "1-60 Level", pakai: 1 }
+  - nama: "Rhino Blast Wheel"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "3-70 Rush", pakai: 1 }
   - nama: "Wyvern Gale"
     deck: 1
     combo_total: 1
@@ -1312,18 +1273,36 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "3-60 Low Rush", pakai: 1 }
+  - nama: "Fox Blast Heavy"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "5-60 Kick", pakai: 1 }
   - nama: "Wolf Blast Wheel"
     deck: 1
     combo_total: 1
     variasi: 1
     combo:
       - { combo: "3-60 Kick", pakai: 1 }
+  - nama: "Pegasus Blast Slash"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "3-60 Point", pakai: 1 }
   - nama: "Leon Fang Heavy"
     deck: 1
     combo_total: 1
     variasi: 1
     combo:
       - { combo: "9-70 Taper", pakai: 1 }
+  - nama: "Unicorn Blast Heavy"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "3-60 Kick", pakai: 1 }
   - nama: "Emperor Blast"
     deck: 1
     combo_total: 1
@@ -1336,31 +1315,24 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "9-60 Jolt", pakai: 1 }
-  - nama: "Stag Might Free"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "1-60 Hexa", pakai: 1 }
   - nama: "Kraken Flare Heavy"
     deck: 1
     combo_total: 1
     variasi: 1
     combo:
       - { combo: "9-60 Dot", pakai: 1 }
+  - nama: "Stag Might Free"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "1-60 Hexa", pakai: 1 }
   - nama: "Pegasus Blitz Flow Heavy"
     deck: 1
     combo_total: 1
     variasi: 1
     combo:
       - { combo: "1-50 Kick", pakai: 1 }
-  - nama: "Phoenix Blast Heavy"
-    deck: 1
-    combo_total: 2
-    variasi: 2
-    combo:
-      - { combo: "1-50 Kick", pakai: 1 }
-      - { combo: "9-60 Kick", pakai: 1 }
   - nama: "Ragna Rage Flow Heavy"
     deck: 1
     combo_total: 1
@@ -1385,24 +1357,31 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "1-60 Low Flat", pakai: 1 }
+  - nama: "Phoenix Blast Heavy"
+    deck: 1
+    combo_total: 2
+    variasi: 2
+    combo:
+      - { combo: "1-50 Kick", pakai: 1 }
+      - { combo: "9-60 Kick", pakai: 1 }
   - nama: "Emperor Brave Heavy"
     deck: 1
     combo_total: 1
     variasi: 1
     combo:
       - { combo: "1-80 High Taper", pakai: 1 }
-  - nama: "Wizard Might Wheel"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "0-80 Unite", pakai: 1 }
   - nama: "Darth Vader"
     deck: 1
     combo_total: 1
     variasi: 1
     combo:
       - { combo: "3-60 Low Rush", pakai: 1 }
+  - nama: "Wizard Might Wheel"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "0-80 Unite", pakai: 1 }
   - nama: "Unicorn Rage Flow Heavy"
     deck: 1
     combo_total: 1
@@ -1427,6 +1406,12 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "1-50 Rush", pakai: 1 }
+  - nama: "Bahamut Brave Jaggy"
+    deck: 1
+    combo_total: 1
+    variasi: 1
+    combo:
+      - { combo: "3-60 Rush", pakai: 1 }
   - nama: "Hells Flame Wheel"
     deck: 1
     combo_total: 1
@@ -1439,149 +1424,86 @@ per_blade:
     variasi: 1
     combo:
       - { combo: "9-60 Low Orb", pakai: 1 }
-  - nama: "Bahamut Brave Jaggy"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "3-60 Rush", pakai: 1 }
-  - nama: "Emperor Delta Break Heavy"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "3-60 Low Rush", pakai: 1 }
-  - nama: "Obi-Wan Kenobi"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "6-60 Free Ball", pakai: 1 }
-  - nama: "Rhino Blast Odd"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "1-60 Kick", pakai: 1 }
-  - nama: "Rhino Fortress Guard Wheel"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "9-60 Hexa", pakai: 1 }
-  - nama: "Hells Delta Peak Heavy"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "9-60 Jolt", pakai: 1 }
-  - nama: "Hells Reaper"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "5-70 Trans Kick", pakai: 1 }
-  - nama: "Roar Tyranno"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "1-70 Level", pakai: 1 }
-  - nama: "Cobalt Drake"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "5-60 Low Flat", pakai: 1 }
-  - nama: "Hells Eclipse Dual"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "5-70 Level", pakai: 1 }
-  - nama: "Rock Leone"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "7-60 Unite", pakai: 1 }
-  - nama: "Wizard Blast Heavy"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "9-60 Low Rush", pakai: 1 }
-  - nama: "Rhino Fortress Wheel"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "8-70 Hexa", pakai: 1 }
-  - nama: "Bahamut Delta Peak Jaggy"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "9-70 Low Orb", pakai: 1 }
-  - nama: "Unicorn Delta Peak Knuckle"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "1-60 Rush", pakai: 1 }
-  - nama: "Emperor Reaper Free"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "9-60 Free Ball", pakai: 1 }
-  - nama: "Valkyrie Blast Slash"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "8-70 Low Rush", pakai: 1 }
-  - nama: "Sol Eclipse Knuckle"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "1-60 Low Rush", pakai: 1 }
-  - nama: "Emperor Blitz Heavy"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "1-50 Jolt", pakai: 1 }
-  - nama: "Wizard Might Heavy"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "8-70 Low Orb", pakai: 1 }
-  - nama: "Pegasus Rage Flow Knuckle"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "9-60 Low Rush", pakai: 1 }
-  - nama: "Unicorn Delta Flow Heavy"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "3-60 Kick", pakai: 1 }
-  - nama: "Knight Blitz Peak Odd"
-    deck: 1
-    combo_total: 1
-    variasi: 1
-    combo:
-      - { combo: "1-50 Low Rush", pakai: 1 }
 event:
+  - { t: "2026-11-28", e: "HUSTLERS CUP 9", l: "Pavia, Philippines", d: [{ b: "Tyranno Beat", c: "7-70 Rush" }, { b: "Hover Wyvern", c: "9-60 Kick" }, { b: "Wizard Rod", c: "1-60 Free Ball" }] }
+  - { t: "2026-11-28", e: "Across The River #3", l: "vancouver, Washington, United States", d: [{ b: "Wizard Rod", c: "1-60 Free Ball" }, { b: "Glory Valkyrie", c: "Kick" }, { b: "Meteor Dragoon", c: "7-60 Level" }] }
+  - { t: "2026-11-28", e: "Battle City Clash @ BCG #2", l: "Fresno, California, United States", d: [{ b: "Hells Nether", c: "Wedge" }, { b: "Shark Scale", c: "1-60 Narrow" }, { b: "Glory Valkyrie", c: "Kick" }] }
+  - { t: "2026-11-28", e: "Y'know, I really appreciate the nuance and work that went into curating this format.", l: "Renton, Washington, United States", d: [{ b: "Shark Edge", c: "1-60 Wedge" }, { b: "Unicorn Sting", c: "5-60 Taper" }, { b: "Hells Chain", c: "9-60 Ball" }] }
+  - { t: "2026-11-28", e: "I HATE META I HATE RODS I HATE SCALES I JUST WANT TO PLAY WITH A POOPY TRICERAPRESS", l: "Renton, Washington, United States", d: [{ b: "Golem Rock", c: "1-50 Rush" }, { b: "Knight Mail", c: "3-60 Low Rush" }, { b: "Mummy Curse", c: "9-60 Kick" }] }
+  - { t: "2026-11-28", e: "WCBO Forbidden Monthly Challenge - \"The Stuffing Smash\"", l: "South Windsor, Connecticut, United States", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "3-60 Low Rush" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }] }
+  - { t: "2026-11-28", e: "BEYBLADE UNDERGROUND #5 @ slice and dice", l: "South bend, Indiana, United States", d: [{ b: "Glory Valkyrie", c: "Low Rush" }, { b: "Cutter Shinobi", c: "Narrow" }, { b: "Wizard Rod", c: "1-50 Hexa" }] }
+  - { t: "2026-11-26", e: "NRG League Week 14", l: "Vaughan, Ontario, Canada", d: [{ b: "Glory Valkyrie", c: "Low Rush" }, { b: "Wizard Rod", c: "9-60 Level" }, { b: "Shark Scale", c: "3-60 Narrow" }] }
+  - { t: "2026-11-25", e: "Bursting Blades at The Conclave Ranked #50", l: "Lakeland, Florida, United States", d: [{ b: "Hover Wyvern", c: "9-60 Rush" }, { b: "Shark Scale", c: "3-60 Kick" }, { b: "Wizard Rod", c: "1-60 Free Ball" }] }
+  - { t: "2026-11-25", e: "Blading at the Villas ranked #2", l: "Fort Myers, Florida, United States", d: [{ b: "Shark Scale", c: "3-60 Narrow" }, { b: "Glory Valkyrie", c: "Kick" }, { b: "Wizard Rod", c: "1-60 Free Ball" }] }
+  - { t: "2026-11-25", e: "Humble Melee #6", l: "New Port Richey, Florida, United States", d: [{ b: "Shark Scale", c: "3-60 Narrow" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }] }
+  - { t: "2026-11-24", e: "Rocket City Bladers Weekly Beyjam (Thanksgiving 2026 Edition)", l: "Madison, Alabama, United States", d: [{ b: "Meteor Dragoon", c: "7-60 Level" }, { b: "Shark Scale", c: "3-60 Narrow" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
+  - { t: "2026-11-24", e: "Portland Trail-Bladers Tournament #44", l: "Beaverton, OR, United States", d: [{ b: "Meteor Dragoon", c: "5-60 Level" }, { b: "Shark Scale", c: "3-60 Low Rush" }, { b: "Sieg Superion", c: "1-60 Rush" }] }
+  - { t: "2026-11-23", e: "InBEYsion Weekly November 23rd", l: "Thornhill, Ontario, Canada", d: [{ b: "Cobalt Dragoon", c: "9-60 Elevate" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "3-60 Low Rush" }] }
+  - { t: "2026-11-23", e: "Teardown - X Limited 23/11/26", l: "Brisbane, Queensland, Australia", d: [{ b: "Dran Dagger", c: "8-70 Jolt" }, { b: "Wizard Arrow", c: "9-70 Narrow" }, { b: "Hells Hammer", c: "3-60 Unite" }] }
+  - { t: "2026-11-22", e: "CC BLADER'S BEYS N BEACHES FREEELO #1", l: "Naples, Florida, United States", d: [{ b: "Sieg Superion", c: "1-60 Rubber Accel" }, { b: "Knight Shield", c: "3-60 Narrow" }, { b: "Pegasus Blast Heavy", c: "9-60 Free Ball" }] }
+  - { t: "2026-11-22", e: "EXL I: Solstice - Week 5", l: "Pittsburgh, Pennsylvania, United States", d: [{ b: "Aero Pegasus", c: "7-60 Level" }, { b: "Hover Wyvern", c: "1-60 Rush" }, { b: "Shark Scale", c: "3-60 Free Ball" }] }
+  - { t: "2026-11-22", e: "The Rugkage WillCT's Birthday", l: "Winston Salem, North Carolina, United States", d: [{ b: "Cobalt Dragoon", c: "1-50 Elevate" }, { b: "Wizard Rod", c: "1-60 Narrow" }, { b: "Shark Scale", c: "3-60 Free Ball" }] }
+  - { t: "2026-11-22", e: "Buzz Bowl 20", l: "Plainfield, Indiana, United States", d: [{ b: "Shark Scale", c: "1-50 Narrow" }, { b: "Hells Nether", c: "Spike" }, { b: "Glory Valkyrie", c: "Kick" }] }
+  - { t: "2026-11-22", e: "THE BIRD IS COOKED: A Beyblade X Thanksgiving Special", l: "Marysville, Washington, United States", d: [{ b: "Bullet Griffon", c: "Rubber Accel" }, { b: "Dran Strike", c: "3-70 Jolt" }, { b: "Cobalt Dragoon", c: "9-70 Elevate" }, { b: "Glory Valkyrie", c: "Kick" }, { b: "Glory Valkyrie", c: "Free Flat" }, { b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Shark Scale", c: "1-50 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Knight Shield", c: "9-60 Low Orb" }] }
+  - { t: "2026-11-22", e: "S.I.B.B.A. x TEAM EMPIRE PRESENT: BEYSGIVING BRAWL 2026", l: "Staten Island, New York, United States", d: [{ b: "Glory Valkyrie", c: "Rush" }, { b: "Shark Scale", c: "1-70 Taper" }, { b: "Aero Pegasus", c: "7-60 Low Rush" }] }
+  - { t: "2026-11-22", e: "MCB BBX S3 MONTHLY RANKED EVENT #3", l: "Birmingham, Alabama, United States", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "3-60 Narrow" }, { b: "Aero Pegasus", c: "1-50 Rush" }] }
+  - { t: "2026-11-21", e: "Beyclass Breakout 2", l: "Pavia, Philippines", d: [{ b: "Hells Nether", c: "Kick" }, { b: "Phoenix Wing", c: "1-50 Rush" }, { b: "Hells Scythe", c: "1-60 Free Ball" }] }
+  - { t: "2026-11-21", e: "rolltide cup 2", l: "Appleton, Wisconsin, United States", d: [{ b: "Clock Mirage", c: "7-55 Low Orb" }, { b: "Glory Valkyrie", c: "Kick" }, { b: "Hells Nether", c: "Rush" }, { b: "Shark Scale", c: "1-60 Low Rush" }, { b: "Hells Nether", c: "Kick" }, { b: "Glory Valkyrie", c: "Rush" }] }
+  - { t: "2026-11-21", e: "BeyKnights Fall 2026 #5", l: "Orlando, Florida, United States", d: [{ b: "Wizard Rod", c: "1-60 Free Ball" }, { b: "Hover Wyvern", c: "9-60 Jolt" }, { b: "Shark Scale", c: "3-60 Narrow" }] }
+  - { t: "2026-11-21", e: "Puppet Knight Presents: Saturdays 11/21/26", l: "New York, New York, United States", d: [{ b: "Glory Valkyrie", c: "Rush" }, { b: "Shark Scale", c: "1-70 Taper" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
+  - { t: "2026-11-21", e: "Four Horsemen Beys-Giving", l: "Pittsburgh, Pennsylvania, United States", d: [{ b: "Sieg Superion", c: "9-60 Kick" }, { b: "Shark Scale", c: "3-60 Narrow" }, { b: "Wizard Rod", c: "1-60 Free Ball" }] }
+  - { t: "2026-11-20", e: "Beykatsuki Burning Leaf Trail 4", l: "Rahway, New Jersey, United States", d: [{ b: "Sieg Superion", c: "7-70 Low Point" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }, { b: "Shark Scale", c: "1-60 Hexa" }] }
+  - { t: "2026-11-20", e: "MCB BBX S3 WEEKLY RANKED EVENT #5", l: "CALERA, Alabama, United States", d: [{ b: "Wizard Rod", c: "1-60 Free Ball" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }, { b: "Meteor Dragoon", c: "7-70 Level" }] }
+  - { t: "2026-11-20", e: "Friday Night Launch #7", l: "Midlothian, Virginia, United States", d: [{ b: "Wizard Rod", c: "1-60 Free Ball" }, { b: "Shark Scale", c: "3-60 Narrow" }, { b: "Glory Valkyrie", c: "Kick" }] }
+  - { t: "2026-11-19", e: "Rocket City Bladers Weekly Beyjam (11/19/2026)", l: "Madison, Alabama, United States", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Shark Scale", c: "3-60 Narrow" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
+  - { t: "2026-11-19", e: "Dave and Buster's Bi-Weekly #5", l: "Winston-Salem, North Carolina, United States", d: [{ b: "Hells Nether", c: "Free Ball" }, { b: "Wizard Rod", c: "1-60 Narrow" }, { b: "Sieg Superion", c: "7-60 Hexa" }] }
+  - { t: "2026-11-19", e: "PDX Ranked S6E6", l: "Porland, Oregon, United States", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
+  - { t: "2026-11-18", e: "Blading at the Villas, WBO ranked #1", l: "Fort Myers, Florida, United States", d: [{ b: "Sieg Superion", c: "1-60 Rubber Accel" }, { b: "Mummy Curse", c: "1-50 Narrow" }, { b: "Pegasus Blast Heavy", c: "9-60 Free Ball" }] }
+  - { t: "2026-11-18", e: "Bursting Blades at The Conclave #49", l: "Lakeland, Florida, United States", d: [{ b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Wizard Rod", c: "1-60 Low Orb" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }] }
+  - { t: "2026-11-18", e: "Robust X 'Hyde Clash #02'", l: "Port Coquitlam, British Columbia, Canada", d: [{ b: "Aero Pegasus", c: "7-70 Rush" }, { b: "Wizard Rod", c: "9-60 Narrow" }, { b: "Shark Scale", c: "1-60 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Hells Nether", c: "Free Ball" }, { b: "Shark Scale", c: "3-60 Narrow" }, { b: "Aero Pegasus", c: "1-50 Rush" }] }
+  - { t: "2026-11-17", e: "Portland Trail-Bladers Tournament #43", l: "Beaverton, Oregon, United States", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Meteor Dragoon", c: "7-60 Level" }, { b: "Glory Valkyrie", c: "Kick" }] }
+  - { t: "2026-11-17", e: "Rotunda Rumbo 1", l: "Charlottesville, Virginia, United States", d: [{ b: "Meteor Dragoon", c: "7-60 Level" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "3-60 Narrow" }, { b: "Shark Scale", c: "5-50 Kick" }, { b: "Sieg Superion", c: "9-60 Kick" }] }
+  - { t: "2026-11-17", e: "Sundown Showdown #3", l: "Virginia Beach, Virginia, United States", d: [{ b: "Meteor Dragoon", c: "7-70 Level" }, { b: "Wizard Rod", c: "9-60 Taper" }, { b: "Wizard Rod", c: "9-60 Free Ball" }, { b: "Shark Scale", c: "1-60 Rush" }] }
+  - { t: "2026-11-17", e: "Robust X 'Hyde Clash #01'", l: "Port Coquitlam, British Columbia, Canada", d: [{ b: "Shark Scale", c: "3-60 Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Glory Valkyrie", c: "Kick" }] }
+  - { t: "2026-11-16", e: "InBEYsion Weekly November 16th (Beyblade X)", l: "Thornhill, Ontario, Canada", d: [{ b: "Shark Scale", c: "9-60 Narrow" }, { b: "Wizard Rod", c: "1-60 Ball" }, { b: "Glory Valkyrie", c: "Rush" }] }
+  - { t: "2026-11-15", e: "RMBA X-Treme #19 S3 | Seasons of Spins Vol 1: The Xtreme Fall Finish", l: "Lakewood, Colorado, United States", d: [{ b: "Shark Scale", c: "9-60 Narrow" }, { b: "Sieg Superion", c: "1-60 Hexa" }, { b: "Glory Valkyrie", c: "Kick" }] }
+  - { t: "2026-11-15", e: "Beyblade X @ Kryptonic Comics Episode II: Attack of the Clones", l: "Grover, North Carolina, United States", d: [{ b: "Wizard Rod", c: "1-60 Narrow" }, { b: "Shark Scale", c: "3-60 Free Ball" }, { b: "Aero Pegasus", c: "1-50 Rush" }] }
+  - { t: "2026-11-15", e: "The BeyIsland Tour #3", l: "Staten Island, New York, United States", d: [{ b: "Aero Pegasus", c: "7-60 Low Rush" }, { b: "Wizard Rod", c: "1-70 Hexa" }, { b: "Shark Scale", c: "1-60 Narrow" }] }
+  - { t: "2026-11-15", e: "Birthday beatdown @ Emerald Fortress", l: "Pensacola, Florida, United States", d: [{ b: "Sieg Superion", c: "9-60 Narrow" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "5-50 Free Ball" }] }
+  - { t: "2026-11-15", e: "PLUMPY NORTH WEST 0.02 ~SPECIAL~ Battle for Teppelin", l: "Mukilteo, Washington, United States", d: [{ b: "Emperor Delta Peak Heavy", c: "9-60 Narrow" }, { b: "Shark Scale", c: "9-60 Narrow" }, { b: "Glory Valkyrie", c: "Wedge" }, { b: "Knight Shield", c: "1-60 Free Ball" }] }
+  - { t: "2026-11-15", e: "Beyblade X Sweaty Sundays @ 901 Games #11", l: "Memphis, Tennessee, United States", d: [{ b: "Dran Strike", c: "3-60 Kick" }, { b: "Knight Shield", c: "9-60 Narrow" }, { b: "Knight Shield", c: "1-60 Narrow" }, { b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Shark Scale", c: "9-60 Free Ball" }] }
+  - { t: "2026-11-15", e: "EXL I: Solstice - Week 4", l: "Pittsburgh, Pennsylvania, United States", d: [{ b: "Sieg Superion", c: "7-60 Level" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "3-60 Low Rush" }] }
+  - { t: "2026-11-15", e: "Beyblade İzmir - Ranked X #4", l: "İzmir, Konak, Turkey", d: [{ b: "Wizard Rod", c: "1-60 Low Orb" }, { b: "Dran Strike", c: "3-60 Rush" }, { b: "Dran Strike", c: "3-60 Jolt" }, { b: "Silver Wolf", c: "9-60 Wedge" }] }
+  - { t: "2026-11-15", e: "PTL BEYBLADE X MASTERS VOL. 2", l: "Carmel, Indiana, United States", d: [{ b: "Hover Wyvern", c: "9-60 Kick" }, { b: "Pegasus Blast Assault", c: "3-60 Point" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
+  - { t: "2026-11-14", e: "Liga Vale do Itajaí - Ranqueado Mensal #2.", l: "Blumenau, Santa Catarina, Brazil", d: [{ b: "Wizard Rod", c: "1-60 Ball" }, { b: "Cobalt Dragoon", c: "5-60 Point" }, { b: "Hover Wyvern", c: "3-60 Rush" }] }
+  - { t: "2026-11-14", e: "Dragonic Overdrive: The battle for Luster", l: "Fresno, California, United States", d: [{ b: "Wizard Rod", c: "9-60 Narrow" }, { b: "Shark Scale", c: "3-60 Low Orb" }, { b: "Sieg Superion", c: "1-60 Free Ball" }] }
+  - { t: "2026-11-14", e: "Heavens Piercer #5: SPIRAL WARS", l: "Norfolk, Virginia, United States", d: [{ b: "Shark Scale", c: "9-60 Rush" }, { b: "Wizard Rod", c: "1-60 Free Ball" }, { b: "Glory Valkyrie", c: "Kick" }] }
+  - { t: "2026-11-14", e: "Beyblade X Trentino Alto Adige - Prima ranked 2026", l: "Arco (TN), Trentino-Alto Adige, Italy", d: [{ b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Sieg Superion", c: "9-60 Narrow" }, { b: "Aero Pegasus", c: "1-50 Rush" }] }
+  - { t: "2026-11-14", e: "Neophoenix's Cosmic Convergence", l: "Edmonton, Alberta, Canada", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "3-60 Low Rush" }, { b: "Hells Nether", c: "Rush" }] }
+  - { t: "2026-11-14", e: "East Coast Cup X #25: The Dancing Dragon!", l: "Raleigh, North Carolina, United States", d: [{ b: "Shark Scale", c: "1-60 Free Ball" }, { b: "Sieg Superion", c: "9-60 Narrow" }, { b: "Wizard Rod", c: "7-60 Point" }] }
+  - { t: "2026-11-14", e: "Bey Fall Blast!", l: "Roanoke, Virginia, United States", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Orochi Cluster", c: "9-70 Low Point" }, { b: "Hells Nether", c: "Free Ball" }] }
+  - { t: "2026-11-14", e: "[Edmonton, AB] 2026 Beys On Ice", l: "Edmonton, Alberta, Canada", d: [{ b: "Glory Valkyrie", c: "Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Bahamut Blitz Break Knuckle", c: "9-60 Low Flat" }, { b: "Wizard Rod", c: "1-50 Hexa" }, { b: "Bahamut Blitz Break Knuckle", c: "9-60 GB" }] }
+  - { t: "2026-11-14", e: "Gathering Point Blader Showdown", l: "El Dorado, Kansas, United States", d: [{ b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Shark Scale", c: "7-60 Narrow" }, { b: "Cobalt Dragoon", c: "9-60 Level" }, { b: "Cobalt Dragoon", c: "5-50 Level" }] }
+  - { t: "2026-11-14", e: "Beys At The Café", l: "Decatur, Alabama, United States", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Shark Scale", c: "3-60 Narrow" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
+  - { t: "2026-11-14", e: "PC3 - Mini League #2", l: "Port Coquitlam, British Columbia, Canada", d: [{ b: "Glory Valkyrie", c: "Kick" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "3-60 Narrow" }] }
+  - { t: "2026-11-14", e: "Shark Adventures #9", l: "Harrison, New Jersey, United States", d: [{ b: "Shark Scale", c: "9-60 Low Orb" }, { b: "Wizard Rod", c: "1-60 Free Ball" }, { b: "Pegasus Blast Heavy", c: "7-60 Level" }] }
+  - { t: "2026-11-14", e: "Battle of the Sage’s #12", l: "West Lafayette, Indiana, United States", d: [{ b: "Cobalt Dragoon", c: "9-60 Elevate" }, { b: "Luster Dragoon", c: "8-70 Rubber Accel" }, { b: "Glory Valkyrie", c: "Kick" }] }
+  - { t: "2026-11-14", e: "Beyblade Cheese", l: "Auburn, Washington, United States", d: [{ b: "Glare Cyclops", c: "1-50 Low Rush" }, { b: "Hover Wyvern", c: "9-60 Kick" }, { b: "Glory Valkyrie", c: "Free Flat" }] }
+  - { t: "2026-11-13", e: "Friday Night Beyblades #103E: WBO Standard Format", l: "Phoenix, Arizona, United States", d: [{ b: "Cobalt Dragoon", c: "9-60 Elevate" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "1-50 Low Rush" }] }
+  - { t: "2026-11-13", e: "Friday Night Beyblades #103L: WBO Standard Format", l: "Phoenix, Arizona, United States", d: [{ b: "Sieg Superion", c: "9-60 Kick" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "7-60 Rush" }] }
+  - { t: "2026-11-12", e: "NWBO Independence Day", l: "West Nyack, New York, United States", d: [{ b: "Shark Scale", c: "5-50 Rush" }, { b: "Wizard Rod", c: "1-60 Free Ball" }, { b: "Glory Valkyrie", c: "Kick" }] }
+  - { t: "2026-11-12", e: "Benbale x brawl#11", l: "tel aviv, Israel", d: [{ b: "Shark Scale", c: "3-60 Rush" }, { b: "Wizard Rod", c: "1-60 Narrow" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }] }
+  - { t: "2026-11-12", e: "The Beyblade Takeoff #1", l: "Austin, Texas, United States", d: [{ b: "Cobalt Dragoon", c: "9-60 Elevate" }, { b: "Glory Valkyrie", c: "Kick" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
+  - { t: "2026-11-11", e: "Dave and busters monthly #17", l: "brooklyn, New York, United States", d: [{ b: "Aero Pegasus", c: "1-50 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "7-60 Taper" }] }
+  - { t: "2026-11-11", e: "Bursting Blades at The Conclave #48", l: "Lakeland, Florida, United States", d: [{ b: "Aero Pegasus", c: "3-60 Rush" }, { b: "Cobalt Dragoon", c: "5-70 Elevate" }, { b: "Shark Scale", c: "1-60 Low Orb" }] }
   - { t: "2026-11-10", e: "Lappland's Curio Cavern Clash 3!", l: "Mountlake Terrace, Washington, United States", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "9-60 Narrow" }] }
+  - { t: "2026-11-10", e: "Charlottesville Fight Club 10", l: "Charlottesville, Virginia, United States", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Phoenix Wing", c: "1-60 Low Rush" }, { b: "Shark Scale", c: "3-60 Narrow" }] }
+  - { t: "2026-11-10", e: "Sundown Showdown #2", l: "Virginia Beach, Virginia, United States", d: [{ b: "Hells Nether", c: "Rush" }, { b: "Glory Valkyrie", c: "Low Rush" }, { b: "Brachio Tread Tough Heavy", c: "9-60 Narrow" }] }
+  - { t: "2026-11-10", e: "Dave and Buster's RDU Week night Ranked #2- Version 2.0", l: "Cary, North Carolina, United States", d: [{ b: "Bahamut Blitz Break Heavy", c: "1-50 Low Rush" }, { b: "Silver Wolf", c: "9-60 Free Ball" }, { b: "Shark Scale", c: "1-60 Narrow" }] }
   - { t: "2026-11-09", e: "Money Monday #14", l: "brooklyn, New York, United States", d: [{ b: "Shark Scale", c: "7-60 Taper" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Aero Pegasus", c: "1-50 Low Rush" }] }
   - { t: "2026-11-09", e: "InBEYsion Weekly November 9th (Beyblade X)", l: "Thornhill, Ontario, Canada", d: [{ b: "Glory Valkyrie", c: "Kick" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "7-60 Rush" }] }
   - { t: "2026-11-09", e: "Teardown - X Limited 9/11/26", l: "Brisbane, Queensland, Australia", d: [{ b: "Dran Sword", c: "7-60 Low Rush" }, { b: "Knight Shield", c: "9-60 Narrow" }, { b: "Hells Scythe", c: "5-60 Hexa" }, { b: "Dran Sword", c: "1-60 Low Rush" }] }
+  - { t: "2026-11-09", e: "Beyblade X @ One Up TCG #1", l: "Tuscaloosa, Alabama, United States", d: [{ b: "Wizard Rod", c: "9-60 Ball" }, { b: "Shark Scale", c: "3-60 Narrow" }, { b: "Aero Pegasus", c: "1-60 Rush" }] }
   - { t: "2026-11-08", e: "PDX Ranked League S6E5", l: "Portland, Oregon, United States", d: [{ b: "Aero Pegasus", c: "9-60 Rush" }, { b: "Knight Shield", c: "1-60 Free Ball" }, { b: "Shark Scale", c: "3-60 Narrow" }] }
   - { t: "2026-11-08", e: "EXL Presents: The Blind Box Bonanza", l: "Pittsburgh, Pennsylvania, United States", d: [{ b: "Hells Nether", c: "Wedge" }, { b: "Emperor Tread Flow Heavy", c: "1-70 Kick" }, { b: "Dran Strike", c: "9-60 Rush" }] }
   - { t: "2026-11-08", e: "Boba & Beys Ranked 11/08/26", l: "Winter Garden, Florida, United States", d: [{ b: "Cobalt Dragoon", c: "5-60 Elevate" }, { b: "Bullet Griffon", c: "Jolt" }, { b: "Shark Scale", c: "3-60 Free Ball" }] }
@@ -1590,6 +1512,8 @@ event:
   - { t: "2026-11-08", e: "TTV Seattle (#5) Scrimmage: BLUE(C)LOCK", l: "Seattle, Washington, United States", d: [{ b: "Knight Shield", c: "9-60 Free Ball" }, { b: "Shark Scale", c: "3-60 Narrow" }, { b: "Aero Pegasus", c: "1-50 Rush" }] }
   - { t: "2026-11-08", e: "NXT LEGACI (2nd Chance)", l: "manhattan, New York, United States", d: [{ b: "Aero Pegasus", c: "3-60 Kick" }, { b: "Sieg Superion", c: "1-60 Hexa" }, { b: "Brachio Blast Wheel", c: "9-60 Taper" }] }
   - { t: "2026-11-08", e: "Beyblade X Sweaty Sundays @ 901 Games #10", l: "Memphis, Tennessee, United States", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Emperor Delta Peak Heavy", c: "9-60 Free Ball" }] }
+  - { t: "2026-11-08", e: "Ballad of Bey Tavern #2", l: "Charlottesville, Virginia, United States", d: [{ b: "Cobalt Dragoon", c: "5-60 Elevate" }, { b: "Golem Rock", c: "9-60 Orb" }, { b: "Sieg Superion", c: "7-60 Hexa" }] }
+  - { t: "2026-11-08", e: "Impulse Events - Meetup #10 \"Intuition\"", l: "Richmond, British Columbia, Canada", d: [{ b: "Knight Shield", c: "1-60 Free Ball" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }, { b: "Glory Valkyrie", c: "Level" }, { b: "Shark Scale", c: "3-60 Narrow" }] }
   - { t: "2026-11-07", e: "Ai no Athlete Cup 53-1", l: "Japan", d: [{ b: "Knight Shield", c: "9-60 Free Ball" }, { b: "Shark Scale", c: "1-60 Low Rush" }, { b: "Wizard Rod", c: "3-60 Ball" }] }
   - { t: "2026-11-07", e: "Ai no Athlete Cup 53-2", l: "Japan", d: [{ b: "Knight Shield", c: "9-60 Free Ball" }, { b: "Shark Scale", c: "1-60 Low Rush" }, { b: "Glory Valkyrie", c: "Rush" }] }
   - { t: "2026-11-07", e: "No Limit Blading #25", l: "Kettering, Ohio, United States", d: [{ b: "Glory Valkyrie", c: "Rush" }, { b: "Aero Pegasus", c: "9-60 Ball" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
@@ -2473,160 +2397,3 @@ event:
   - { t: "2026-06-01", e: "Dave and busters weekly 16", l: "", d: [{ b: "Aero Pegasus", c: "7-60 Rush" }, { b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }] }
   - { t: "2026-06-01", e: "On The Play Gaming 2", l: "", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Silver Wolf", c: "9-60 Free Ball" }, { b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }] }
   - { t: "2026-06-01", e: "Yuudachi TCG Arena FT Phantom Dragoon Battle League Ranked 2", l: "", d: [{ b: "Mummy Curse", c: "1-60 Wedge" }, { b: "Shark Scale", c: "9-60 Free Ball" }, { b: "Aero Pegasus", c: "1-70 Rush" }] }
-  - { t: "2026-05-31", e: "Ai no Athlete Cup 44-1", l: "Japan", d: [{ b: "Wizard Rod", c: "1-60 Level" }, { b: "Shark Scale", c: "1-70 Low Rush" }] }
-  - { t: "2026-05-31", e: "Ai no Athlete Cup 44-2", l: "Japan", d: [{ b: "Wizard Rod", c: "9-60 Free Ball" }, { b: "Aero Pegasus", c: "7-60 Hexa" }, { b: "Shark Scale", c: "1-60 Level" }] }
-  - { t: "2026-05-31", e: "無限魂", l: "Taiwan", d: [{ b: "Shark Scale", c: "3-60 Low Orb" }, { b: "Aero Pegasus", c: "7-60 Rush" }, { b: "Wizard Rod", c: "9-60 Hexa" }] }
-  - { t: "2026-05-31", e: "King Of Braves Challenge 3 on 3 Beyblade X Tournament NWBBL week 3", l: "", d: [{ b: "Shark Scale", c: "3-60 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Phoenix Wing", c: "9-60 Rush" }] }
-  - { t: "2026-05-31", e: "Voxel X Beyblade Tournament 10", l: "", d: [{ b: "Cobalt Dragoon", c: "5-60 Elevate" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "1-70 Low Rush" }] }
-  - { t: "2026-05-31", e: "PDX Hybrid Series 6", l: "", d: [{ b: "Cobalt Dragoon", c: "9-60 Elevate" }, { b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-31", e: "AUTO X13", l: "", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Cobalt Dragoon", c: "5-60 Elevate" }, { b: "Shark Scale", c: "3-60 Jolt" }] }
-  - { t: "2026-05-31", e: "TTTs BBX Tournament TT XStadiums 31MAY26", l: "", d: [{ b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Emperor Delta Break Heavy", c: "3-60 Low Rush" }, { b: "Cobalt Dragoon", c: "5-60 Elevate" }] }
-  - { t: "2026-05-31", e: "Raftel Spin to Burst Over Xtreme Summer Chapter 4 31 05 26", l: "", d: [{ b: "Hover Wyvern", c: "1-60 Rush" }, { b: "Emperor Rage Flow Heavy", c: "9-60 Low Rush" }, { b: "Shark Scale", c: "3-60 Free Ball" }] }
-  - { t: "2026-05-31", e: "Heavens Piercer 3", l: "", d: [{ b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Wizard Rod", c: "1-60 Free Ball" }, { b: "Fox Blast Heavy", c: "1-50 Kick" }] }
-  - { t: "2026-05-31", e: "DFW Beyblades Weekly Tournament 126", l: "", d: [{ b: "Phoenix Wing", c: "1-60 Level" }, { b: "Silver Wolf", c: "1-80 Free Ball" }, { b: "Hover Wyvern", c: "9-60 Kick" }] }
-  - { t: "2026-05-31", e: "Boba and Beys 5 31 26", l: "", d: [{ b: "Aero Pegasus", c: "1-50 Low Rush" }, { b: "Wizard Rod", c: "1-80 Free Ball" }, { b: "Shark Scale", c: "1-70 Kick" }] }
-  - { t: "2026-05-31", e: "The Gamers Lodge NorthWest League Season 2 Week 1", l: "", d: [{ b: "Hover Wyvern", c: "1-60 Kick" }, { b: "Wizard Rod", c: "5-60 Hexa" }, { b: "Shark Scale", c: "1-70 Low Rush" }] }
-  - { t: "2026-05-31", e: "Vegas Bladerz Weekly Ranked Tournament 05 31 2026", l: "", d: [{ b: "Shark Scale", c: "3-60 Wedge" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Aero Pegasus", c: "7-60 Point" }] }
-  - { t: "2026-05-31", e: "XBL 3 Celestial Storm ✦ LOCKED IN ✦ W0", l: "", d: [{ b: "Emperor Blitz Break Heavy", c: "1-50 Flat" }, { b: "Meteor Dragoon", c: "7-70 Level" }, { b: "Dran Strike", c: "3-60 Kick" }] }
-  - { t: "2026-05-31", e: "Bladers in the Valley 1 Nerd Haven Games", l: "", d: [{ b: "Phoenix Wing", c: "1-60 Rush" }, { b: "Valor Bison", c: "Kick" }, { b: "Bullet Griffon", c: "Level" }, { b: "Shark Scale", c: "9-60 Low Orb" }, { b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Shark Scale", c: "3-60 Free Ball" }] }
-  - { t: "2026-05-31", e: "Tallahassee Beyblade Monthly Tournament Toasty Taiyaki", l: "", d: [{ b: "Emperor Blast Heavy", c: "7-60 Kick" }, { b: "Golem Rock", c: "1-60 Wedge" }, { b: "Wizard Rod", c: "5-60 Hexa" }] }
-  - { t: "2026-05-31", e: "Pandemonium games Beyblade Seniors May", l: "", d: [{ b: "Golem Rock", c: "9-60 Low Orb" }, { b: "Wizard Rod", c: "3-60 Hexa" }, { b: "Silver Wolf", c: "1-60 Free Ball" }] }
-  - { t: "2026-05-31", e: "The Snake Pit Finale", l: "", d: [{ b: "Shark Scale", c: "1-60 Rush" }, { b: "Aero Pegasus", c: "3-60 Low Rush" }, { b: "Golem Rock", c: "9-60 Wedge" }] }
-  - { t: "2026-05-31", e: "Ring of Beyblade", l: "Vancouver", d: [{ b: "Shark Scale", c: "1-60 Free Ball" }, { b: "Aero Pegasus", c: "1-70 Rush" }, { b: "Cobalt Dragoon", c: "5-60 Elevate" }] }
-  - { t: "2026-05-31", e: "Dallas Beyblade Association Classic 10", l: "Dallas", d: [{ b: "Mummy Curse", c: "7-60 Low Orb" }, { b: "Knight Lance", c: "1-60 Under Needle" }, { b: "Rhino Horn", c: "1-80 Low Rush" }, { b: "Knight Lance", c: "9-60 Low Orb" }, { b: "Mummy Curse", c: "1-60 Under Needle" }, { b: "Phoenix Wing", c: "3-60 Low Rush" }, { b: "Tyranno Beat", c: "3-60 Low Rush" }] }
-  - { t: "2026-05-31", e: "LGHS Ranked Season 2 #9", l: "Canada, Manitoba, Canada", d: [{ b: "Wizard Rod", c: "9-60 Kick" }, { b: "Dran Strike", c: "3-60 Low Rush" }, { b: "Shark Scale", c: "1-70 Rubber Accel" }] }
-  - { t: "2026-05-30", e: "木蘭盃（新北泰山區）", l: "New Taipei City, Taiwan", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "9-60 Free Ball" }, { b: "Phoenix Wing", c: "7-60 Rush" }] }
-  - { t: "2026-05-30", e: "Ramona Buff to CX", l: "", d: [{ b: "Bahamut Blitz Break Heavy", c: "1-60 Low Rush" }, { b: "Aero Pegasus", c: "1-80 Rush" }, { b: "Emperor Blast Wheel", c: "9-60 Hexa" }] }
-  - { t: "2026-05-30", e: "Krakenhits X Beyblade Tournament 22 Super Stock Bladers", l: "", d: [{ b: "Bullet Griffon", c: "Hexa" }, { b: "Cobalt Dragoon", c: "9-60 Flat" }, { b: "Golem Rock", c: "1-60 Under Needle" }] }
-  - { t: "2026-05-30", e: "Scott Louisiana Unranked Beyblade X Standard BBX 05 30 2026", l: "Louisiana", d: [{ b: "Aero Pegasus", c: "1-50 Kick" }, { b: "Aero Pegasus", c: "1-60 Kick" }, { b: "Bullet Griffon", c: "Hexa" }, { b: "Phoenix Wing", c: "3-60 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-30", e: "Nook Arena 36", l: "", d: [{ b: "Golem Rock", c: "9-60 Bound Spike" }, { b: "Silver Wolf", c: "3-60 Free Ball" }, { b: "Red Hulk", c: "9-70 Rush" }] }
-  - { t: "2026-05-30", e: "Bankai Bladers May Beyblade X Tournament", l: "", d: [{ b: "Shark Scale", c: "1-60 Low Rush" }, { b: "Cobalt Dragoon", c: "5-60 Elevate" }, { b: "Silver Wolf", c: "9-60 Free Ball" }] }
-  - { t: "2026-05-30", e: "Waffles and Enthusiasm Beyblade Xtreme Spin Showdown", l: "", d: [{ b: "Shark Scale", c: "5-60 Free Ball" }, { b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Wizard Rod", c: "1-60 Ball" }] }
-  - { t: "2026-05-30", e: "Edmonton AB 2026 May the Bey's Fly", l: "Edmonton", d: [{ b: "Shark Scale", c: "3-60 Jolt" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Silver Wolf", c: "9-60 Free Ball" }] }
-  - { t: "2026-05-30", e: "ICT's First Beyblade X Tournament", l: "", d: [{ b: "Shark Scale", c: "9-60 Free Ball" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Aero Pegasus", c: "7-60 Rush" }, { b: "Wizard Rod", c: "1-60 Ball" }, { b: "Bullet Griffon", c: "Hexa" }, { b: "Cerberus Blast Wheel", c: "9-60 Hexa" }] }
-  - { t: "2026-05-30", e: "Nook Arena 35", l: "", d: [{ b: "Bullet Griffon", c: "Merge" }, { b: "Shark Edge", c: "1-50 Hexa" }, { b: "Meteor Dragoon", c: "9-60 Elevate" }] }
-  - { t: "2026-05-30", e: "Waltz Party I", l: "Waterford, MI, United States", d: [{ b: "Dran Strike", c: "3-60 Level" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "1-70 Low Rush" }] }
-  - { t: "2026-05-29", e: "無限魂", l: "Taiwan", d: [{ b: "Golem Rock", c: "9-60 Kick" }, { b: "Dran Strike", c: "9-70 Low Rush" }, { b: "Emperor Delta Peak Heavy", c: "7-60 Hexa" }] }
-  - { t: "2026-05-29", e: "DFW Beyblades Community Game Night 39", l: "", d: [{ b: "Pegasus Blast Heavy", c: "9-60 Level" }, { b: "Shark Scale", c: "1-70 Free Ball" }, { b: "Meteor Dragoon", c: "1-50 Low Rush" }] }
-  - { t: "2026-05-28", e: "Bricks Heroes Ranked May 2026", l: "", d: [{ b: "Cobalt Dragoon", c: "9-60 Elevate" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "3-60 Free Ball" }] }
-  - { t: "2026-05-28", e: "Force Spin Frenzy", l: "", d: [{ b: "Aero Pegasus", c: "9-60 Low Orb" }, { b: "Pegasus Blast Slash", c: "3-60 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-28", e: "The Gamer Lodge Weekly May 28th CROSSGEN Event", l: "", d: [{ b: "Cobalt Dragoon", c: "9-60 Elevate" }, { b: "Unicorn Delta Peak Heavy", c: "3-60 Kick" }, { b: "Lightning L-Drago (Rapid-Hit Type)", c: "7-60 Level" }] }
-  - { t: "2026-05-28", e: "Big Chillin Bad Machines 3 1 Blade 3 Combos Rod Shark Banned", l: "", d: [{ b: "Unicorn Blast Heavy", c: "1-50 Kick" }, { b: "Wolf Blast Free", c: "9-60 Free Ball" }, { b: "Pegasus Blast Wheel", c: "3-60 Hexa" }] }
-  - { t: "2026-05-28", e: "Clashing Waves WBO Ranked 3", l: "", d: [{ b: "Hover Wyvern", c: "9-60 Rush" }, { b: "Shark Scale", c: "3-60 Kick" }, { b: "Wizard Rod", c: "1-60 Free Ball" }] }
-  - { t: "2026-05-28", e: "BEYHAVEN 05 28 26", l: "", d: [{ b: "Phoenix Rudder", c: "9-70 Low Rush" }, { b: "Knight Lance", c: "6-60 Low Flat" }, { b: "Phoenix Wing", c: "1-80 Kick" }] }
-  - { t: "2026-05-28", e: "Dallas Beyblade Association Duel Of The Fates 2 Classic 9", l: "Dallas", d: [{ b: "Knight Shield", c: "7-70 Hexa" }, { b: "Red Hulk", c: "4-50 Unite" }, { b: "Knight Lance", c: "9-60 Low Orb" }, { b: "Rhino Horn", c: "1-80 Low Rush" }, { b: "Rhino Horn", c: "7-70 Flat" }, { b: "Obi-Wan Kenobi", c: "6-60 Free Ball" }, { b: "Knight Shield", c: "1-60 Under Needle" }, { b: "Knight Shield", c: "7-60 Elevate" }] }
-  - { t: "2026-05-27", e: "Bursting Blades at The Conclave 16", l: "", d: [{ b: "Meteor Dragoon", c: "7-70 Level" }, { b: "Silver Wolf", c: "9-60 Orb" }, { b: "Wizard Rod", c: "1-60 Low Orb" }] }
-  - { t: "2026-05-27", e: "Dave and busters weekly 15", l: "", d: [{ b: "Aero Pegasus", c: "7-60 Rush" }, { b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-27", e: "Bursting Blades at The Conclave 15", l: "", d: [{ b: "Meteor Dragoon", c: "7-70 Level" }, { b: "Silver Wolf", c: "9-60 Orb" }, { b: "Wizard Rod", c: "1-60 Low Orb" }] }
-  - { t: "2026-05-27", e: "Weekly Humble Rumble BBX 4", l: "", d: [{ b: "Shark Scale", c: "3-60 Rush" }, { b: "Wizard Rod", c: "1-60 Free Ball" }, { b: "Meteor Dragoon", c: "7-70 Level" }] }
-  - { t: "2026-05-27", e: "Virginia Beach VA Dave And Buster's Beyblade X Tournament 3 RANKED", l: "Virginia", d: [{ b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Hover Wyvern", c: "9-60 Kick" }, { b: "Bullet Griffon", c: "Unite" }] }
-  - { t: "2026-05-27", e: "Jester's Gallery Round Robin", l: "Waterford, MI, United States", d: [{ b: "Aero Pegasus", c: "1-70 Low Rush" }, { b: "Cobalt Dragoon", c: "5-60 Elevate" }, { b: "Wizard Rod", c: "9-60 Ball" }] }
-  - { t: "2026-05-26", e: "DFW Beyblades Weekly Tournament 125", l: "", d: [{ b: "Bullet Griffon", c: "Merge" }, { b: "Shark Scale", c: "1-50 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-26", e: "3 on 3 1 Sideboard Bey May The Odds Be Ever In Your Favor Beybladin X Spokane", l: "", d: [{ b: "Cobalt Dragoon", c: "7-60 Elevate" }, { b: "Phoenix Wing", c: "3-70 Flat" }, { b: "Rhino Blast Odd", c: "1-60 Kick" }, { b: "Rhino Fortress Guard Wheel", c: "9-60 Hexa" }] }
-  - { t: "2026-05-25", e: "Teardown X Limited 25 5 26", l: "", d: [{ b: "Phoenix Rudder", c: "9-70 Free Ball" }, { b: "Bite Croc", c: "3-60 Low Rush" }, { b: "Shark Edge", c: "9-60 Kick" }] }
-  - { t: "2026-05-25", e: "Yuudachi TCG Arena FT Phantom Dragoon Battle League Ranked 1", l: "", d: [{ b: "Shark Scale", c: "4-50 Kick" }, { b: "Hells Delta Peak Heavy", c: "9-60 Jolt" }, { b: "Meteor Dragoon", c: "9-70 Elevate" }] }
-  - { t: "2026-05-24", e: "羽智波 T2盃 戰鬥陀螺交流賽（UCHIHASPORTS）", l: "Taiwan", d: [{ b: "Hells Reaper", c: "5-70 Trans Kick" }, { b: "Roar Tyranno", c: "1-70 Level" }, { b: "Bullet Griffon", c: "Hexa" }] }
-  - { t: "2026-05-24", e: "DFW Beyblades Weekly Tournament 124 Duos Tournament", l: "", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Golem Rock", c: "6-60 Wedge" }, { b: "Shark Scale", c: "3-70 Low Rush" }, { b: "Hover Wyvern", c: "9-60 Kick" }] }
-  - { t: "2026-05-24", e: "Pokébeys 2 Battle to the Brink Sponsored by Mall of Toys", l: "", d: [{ b: "Silver Wolf", c: "9-60 Free Ball" }, { b: "Bullet Griffon", c: "Hexa" }, { b: "Cobalt Drake", c: "5-60 Low Flat" }, { b: "Hover Wyvern", c: "1-60 Kick" }, { b: "Samurai Calibur", c: "9-70 Low Rush" }, { b: "Hells Eclipse Dual", c: "5-70 Level" }] }
-  - { t: "2026-05-24", e: "Krakenhits X Beyblade Tournament 21 Unranked Semi Limited", l: "", d: [{ b: "Phoenix Wing", c: "8-70 Point" }, { b: "Cobalt Dragoon", c: "7-70 Elevate" }, { b: "Aero Pegasus", c: "9-70 Low Orb" }] }
-  - { t: "2026-05-24", e: "Rocky Mountain X Treme 7 S2", l: "", d: [{ b: "Silver Wolf", c: "9-60 Ball" }, { b: "Phoenix Wing", c: "3-60 Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-24", e: "Temecula Valley Blading in T Town 16", l: "", d: [{ b: "Scorpio Spear", c: "9-60 Kick" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Cobalt Dragoon", c: "5-60 Elevate" }] }
-  - { t: "2026-05-24", e: "PDX Featherweight Fight Club 2", l: "", d: [{ b: "Bite Croc", c: "5-60 Low Rush" }, { b: "Hells Scythe", c: "7-80 Hexa" }, { b: "Hells Hammer", c: "7-60 Taper" }] }
-  - { t: "2026-05-24", e: "PDX Locals S5E1S", l: "", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Bullet Griffon", c: "Merge" }, { b: "Wizard Rod", c: "9-60 Free Ball" }, { b: "Shark Scale", c: "5-60 Level" }] }
-  - { t: "2026-05-24", e: "The Genesis Series 1 VENUE UPDATE", l: "", d: [{ b: "Shark Scale", c: "3-60 Low Orb" }, { b: "Hover Wyvern", c: "9-60 Rush" }, { b: "Wizard Rod", c: "1-60 Free Ball" }] }
-  - { t: "2026-05-24", e: "Ranked Rotty’s", l: "", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Silver Wolf", c: "9-60 Free Ball" }, { b: "Shark Scale", c: "1-70 Level" }] }
-  - { t: "2026-05-24", e: "Boba and Beys 5 24 26", l: "", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Wizard Rod", c: "1-60 Free Ball" }, { b: "Unicorn Delta Peak Heavy", c: "7-60 Low Rush" }] }
-  - { t: "2026-05-24", e: "Raftel Spin to Burst Over Xtreme Summer Chapter 3 24 05 26", l: "", d: [{ b: "Dran Buster", c: "3-60 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Hover Wyvern", c: "9-60 Rush" }] }
-  - { t: "2026-05-24", e: "Exlipse Arena I", l: "", d: [{ b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Shark Scale", c: "1-70 Kick" }, { b: "Dran Strike", c: "9-60 Jolt" }] }
-  - { t: "2026-05-24", e: "CVB Summer Dash 2", l: "", d: [{ b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Knight Mail", c: "9-60 Low Rush" }, { b: "Mummy Curse", c: "7-70 Wedge" }] }
-  - { t: "2026-05-24", e: "King Of Braves Challenge 3 on 3 Beyblade X Tournament preseason warmup", l: "", d: [{ b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Silver Wolf", c: "9-60 Free Ball" }, { b: "Shark Scale", c: "1-70 Low Rush" }] }
-  - { t: "2026-05-24", e: "XGEN XBL 3 Pre Season Week 9", l: "", d: [{ b: "Rock Leone", c: "7-60 Unite" }, { b: "Aero Pegasus", c: "9-60 Point" }, { b: "Unicorn Delta Peak Heavy", c: "3-60 Kick" }] }
-  - { t: "2026-05-24", e: "Vegas Bladerz Weekly Ranked Tournament 05 24 2026", l: "", d: [{ b: "Shark Scale", c: "3-60 Orb" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Aero Pegasus", c: "9-60 Level" }] }
-  - { t: "2026-05-24", e: "Achilles X Bachelor Party Tournament Season 2 Ranked Event", l: "", d: [{ b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Wizard Rod", c: "1-80 Hexa" }, { b: "Cobalt Dragoon", c: "5-60 Elevate" }] }
-  - { t: "2026-05-24", e: "Spin For Initiative Swords Spoons 3", l: "", d: [{ b: "Shark Scale", c: "3-60 Rush" }, { b: "Wizard Blast Heavy", c: "9-60 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-24", e: "The Bladerverse at NXT Legaci Gaming Weekly 3", l: "", d: [{ b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Wizard Rod", c: "9-60 Wedge" }, { b: "Shark Scale", c: "1-70 Kick" }] }
-  - { t: "2026-05-24", e: "String Fighter Dran Strike", l: "Calgary", d: [{ b: "Shark Scale", c: "1-50 Free Ball" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Golem Rock", c: "9-60 Wedge" }] }
-  - { t: "2026-05-24", e: "Beyblade Dojo Series 3", l: "", d: [{ b: "Golem Rock", c: "9-60 Free Ball" }, { b: "Wizard Rod", c: "1-60 Rush" }, { b: "Shark Scale", c: "1-70 Low Rush" }] }
-  - { t: "2026-05-24", e: "Imperial Sins The 9th GhostCircle of Hexa", l: "Canada", d: [{ b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Valkyrie Blast Heavy", c: "9-60 Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Scorpio Spear", c: "9-60 Free Ball" }, { b: "Shark Scale", c: "1-60 Rush" }, { b: "Wizard Rod", c: "3-60 Ball" }] }
-  - { t: "2026-05-24", e: "Beycon 2026 Full Weekend Pass Prize Tournament Beybladin X Spokane", l: "", d: [{ b: "Rhino Blast Wheel", c: "9-60 Y" }, { b: "Rhino Fortress Wheel", c: "8-70 Hexa" }, { b: "Samurai Saber", c: "9-60 Elevate" }, { b: "Samurai Saber", c: "3-60 Elevate" }, { b: "Golem Rock", c: "1-50 Low Rush" }] }
-  - { t: "2026-05-24", e: "LGHS Ranked Season 2 #8", l: "Winnipeg, Manitoba, Canada", d: [{ b: "Shark Scale", c: "7-60 Rubber Accel" }, { b: "Wizard Rod", c: "1-60 Free Ball" }, { b: "Aero Pegasus", c: "1-70 Low Rush" }] }
-  - { t: "2026-05-23", e: "Limited: Modified Budget [+] Tournament", l: "Pavia, Philippines", d: [{ b: "Bahamut Delta Peak Jaggy", c: "9-70 Low Orb" }, { b: "Valkyrie Rage Flow Heavy", c: "9-60 Low Rush" }, { b: "Emperor Blitz Break Massive", c: "1-50 Rush" }] }
-  - { t: "2026-05-23", e: "Curio Cavern Baltimore Local Saturday Tournament 05 23 26", l: "Baltimore", d: [{ b: "Unicorn Delta Peak Heavy", c: "3-60 Kick" }, { b: "Shark Scale", c: "9-60 Free Ball" }, { b: "Wizard Rod", c: "6-60 Hexa" }] }
-  - { t: "2026-05-23", e: "Queen City Classic Skyfall", l: "", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Aero Pegasus", c: "5-60 Rush" }, { b: "Shark Scale", c: "1-70 Low Rush" }] }
-  - { t: "2026-05-23", e: "No Limit Blading 15", l: "", d: [{ b: "Shark Scale", c: "1-60 Low Rush" }, { b: "Hover Wyvern", c: "9-60 Jolt" }, { b: "Emperor Blast Heavy", c: "1-50 Low Flat" }, { b: "Meteor Dragoon", c: "7-60 Level" }, { b: "Aero Pegasus", c: "3-60 Rush" }] }
-  - { t: "2026-05-23", e: "Scott Louisiana Unranked Beyblade X Standard BBX 05 23 2026", l: "Louisiana", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Bullet Griffon", c: "Hexa" }, { b: "Bullet Griffon", c: "Unite" }, { b: "Clock Mirage", c: "7-55 Under Needle" }, { b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Unicorn Delta Peak Knuckle", c: "1-60 Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-23", e: "The Cooler BulletGriffon", l: "", d: [{ b: "Clock Mirage", c: "4-55 Low Orb" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Emperor Reaper Free", c: "9-60 Free Ball" }] }
-  - { t: "2026-05-23", e: "Voyager park X 5 23 2026", l: "", d: [{ b: "Cobalt Dragoon", c: "5-60 Elevate" }, { b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Emperor Delta Peak Heavy", c: "3-60 Low Rush" }] }
-  - { t: "2026-05-23", e: "Benji Cup 2026", l: "", d: [{ b: "Bahamut Blast Heavy", c: "9-60 Kick" }, { b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-23", e: "Spring Of Beyblade", l: "", d: [{ b: "Cobalt Dragoon", c: "9-60 Elevate" }, { b: "Shark Scale", c: "1-60 Kick" }, { b: "Meteor Dragoon", c: "7-60 Level" }] }
-  - { t: "2026-05-23", e: "Neophoenix’s Crimson Storm Gauntlet", l: "", d: [{ b: "Aero Pegasus", c: "1-70 Free Flat" }, { b: "Shark Scale", c: "1-50 Jolt" }, { b: "Silver Wolf", c: "1-60 Hexa" }] }
-  - { t: "2026-05-23", e: "SuperStar Card Gaming Local Tournament 05 23 26", l: "Baltimore", d: [{ b: "Shark Scale", c: "9-60 Free Ball" }, { b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Wizard Rod", c: "6-60 Hexa" }] }
-  - { t: "2026-05-23", e: "NEBO Presents NEBOMANIA 2 Monthly 16", l: "", d: [{ b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Shark Scale", c: "1-50 Level" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }] }
-  - { t: "2026-05-23", e: "Nook Arena 34", l: "", d: [{ b: "Bullet Griffon", c: "Hexa" }, { b: "Clock Mirage", c: "7-55 Elevate" }, { b: "Hover Wyvern", c: "1-60 Rush" }] }
-  - { t: "2026-05-23", e: "X Masters 49", l: "", d: [{ b: "Cobalt Dragoon", c: "1-50 Level" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Meteor Dragoon", c: "9-60 Elevate" }] }
-  - { t: "2026-05-23", e: "Manassas Curio Locals 05 23 26", l: "", d: [{ b: "Aero Pegasus", c: "9-60 Rush" }, { b: "Shark Scale", c: "1-50 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-22", e: "Curio Cavern Baltimore Friday Night Smackdown 5 22 2026", l: "Baltimore", d: [{ b: "Wolf Delta Peak Heavy", c: "3-60 Low Rush" }, { b: "Wizard Rod", c: "6-60 Hexa" }, { b: "Shark Scale", c: "1-60 Rush" }] }
-  - { t: "2026-05-22", e: "GROUND ZERO BEFORE THE SKY FALLS", l: "", d: [{ b: "Aero Pegasus", c: "9-60 Level" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "7-70 Low Rush" }] }
-  - { t: "2026-05-22", e: "PDX Ranked Fridays 9", l: "", d: [{ b: "Aero Pegasus", c: "1-50 Low Rush" }, { b: "Pegasus Blast Heavy", c: "1-60 Kick" }, { b: "Shark Scale", c: "9-60 Wedge" }, { b: "Meteor Dragoon", c: "6-60 Level" }] }
-  - { t: "2026-05-22", e: "The Gamer Lodge Weekly May 21th", l: "", d: [{ b: "Bullet Griffon", c: "Hexa" }, { b: "Unicorn Delta Peak Heavy", c: "3-60 Kick" }, { b: "Valkyrie Blast Slash", c: "8-70 Low Rush" }] }
-  - { t: "2026-05-22", e: "GottaGacha Locals", l: "Warren, MI, United States", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "1-70 Level" }, { b: "Hover Wyvern", c: "9-60 Kick" }] }
-  - { t: "2026-05-21", e: "NCBBX Test 7 Dragons Hoard", l: "", d: [{ b: "Cobalt Dragoon", c: "1-50 Elevate" }, { b: "Shark Scale", c: "5-60 Low Rush" }, { b: "Aero Pegasus", c: "1-60 Rush" }] }
-  - { t: "2026-05-21", e: "BEYHAVEN MAY", l: "", d: [{ b: "Aero Pegasus", c: "1-50 Low Rush" }, { b: "Shark Scale", c: "3-60 Taper" }, { b: "Wizard Rod", c: "1-60 Free Ball" }] }
-  - { t: "2026-05-21", e: "New Realm x Anime North Qualifier", l: "", d: [{ b: "Shark Scale", c: "1-50 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Phoenix Wing", c: "9-60 Rush" }] }
-  - { t: "2026-05-20", e: "Dave and Busters monthly 10 BEYCON QUALIFIER", l: "", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-20", e: "Bursting Blades at The Conclave 14", l: "", d: [{ b: "Meteor Dragoon", c: "1-70 Level" }, { b: "Samurai Calibur", c: "1-60 Wall Ball" }, { b: "Phoenix Wing", c: "3-60 Rush" }] }
-  - { t: "2026-05-20", e: "Pyrolume’s BBX 2", l: "", d: [{ b: "Aero Pegasus", c: "1-70 Rush" }, { b: "Clock Mirage", c: "7-55 Low Orb" }, { b: "Shark Scale", c: "1-60 Low Rush" }] }
-  - { t: "2026-05-20", e: "Bursting Blades at The Conclave 13", l: "", d: [{ b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }] }
-  - { t: "2026-05-20", e: "Weekly Humble Rumble BBX 3", l: "", d: [{ b: "Shark Scale", c: "1-60 Rush" }, { b: "Pegasus Blast Slash", c: "9-60 Point" }, { b: "Shark Edge", c: "3-60 Hexa" }] }
-  - { t: "2026-05-19", e: "DFW Beyblades Weekly Tournament 123 Duos Tournament", l: "", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Mummy Curse", c: "7-60 Wedge" }, { b: "Shark Scale", c: "9-60 Free Ball" }] }
-  - { t: "2026-05-19", e: "The Joyful Toad Weekly Standard 38", l: "", d: [{ b: "Bullet Griffon", c: "Rubber Accel" }, { b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Dran Strike", c: "9-70 Low Rush" }] }
-  - { t: "2026-05-18", e: "Dave and Busters weekly 14", l: "", d: [{ b: "Valkyrie Blast Heavy", c: "7-60 Rush" }, { b: "Golem Rock", c: "9-60 Free Ball" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-17", e: "Dreamhack Beyblade X Swiss", l: "", d: [{ b: "Bullet Griffon", c: "Hexa" }] }
-  - { t: "2026-05-17", e: "Vancouver CX Cup", l: "Vancouver", d: [{ b: "Wolf Blast Free", c: "6-60 Free Ball" }, { b: "Sol Eclipse Knuckle", c: "1-60 Low Rush" }, { b: "Wizard Might Heavy", c: "8-70 Low Orb" }, { b: "Emperor Blitz Heavy", c: "1-50 Jolt" }] }
-  - { t: "2026-05-17", e: "Blades of Cold Steel 4", l: "", d: [{ b: "Wizard Rod", c: "1-60 Free Ball" }, { b: "Bullet Griffon", c: "Jolt" }, { b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Emperor Delta Peak Heavy", c: "9-60 Kick" }] }
-  - { t: "2026-05-17", e: "Dragons hoard beyblade x", l: "", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "9-60 Free Ball" }] }
-  - { t: "2026-05-17", e: "THE FINAL CHAOS 17MAY26", l: "", d: [{ b: "Shark Scale", c: "3-60 Taper" }, { b: "Wizard Rod", c: "1-50 Hexa" }, { b: "Aero Pegasus", c: "1-60 Kick" }] }
-  - { t: "2026-05-17", e: "DFW Beyblades Weekly Tournament 122", l: "", d: [{ b: "Knight Mail", c: "1-50 Ignition" }, { b: "Shark Scale", c: "9-60 Free Ball" }, { b: "Aero Pegasus", c: "1-60 Low Rush" }] }
-  - { t: "2026-05-17", e: "Boba and Beys 5 17 26", l: "", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Wizard Rod", c: "1-60 Unite" }, { b: "Pegasus Rage Flow Knuckle", c: "9-60 Low Rush" }] }
-  - { t: "2026-05-17", e: "PRO LEAGUE CDMX RANKED ROUND 05", l: "", d: [{ b: "Shark Scale", c: "3-60 Point" }, { b: "Hover Wyvern", c: "9-60 Jolt" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-17", e: "NWBBL Pre Season Warm Up", l: "", d: [{ b: "Unicorn Delta Flow Heavy", c: "3-60 Kick" }, { b: "Bullet Griffon", c: "Hexa" }, { b: "Shark Scale", c: "9-60 Low Rush" }] }
-  - { t: "2026-05-17", e: "The Bladerverse at NXT Legaci Gaming Weekly 2", l: "", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Mummy Curse", c: "9-60 Wedge" }, { b: "Shark Scale", c: "3-60 Low Rush" }] }
-  - { t: "2026-05-17", e: "Raftel Spin to Burst Over Xtreme Summer Chapter 2 17 05 26", l: "", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Meteor Dragoon", c: "7-70 Level" }, { b: "Shark Scale", c: "9-60 Low Rush" }] }
-  - { t: "2026-05-17", e: "Beyblade X Bad Machines 5 Beyblade Mayblades", l: "", d: [{ b: "Aero Pegasus", c: "1-80 Rush" }, { b: "Shark Scale", c: "1-60 Kick" }, { b: "Silver Wolf", c: "9-60 Free Ball" }] }
-  - { t: "2026-05-17", e: "Calgary Spring Major 2026", l: "Calgary", d: [{ b: "Shark Scale", c: "3-60 Kick" }, { b: "Bullet Griffon", c: "Hexa" }, { b: "Wizard Rod", c: "1-60 Free Ball" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Clock Mirage", c: "7-55 Free Ball" }] }
-  - { t: "2026-05-17", e: "NEBO X Third Space 4", l: "", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Wizard Rod", c: "1-60 Free Ball" }, { b: "Shark Scale", c: "1-70 Low Rush" }] }
-  - { t: "2026-05-17", e: "Virginia Beach TIDEWATER COMICON 2026 Beyblade X Tournament Main event ON STAGE", l: "Virginia", d: [{ b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }, { b: "Shark Scale", c: "1-70 Low Rush" }] }
-  - { t: "2026-05-17", e: "FATAL ERROR Aerial Assault 17 5 26", l: "", d: [{ b: "Hover Wyvern", c: "9-60 Jolt" }, { b: "Impact Drake", c: "3-60 Low Rush" }, { b: "Meteor Dragoon", c: "7-70 Level" }] }
-  - { t: "2026-05-17", e: "Dallas Beyblade Association Open 15", l: "Dallas", d: [{ b: "Impact Drake", c: "1-60 Level" }, { b: "Meteor Dragoon", c: "5-60 Elevate" }, { b: "Cobalt Dragoon", c: "7-60 Y" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Knight Shield", c: "1-60 Wedge" }] }
-  - { t: "2026-05-17", e: "Portland Trail Bladers Tournament 23", l: "Portland", d: [{ b: "Hover Wyvern", c: "9-60 Unite" }, { b: "Aero Pegasus", c: "1-50 Kick" }, { b: "Wizard Rod", c: "1-70 Hexa" }] }
-  - { t: "2026-05-16", e: "Ai no Athlete Cup 43", l: "Japan", d: [{ b: "Aero Pegasus", c: "7-60 Kick" }, { b: "Shark Scale", c: "9-60 Hexa" }, { b: "Wizard Rod", c: "1-70 Level" }] }
-  - { t: "2026-05-16", e: "ALL ATTACK BITS!", l: "Pavia, Philippines", d: [{ b: "Phoenix Wing", c: "1-60 Rush" }, { b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Wizard Rod", c: "3-60 Level" }] }
-  - { t: "2026-05-16", e: "Curio Cavern Baltimore Local Saturday Tournament 05 16 26", l: "Baltimore", d: [{ b: "Wolf Delta Peak Heavy", c: "3-60 Low Rush" }, { b: "Wizard Rod", c: "6-60 Hexa" }, { b: "Shark Scale", c: "1-60 Rush" }] }
-  - { t: "2026-05-16", e: "Dreamhack Beyblade X 3v3", l: "", d: [{ b: "Clock Mirage", c: "3-85 Disk Ball" }, { b: "Knight Lance", c: "3-60 Flat" }, { b: "Bullet Griffon", c: "Hexa" }] }
-  - { t: "2026-05-16", e: "Scott Louisiana Unranked BBX 05 16 2026", l: "Louisiana", d: [{ b: "Aero Pegasus", c: "9-60 Kick" }, { b: "Silver Wolf", c: "8-70 Free Ball" }, { b: "Silver Wolf", c: "9-60 Free Ball" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Wizard Rod", c: "9-60 Low Orb" }] }
-  - { t: "2026-05-16", e: "HIT ZONE S1E9 ASTOUNDING SURPRISE", l: "", d: [{ b: "Aero Pegasus", c: "9-60 Low Orb" }, { b: "Shark Scale", c: "1-70 Free Ball" }, { b: "Phoenix Wing", c: "3-60 Rush" }] }
-  - { t: "2026-05-16", e: "The Red Bey District 14 Card Again Games", l: "", d: [{ b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Hover Wyvern", c: "9-60 Rush" }] }
-  - { t: "2026-05-16", e: "RC Games Bi Weekly Tournament 5 16 2026", l: "", d: [{ b: "Shark Scale", c: "1-60 Unite" }, { b: "Bullet Griffon", c: "Hexa" }, { b: "Tyranno Beat", c: "1-70 Kick" }] }
-  - { t: "2026-05-16", e: "Boise to World 3 Chaz in Space", l: "", d: [{ b: "Phoenix Wing", c: "3-60 Low Rush" }, { b: "Golem Rock", c: "1-60 Rush" }, { b: "Hover Wyvern", c: "9-60 Kick" }] }
-  - { t: "2026-05-16", e: "East Coast Cup X 18 Gear up for Skyfall", l: "", d: [{ b: "Lightning L-Drago (Rapid-Hit Type)", c: "7-60 Level" }, { b: "Wizard Rod", c: "1-60 Point" }, { b: "Shark Scale", c: "4-50 Low Rush" }] }
-  - { t: "2026-05-16", e: "RPMLeagueTX I", l: "", d: [{ b: "Shark Scale", c: "7-60 Low Rush" }, { b: "Wizard Rod", c: "6-60 Hexa" }, { b: "Aero Pegasus", c: "1-50 Kick" }] }
-  - { t: "2026-05-16", e: "CenCal X Circuit 1", l: "", d: [{ b: "Wizard Rod", c: "1-70 Hexa" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }, { b: "Shark Scale", c: "3-60 Free Ball" }] }
-  - { t: "2026-05-16", e: "SuperStar Card Gaming Local Tournament 05 16 26", l: "Baltimore", d: [{ b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Wizard Rod", c: "6-60 Hexa" }, { b: "Shark Scale", c: "1-70 Low Rush" }] }
-  - { t: "2026-05-16", e: "T Bladez NinjaXchange Carlsbad 2", l: "", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "1-70 Low Rush" }, { b: "Cobalt Dragoon", c: "5-60 Elevate" }] }
-  - { t: "2026-05-16", e: "SnoHo Monthly 2", l: "", d: [{ b: "Tyranno Beat", c: "7-60 Rush" }, { b: "Hover Wyvern", c: "9-60 Kick" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-16", e: "Into The Couve Part 4", l: "", d: [{ b: "Pegasus Blast Heavy", c: "1-60 Kick" }, { b: "Shark Scale", c: "9-60 Wedge" }, { b: "Aero Pegasus", c: "1-50 Rush" }] }
-  - { t: "2026-05-16", e: "Korekuta Games x SpinCity Imports Golden Cup 1", l: "", d: [{ b: "Meteor Dragoon", c: "7-60 Level" }, { b: "Shark Scale", c: "9-60 Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }] }
-  - { t: "2026-05-16", e: "Battle of the Sage’s 5", l: "", d: [{ b: "Aero Pegasus", c: "1-50 Rush" }, { b: "Shark Scale", c: "7-60 Low Rush" }, { b: "Wizard Rod", c: "9-60 Hexa" }, { b: "Silver Wolf", c: "3-60 Point" }] }
-  - { t: "2026-05-16", e: "Nook Arena 33", l: "", d: [{ b: "Cobalt Dragoon", c: "5-60 Elevate" }, { b: "Meteor Dragoon", c: "7-60 Level" }, { b: "Shark Scale", c: "1-60 Low Orb" }] }
-  - { t: "2026-05-16", e: "D Generation Next Games May 2026 125464ames May 2026", l: "", d: [{ b: "Shark Scale", c: "1-50 Rush" }, { b: "Hover Wyvern", c: "1-60 Kick" }, { b: "Aero Pegasus", c: "1-70 Low Rush" }, { b: "Shark Scale", c: "1-60 Rush" }, { b: "Hover Wyvern", c: "1-50 Low Rush" }, { b: "Emperor Delta Flow Heavy", c: "9-60 Kick" }] }
-  - { t: "2026-05-16", e: "4o4Esports Beyblade Weekly 2", l: "", d: [{ b: "Shark Scale", c: "9-60 Free Ball" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Aero Pegasus", c: "0-60 Rush" }] }
-  - { t: "2026-05-16", e: "X Masters 48", l: "", d: [{ b: "Phoenix Wing", c: "3-60 Rush" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Shark Scale", c: "3-70 Low Rush" }] }
-  - { t: "2026-05-16", e: "Manassas Curio Locals 05 16 26", l: "", d: [{ b: "Aero Pegasus", c: "1-60 Rush" }, { b: "Shark Scale", c: "1-50 Low Rush" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }] }
-  - { t: "2026-05-15", e: "DFW Beyblades Community Game Night 37", l: "", d: [{ b: "Wizard Rod", c: "1-60 Rush" }, { b: "Phoenix Wing", c: "9-60 Gear Flat" }, { b: "Golem Rock", c: "1-60 Under Needle" }] }
-  - { t: "2026-05-15", e: "Curio Cavern Baltimore Friday Night Smackdown Part 4 A New Hope", l: "Baltimore", d: [{ b: "Knight Blitz Peak Odd", c: "1-50 Low Rush" }, { b: "Shark Scale", c: "1-60 Free Ball" }, { b: "Bullet Griffon", c: "Hexa" }, { b: "Cobalt Dragoon", c: "9-60 Elevate" }, { b: "Shark Scale", c: "9-60 Free Ball" }, { b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Aero Pegasus", c: "3-60 Rush" }] }
-  - { t: "2026-05-15", e: "DREAMHACK Beyblade X 1v1", l: "", d: [{ b: "Cobalt Dragoon", c: "7-60 Jolt" }] }
-  - { t: "2026-05-15", e: "Dave and busters SI 5", l: "", d: [{ b: "Shark Scale", c: "1-60 Low Rush" }, { b: "Aero Pegasus", c: "1-70 Kick" }, { b: "Hover Wyvern", c: "9-60 High Taper" }] }
-  - { t: "2026-05-15", e: "Friday Night Launch", l: "", d: [{ b: "Wizard Rod", c: "9-60 Hexa" }, { b: "Clock Mirage", c: "4-55 Low Orb" }, { b: "Shark Scale", c: "4-50 Low Rush" }] }
-  - { t: "2026-05-15", e: "TCGDUCKHUNTER RANKED WEEKLY 3", l: "", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Meteor Dragoon", c: "7-60 Level" }, { b: "Shark Scale", c: "9-60 Kick" }] }
-  - { t: "2026-05-15", e: "Lions Park Beyblade X 2", l: "", d: [{ b: "Wizard Rod", c: "9-60 Ball" }, { b: "Aero Pegasus", c: "1-60 Hexa" }, { b: "Silver Wolf", c: "9-70 Wedge" }] }
-  - { t: "2026-05-15", e: "Gotta Gacha Locals 5/15", l: "Warren, MI, United States", d: [{ b: "Wizard Rod", c: "1-60 Hexa" }, { b: "Meteor Dragoon", c: "7-70 Level" }, { b: "Hover Wyvern", c: "9-60 Kick" }] }
