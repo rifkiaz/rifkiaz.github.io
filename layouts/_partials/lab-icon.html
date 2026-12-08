@@ -14,6 +14,7 @@
   "werewolf" `<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M8.5 13.5l1.5-2.5 1.5 2.5M8.5 17h3"/>`
   "mata-mata" `<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5.5 5.5"/><path d="M7.5 10.5c.8-1.3 1.8-2 3-2s2.2.7 3 2c-.8 1.3-1.8 2-3 2s-2.2-.7-3-2z"/>`
   "kata-rahasia" `<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4 4v-4h-.5A1.5 1.5 0 0 1 4 14.5z"/><path d="M10 8.3a2 2 0 1 1 2.7 1.9c-.5.2-.7.6-.7 1.1v.3M12 13.6h.01"/>`
+  "duel" `<rect x="3" y="6" width="10" height="14" rx="1.5" transform="rotate(-12 8 13)"/><rect x="11" y="4" width="10" height="14" rx="1.5" transform="rotate(10 16 11)"/><path d="M16.5 8.5l-1.2 2.5h2l-1.2 2.5"/>`
   "terminal" `<rect x="2.5" y="4" width="19" height="16" rx="2"/><path d="M6.5 9.5l3 2.5-3 2.5M12 15h5"/>`
 }}
 <svg class="lab-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{{ index $p . | default (index $p "terminal") | safeHTML }}</svg>

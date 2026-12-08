@@ -1,0 +1,22 @@
+{{- define "main" }}
+{{- $en := eq site.Language.Lang "en" }}
+<header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- with .Description }}
+    <div class="post-description">{{ . }}</div>
+    {{- end }}
+</header>
+
+<div class="dl" id="dl">
+    <p class="dl-sub">{{ cond $en "loading the duel…" "memuat duel…" }}</p>
+</div>
+<p class="pg-foot">
+{{- if $en }}Lesson progress and your win/loss record are stored only in this browser. All cards, names, and art are original to this site.
+{{- else }}Progres pelajaran dan rekor menang/kalah cuma disimpan di browser ini. Semua kartu, nama, dan gambarnya buatan sendiri.
+{{- end }}
+{{- with site.GetPage "/lab" }} {{ cond $en "More games in the" "Game lain ada di" }} <a href="{{ .RelPermalink }}#lab-fun">Lab</a>.{{ end }}</p>
+<noscript><p class="term-noscript">{{ cond $en "This game needs JavaScript." "Game ini butuh JavaScript." }}</p></noscript>
+
+{{- $js := resources.Get "js/duel.js" | minify | fingerprint }}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+{{- end }}
