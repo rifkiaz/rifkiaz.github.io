@@ -1,6 +1,6 @@
 ---
 title: "Stack Duel"
-description: "Game kartu duel melawan AI, dengan aturan dasar ala TCG: LP, summon, tumbal, battle, skrip, dan jebakan. Ada 4 pelajaran interaktif buat yang baru mau belajar main TCG, plus perbandingan istilah dengan Yu-Gi-Oh! asli."
+description: "Game kartu duel melawan AI, dengan aturan dasar ala TCG: LP, summon, tumbal, battle, skrip, dan jebakan. Unit punya efek, tiap giliran ada kejadian server acak, plus 5 pelajaran interaktif buat yang baru mau belajar main TCG dan perbandingan istilah dengan Yu-Gi-Oh! asli."
 url: "/duel/"
 layout: "duel"
 ShowToc: false

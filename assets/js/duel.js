@@ -27,11 +27,13 @@
     return a;
   }
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var fast = !!store.get('fast', false);
   // A pause started under one duel never resolves once the player has left it,
   // so an AI turn or lesson script still running for an old duel just stops.
   function pause(ms) {
     var g = S;
-    return new Promise(function (r) { setTimeout(function () { if (S === g) r(); }, reduceMotion ? Math.min(ms, 150) : ms); });
+    var t = reduceMotion ? Math.min(ms, 150) : (fast ? ms * 0.45 : ms);
+    return new Promise(function (r) { setTimeout(function () { if (S === g) r(); }, t); });
   }
 
   // ---------- cards ----------
@@ -61,18 +63,18 @@
 
   // k: unit (monster), skrip (spell), jebakan (trap)
   var C = {
-    cron: { k: 'unit', lv: 2, atk: 800, def: 600, n: ['Kucing Cron', 'Cron Cat'], f: ['Bangun tepat waktu tiap menit, tiap hari. Belum pernah telat sekali pun.', 'Wakes up right on time, every minute, every day. Never been late once.'] },
-    ping: { k: 'unit', lv: 3, atk: 1200, def: 800, n: ['Bot Ping', 'Ping Bot'], f: ['Selalu bertanya "kamu masih hidup?" ke semua orang.', 'Keeps asking everyone "are you still alive?"'] },
-    zombie: { k: 'unit', lv: 3, atk: 1400, def: 500, n: ['Proses Zombie', 'Zombie Process'], f: ['Sudah selesai, tapi entah kenapa masih ada di daftar.', 'It already finished, yet somehow it is still on the list.'] },
-    cache: { k: 'unit', lv: 3, atk: 1300, def: 1100, n: ['Rubah Cache', 'Cache Fox'], f: ['Lincah dan cepat, tapi kadang ingatannya sudah basi.', 'Quick and nimble, though its memory is sometimes stale.'] },
+    cron: { k: 'unit', lv: 2, atk: 800, def: 600, n: ['Kucing Cron', 'Cron Cat'], tr: 'summon', e: ['Saat di-summon: ambil 1 kartu dari deck.', 'When summoned: draw 1 card.'], f: ['Bangun tepat waktu tiap menit, tiap hari. Belum pernah telat sekali pun.', 'Wakes up right on time, every minute, every day. Never been late once.'] },
+    ping: { k: 'unit', lv: 3, atk: 1200, def: 800, n: ['Bot Ping', 'Ping Bot'], tr: 'summon', e: ['Saat di-summon: buka 1 unit tertutup lawan (tetap di posisi bertahan), jadi kamu tahu isinya.', "When summoned: flip 1 of your opponent's face-down units face-up (it stays in defense), so you can see what it is."], f: ['Selalu bertanya "kamu masih hidup?" ke semua orang.', 'Keeps asking everyone "are you still alive?"'] },
+    zombie: { k: 'unit', lv: 3, atk: 1400, def: 500, n: ['Proses Zombie', 'Zombie Process'], tr: 'destroy', e: ['Saat hancur: lawan kena 500 damage.', 'When destroyed: your opponent takes 500 damage.'], f: ['Sudah selesai, tapi entah kenapa masih ada di daftar.', 'It already finished, yet somehow it is still on the list.'] },
+    cache: { k: 'unit', lv: 3, atk: 1300, def: 1100, n: ['Rubah Cache', 'Cache Fox'], tr: 'summon', e: ['Saat di-summon: ambil kembali skrip terakhir dari Graveyard kamu ke tangan.', 'When summoned: return the most recent script in your Graveyard to your hand.'], f: ['Lincah dan cepat, tapi kadang ingatannya sudah basi.', 'Quick and nimble, though its memory is sometimes stale.'] },
     portguard: { k: 'unit', lv: 4, atk: 1000, def: 1900, n: ['Penjaga Port', 'Port Guard'], f: ['Berdiri di depan port 22 dan menolak siapa pun tanpa kunci.', 'Stands in front of port 22 and turns away anyone without a key.'] },
     golem: { k: 'unit', lv: 4, atk: 1700, def: 1200, n: ['Golem Kontainer', 'Container Golem'], f: ['Ringan dibawa ke mana-mana, berat kalau sudah menimpa.', 'Light enough to ship anywhere, heavy when it lands on you.'] },
-    hawk: { k: 'unit', lv: 4, atk: 1600, def: 1400, n: ['Elang Paket', 'Packet Hawk'], f: ['Mengantar paket lewat jalur tercepat, jarang hilang di jalan.', 'Delivers packets by the fastest route and rarely drops one.'] },
-    patch: { k: 'unit', lv: 4, atk: 1800, def: 1000, n: ['Ksatria Patch', 'Patch Knight'], f: ['Datang tiap Selasa membawa perbaikan keamanan.', 'Shows up every Tuesday carrying security fixes.'] },
+    hawk: { k: 'unit', lv: 4, atk: 1600, def: 1400, n: ['Elang Paket', 'Packet Hawk'], tr: 'pierce', e: ['Tembus: kalau menyerang unit bertahan dan ATK-nya lebih besar dari DEF, lawan tetap kena selisihnya.', 'Piercing: when it attacks a defending unit with ATK higher than its DEF, your opponent still takes the difference.'], f: ['Mengantar paket lewat jalur tercepat, jarang hilang di jalan.', 'Delivers packets by the fastest route and rarely drops one.'] },
+    patch: { k: 'unit', lv: 4, atk: 1800, def: 1000, n: ['Ksatria Patch', 'Patch Knight'], tr: 'win', e: ['Setiap menghancurkan unit lawan lewat battle: kamu dapat 500 LP.', "Each time it destroys an opponent's unit in battle: gain 500 LP."], f: ['Datang tiap Selasa membawa perbaikan keamanan.', 'Shows up every Tuesday carrying security fixes.'] },
     lb: { k: 'unit', lv: 5, atk: 2100, def: 2000, n: ['Raksasa Load Balancer', 'Load Balancer Giant'], f: ['Membagi beban serangan ke semua lengannya dengan adil.', 'Spreads every blow fairly across all of its arms.'] },
-    shell: { k: 'unit', lv: 6, atk: 2400, def: 1700, n: ['Penyihir Shell', 'Shell Sorcerer'], f: ['Satu baris mantranya bisa mengubah seluruh server.', 'One line of its spells can change an entire server.'] },
-    titan: { k: 'unit', lv: 7, atk: 2700, def: 2500, n: ['Titan Cluster', 'Cluster Titan'], f: ['Kalau satu badannya jatuh, badan lain langsung menggantikan.', 'When one of its bodies falls, another takes its place at once.'] },
-    kernel: { k: 'unit', lv: 8, atk: 3000, def: 2400, n: ['Naga Kernel', 'Kernel Dragon'], f: ['Penguasa ring 0. Semua proses tunduk padanya.', 'Ruler of ring 0. Every process bows to it.'] },
+    shell: { k: 'unit', lv: 6, atk: 2400, def: 1700, n: ['Penyihir Shell', 'Shell Sorcerer'], tr: 'summon', e: ['Saat di-summon: hancurkan 1 kartu acak di zona skrip/jebakan lawan.', "When summoned: destroy 1 random card in your opponent's script/trap zone."], f: ['Satu baris mantranya bisa mengubah seluruh server.', 'One line of its spells can change an entire server.'] },
+    titan: { k: 'unit', lv: 7, atk: 2700, def: 2500, n: ['Titan Cluster', 'Cluster Titan'], tr: 'summon', e: ['Saat di-summon: ubah semua unit lawan yang posisi serang jadi posisi bertahan.', "When summoned: switch all of your opponent's attack-position units to defense position."], f: ['Kalau satu badannya jatuh, badan lain langsung menggantikan.', 'When one of its bodies falls, another takes its place at once.'] },
+    kernel: { k: 'unit', lv: 8, atk: 3000, def: 2400, n: ['Naga Kernel', 'Kernel Dragon'], tr: 'double', e: ['Bisa menyerang 2 kali di setiap Battle Phase.', 'Can attack twice in each Battle Phase.'], f: ['Penguasa ring 0. Semua proses tunduk padanya.', 'Ruler of ring 0. Every process bows to it.'] },
     pull: { k: 'skrip', fx: 'pull', n: ['git pull', 'git pull'], d: ['Ambil 2 kartu dari deck kamu.', 'Draw 2 cards from your deck.'] },
     hotfix: { k: 'skrip', fx: 'hotfix', n: ['Hotfix', 'Hotfix'], d: ['Tambah 1000 LP kamu.', 'Gain 1000 LP.'] },
     rollback: { k: 'skrip', fx: 'rollback', n: ['Rollback', 'Rollback'], d: ['Pilih 1 unit lawan, hancurkan.', 'Choose 1 of your opponent\'s units and destroy it.'] },
@@ -92,6 +94,27 @@
   var PHASES = [['draw', 'Draw'], ['main1', 'Main 1'], ['battle', 'Battle'], ['main2', 'Main 2'], ['end', 'End']];
   var START_LP = 8000, HAND_MAX = 6, ZONES = 5;
 
+  // Server events: one is drawn at the start of every turn in a duel against
+  // the AI (from turn 2), so no two turns play quite the same.
+  var EVENTS = {
+    calm: { w: 3, n: ['Server tenang', 'All quiet'], d: ['Tidak ada kejadian khusus giliran ini.', 'Nothing special happens this turn.'] },
+    traffic: { w: 2, n: ['Lonjakan trafik', 'Traffic spike'], d: ['Semua unit di field ATK +500 selama giliran ini.', 'Every unit on the field gets +500 ATK this turn.'] },
+    rush: { w: 2, n: ['Jam sibuk', 'Rush hour'], d: ['Pemain giliran ini boleh Normal Summon 2 kali.', 'The turn player may Normal Summon twice.'] },
+    deploy: { w: 2, n: ['Hari deploy', 'Deploy day'], d: ['Pemain giliran ini ambil 1 kartu tambahan.', 'The turn player draws 1 extra card.'] },
+    patchday: { w: 1, n: ['Patch Tuesday', 'Patch Tuesday'], d: ['Pemain giliran ini dapat 500 LP.', 'The turn player gains 500 LP.'] },
+    incident: { w: 2, n: ['Insiden kritis', 'Critical incident'], d: ['Semua damage dari battle jadi 2 kali lipat giliran ini.', 'All battle damage is doubled this turn.'] },
+    freeze: { w: 1, n: ['Change freeze', 'Change freeze'], d: ['Tidak ada yang boleh mengaktifkan skrip giliran ini.', 'Nobody may activate scripts this turn.'] },
+    audit: { w: 1, n: ['Audit keamanan', 'Security audit'], d: ['Semua kartu tertutup di zona skrip/jebakan kelihatan isinya giliran ini.', 'Every face-down script/trap card is revealed this turn.'] }
+  };
+  function rollEvent() {
+    var bag = [];
+    Object.keys(EVENTS).forEach(function (k) { if (k !== S.ev || k === 'calm') for (var i = 0; i < EVENTS[k].w; i++) bag.push(k); });
+    return bag[Math.floor(Math.random() * bag.length)];
+  }
+  function ev(k) { return S && S.ev === k; }
+  function nsMax() { return ev('rush') ? 2 : 1; }
+  function maxAttacks(m) { return C[m.id].tr === 'double' ? 2 : 1; }
+
   function name(id) { return L(C[id].n); }
   function tribNeed(lv) { return lv >= 7 ? 2 : (lv >= 5 ? 1 : 0); }
 
@@ -107,7 +130,7 @@
   function newState(mode) {
     S = {
       mode: mode, turn: 0, cur: 0, phase: 'draw', p: [newPlayer([]), newPlayer([])],
-      over: null, log: [], sel: null, pend: null, busy: false, fx: [], battleOver: false,
+      over: null, log: [], sel: null, pend: null, busy: false, fx: [], battleOver: false, ev: null,
       lesson: null, step: 0, help: store.get('help', true), showLog: false
     };
   }
@@ -116,7 +139,7 @@
     S.log.unshift({ t: msg, p: pi });
     if (S.log.length > 80) S.log.length = 80;
   }
-  function atkOf(m) { return C[m.id].atk + (m.boost || 0); }
+  function atkOf(m) { return C[m.id].atk + (m.boost || 0) + (ev('traffic') ? 500 : 0); }
   function count(arr) { return arr.filter(Boolean).length; }
   function findUid(pi, uid) {
     var P = S.p[pi], i;
@@ -163,14 +186,16 @@
     if (!m) return;
     S.p[pi].mz[i] = null;
     toGy(pi, m);
+    S.fx.push({ k: 'boom', p: pi, i: i });
     log(tr(name(m.id) + (pi ? ' milik AI' : ' milikmu') + ' hancur, masuk Graveyard.', who(pi) === 'AI' ? 'AI\'s ' + name(m.id) + ' is destroyed and goes to the Graveyard.' : 'Your ' + name(m.id) + ' is destroyed and goes to the Graveyard.'), pi);
+    if (m.id === 'zombie' && !S.over) { log('✦ ' + name('zombie') + ': ' + tr('lawan kena 500 damage.', 'the opponent takes 500 damage.'), pi); damage(1 - pi, 500); }
   }
   function myMain(pi) { return !S.over && S.cur === pi && (S.phase === 'main1' || S.phase === 'main2'); }
 
   function summonReason(pi, c) {
     var d = C[c.id], P = S.p[pi];
     if (!myMain(pi)) return tr('Summon cuma bisa di Main Phase giliranmu.', 'You can only summon in your own Main Phase.');
-    if (P.ns) return tr('Normal Summon sudah dipakai giliran ini (jatahnya 1 kali).', 'You already used your one Normal Summon this turn.');
+    if (P.ns >= nsMax()) return nsMax() > 1 ? tr('Dua jatah Normal Summon (Jam sibuk) sudah terpakai.', 'Both Normal Summons (Rush hour) are used up.') : tr('Normal Summon sudah dipakai giliran ini (jatahnya 1 kali).', 'You already used your one Normal Summon this turn.');
     var need = tribNeed(d.lv);
     if (count(P.mz) < need) return tr('Level ' + d.lv + ' butuh ' + need + ' unit kamu di field sebagai tumbal.', 'Level ' + d.lv + ' needs ' + need + ' of your units on the field as tributes.');
     if (!need && P.mz.indexOf(null) < 0) return tr('Zona unit penuh.', 'Your unit zones are full.');
@@ -186,11 +211,29 @@
     P.hand.splice(h.i, 1);
     var z = P.mz.indexOf(null);
     P.mz[z] = { uid: uid, id: h.c.id, pos: set ? 'def' : 'atk', face: !set, t: S.turn, att: false, chg: false, boost: 0 };
-    P.ns = true;
+    P.ns = (P.ns || 0) + 1;
     S.fx.push({ k: 'in', uid: uid });
     var tn = tribs && tribs.length ? tr(' (tumbal ' + tribs.length + ')', ' (' + tribs.length + ' tribute' + (tribs.length > 1 ? 's' : '') + ')') : '';
     if (set) log(tr(who(pi) + ' men-set 1 unit tertutup di posisi bertahan' + tn + '.', who(pi) + ' set' + (pi ? 's' : '') + ' 1 face-down unit in defense position' + tn + '.'), pi);
-    else log(tr(who(pi) + ' Normal Summon ' + name(h.c.id) + tn + '.', who(pi) + ' Normal Summon' + (pi ? 's ' : ' ') + name(h.c.id) + tn + '.'), pi);
+    else { log(tr(who(pi) + ' Normal Summon ' + name(h.c.id) + tn + '.', who(pi) + ' Normal Summon' + (pi ? 's ' : ' ') + name(h.c.id) + tn + '.'), pi); onSummon(pi, P.mz[z]); }
+  }
+  // "When summoned" effects, also used by Flip Summon.
+  function onSummon(pi, m) {
+    var d = C[m.id], O = S.p[1 - pi], P = S.p[pi], i, k;
+    if (d.tr !== 'summon') return;
+    var said = function (id, en) { S.fx.push({ k: 'eff', uid: m.uid }); log('✦ ' + name(m.id) + ': ' + tr(id, en), pi); };
+    if (m.id === 'cron') { if (P.deck.length) { draw(pi, 1); said('ambil 1 kartu.', 'draw 1 card.'); } }
+    else if (m.id === 'ping') {
+      for (i = 0; i < ZONES; i++) if (O.mz[i] && !O.mz[i].face) { O.mz[i].face = true; S.fx.push({ k: 'hit', uid: O.mz[i].uid }); said('unit tertutup lawan terbuka, ternyata ' + name(O.mz[i].id) + '.', 'the face-down unit is revealed as ' + name(O.mz[i].id) + '.'); return; }
+    } else if (m.id === 'cache') {
+      for (k = P.gy.length - 1; k >= 0; k--) if (C[P.gy[k].id].k === 'skrip') { var g = P.gy.splice(k, 1)[0]; P.hand.push(inst(g.id)); said(name(g.id) + ' kembali ke tangan.', name(g.id) + ' returns to the hand.'); return; }
+    } else if (m.id === 'shell') {
+      var ids = []; O.sz.forEach(function (c, j) { if (c) ids.push(j); });
+      if (ids.length) { var j = ids[Math.floor(Math.random() * ids.length)], c = O.sz[j]; O.sz[j] = null; toGy(1 - pi, c); said(name(c.id) + ' milik lawan hancur.', 'the opponent\'s ' + name(c.id) + ' is destroyed.'); }
+    } else if (m.id === 'titan') {
+      var n = 0; O.mz.forEach(function (x) { if (x && x.face && x.pos === 'atk') { x.pos = 'def'; n++; } });
+      if (n) said(n + ' unit lawan dipaksa bertahan.', n + ' opposing unit' + (n > 1 ? 's are' : ' is') + ' forced into defense.');
+    }
   }
   function posReason(pi, i) {
     var m = S.p[pi].mz[i];
@@ -202,7 +245,7 @@
   }
   function doPos(pi, i) {
     var m = S.p[pi].mz[i];
-    if (!m.face) { m.face = true; m.pos = 'atk'; log(tr(who(pi) + ' membuka (Flip Summon) ' + name(m.id) + ' ke posisi serang.', who(pi) + ' flip' + (pi ? 's ' : ' ') + name(m.id) + ' face-up into attack position (Flip Summon).'), pi); }
+    if (!m.face) { m.face = true; m.pos = 'atk'; log(tr(who(pi) + ' membuka (Flip Summon) ' + name(m.id) + ' ke posisi serang.', who(pi) + ' flip' + (pi ? 's ' : ' ') + name(m.id) + ' face-up into attack position (Flip Summon).'), pi); onSummon(pi, m); }
     else { m.pos = m.pos === 'atk' ? 'def' : 'atk'; log(tr(name(m.id) + ' ' + who(pi) + ' pindah ke posisi ' + (m.pos === 'atk' ? 'serang' : 'bertahan') + '.', name(m.id) + ' (' + who(pi) + ') switches to ' + (m.pos === 'atk' ? 'attack' : 'defense') + ' position.'), pi); }
     m.chg = true;
   }
@@ -211,7 +254,7 @@
     if (S.over || S.cur !== pi || S.phase !== 'battle') return tr('Menyerang cuma bisa di Battle Phase giliranmu.', 'You can only attack in your own Battle Phase.');
     if (S.turn === 1) return tr('Pemain yang jalan duluan ga boleh menyerang di giliran pertama.', 'The player who goes first can\'t attack on the first turn.');
     if (!m.face || m.pos !== 'atk') return tr('Cuma unit posisi serang yang bisa menyerang.', 'Only units in attack position can attack.');
-    if (m.att) return tr('Unit ini sudah menyerang giliran ini.', 'This unit already attacked this turn.');
+    if ((m.an || 0) >= maxAttacks(m)) return maxAttacks(m) > 1 ? tr('Unit ini sudah menyerang 2 kali giliran ini.', 'This unit already attacked twice this turn.') : tr('Unit ini sudah menyerang giliran ini.', 'This unit already attacked this turn.');
     return '';
   }
 
@@ -219,6 +262,7 @@
     var d = C[c.id], P = S.p[pi], O = S.p[1 - pi];
     if (d.k === 'jebakan') return tr('Jebakan harus di-set dulu, lalu aktif sendiri saat lawan menyerang.', 'Traps must be set first; they go off when your opponent attacks.');
     if (!myMain(pi)) return tr('Skrip cuma bisa diaktifkan di Main Phase giliranmu.', 'Scripts can only be activated in your own Main Phase.');
+    if (ev('freeze')) return tr('Change freeze: skrip ga boleh diaktifkan giliran ini.', 'Change freeze: no scripts may be activated this turn.');
     switch (d.fx) {
       case 'pull': return P.deck.length < 2 ? tr('Deck kurang dari 2 kartu.', 'Fewer than 2 cards left in your deck.') : '';
       case 'rollback': return count(O.mz) ? '' : tr('Lawan ga punya unit.', 'Your opponent has no units.');
@@ -319,6 +363,7 @@
     var P = S.p[pi], d = 1 - pi, D = S.p[d];
     var A = P.mz[ai], uid = A.uid;
     A.att = true;
+    A.an = (A.an || 0) + 1;
     var T = ti >= 0 ? D.mz[ti] : null;
     log(ti < 0 ? tr(name(A.id) + ' (' + who(pi) + ') menyerang langsung!', name(A.id) + ' (' + who(pi) + ') attacks directly!') :
       tr(name(A.id) + ' (' + who(pi) + ') menyerang ' + (T.face ? name(T.id) : tr('unit tertutup', 'a face-down unit')) + '.', name(A.id) + ' (' + who(pi) + ') attacks ' + (T.face ? name(T.id) : 'a face-down unit') + '.'), pi);
@@ -332,19 +377,21 @@
     A = P.mz[ai];
     if (!A || A.uid !== uid || A.pos !== 'atk') return;
     var atk = atkOf(A);
-    if (ti < 0) { damage(d, atk); render(); await pause(500); return; }
+    var bd = function (who2, n) { damage(who2, ev('incident') ? n * 2 : n); };
+    var won = function () { var a = P.mz[ai]; if (a && a.uid === uid && a.id === 'patch') { P.lp += 500; S.fx.push({ k: 'dmg', p: pi, n: 500 }); log('✦ ' + name('patch') + ': ' + tr('+500 LP.', '+500 LP.'), pi); } };
+    if (ti < 0) { bd(d, atk); render(); await pause(500); return; }
     T = D.mz[ti];
     if (!T) return;
     if (!T.face) { T.face = true; log(tr('Unit tertutup itu terbuka: ' + name(T.id) + ' (DEF ' + C[T.id].def + ').', 'The face-down unit is flipped: ' + name(T.id) + ' (DEF ' + C[T.id].def + ').'), d); render(); await pause(500); }
     if (T.pos === 'atk') {
       var ta = atkOf(T);
-      if (atk > ta) { destroyM(d, ti); damage(d, atk - ta); }
-      else if (atk < ta) { destroyM(pi, ai); damage(pi, ta - atk); }
+      if (atk > ta) { destroyM(d, ti); bd(d, atk - ta); won(); }
+      else if (atk < ta) { destroyM(pi, ai); bd(pi, ta - atk); }
       else { destroyM(d, ti); destroyM(pi, ai); log(tr('ATK sama, dua-duanya hancur.', 'Equal ATK: both are destroyed.')); }
     } else {
       var df = C[T.id].def;
-      if (atk > df) destroyM(d, ti);
-      else if (atk < df) { damage(pi, df - atk); log(tr('DEF lebih tinggi dari ATK, penyerang yang kena damage.', 'DEF was higher than ATK, so the attacker takes the damage.')); }
+      if (atk > df) { destroyM(d, ti); if (A.id === 'hawk') { log('✦ ' + name('hawk') + ': ' + tr('serangan tembus.', 'the attack pierces through.'), pi); bd(d, atk - df); } won(); }
+      else if (atk < df) { bd(pi, df - atk); log(tr('DEF lebih tinggi dari ATK, penyerang yang kena damage.', 'DEF was higher than ATK, so the attacker takes the damage.')); }
       else log(tr('ATK sama dengan DEF, tidak terjadi apa-apa.', 'ATK equals DEF, nothing happens.'));
     }
     render();
@@ -357,14 +404,20 @@
     S.cur = pi;
     S.battleOver = false;
     var P = S.p[pi];
-    P.ns = false;
-    P.mz.forEach(function (m) { if (m) { m.att = false; m.chg = false; } });
+    P.ns = 0;
+    P.mz.forEach(function (m) { if (m) { m.att = false; m.an = 0; m.chg = false; } });
     S.phase = 'draw';
     log(tr('— Giliran ' + S.turn + ': ' + who(pi) + ' —', '— Turn ' + S.turn + ': ' + (pi ? 'AI' : 'you') + ' —'), pi);
+    if (S.mode === 'duel' && S.turn > 1) {
+      S.ev = rollEvent();
+      if (S.ev !== 'calm') log('⚡ ' + tr('Kejadian server: ', 'Server event: ') + L(EVENTS[S.ev].n) + '. ' + L(EVENTS[S.ev].d), -1);
+    } else if (S.mode === 'duel') S.ev = null;
+    S.fx.push({ k: 'banner', p: pi });
     if (S.turn > 1) {
-      if (!draw(pi, 1)) return;
-      log(tr(who(pi) + ' draw 1 kartu.', who(pi) + ' draw' + (pi ? 's' : '') + ' 1 card.'), pi);
+      if (!draw(pi, ev('deploy') ? 2 : 1)) return;
+      log(tr(who(pi) + ' draw ' + (ev('deploy') ? 2 : 1) + ' kartu.', who(pi) + ' draw' + (pi ? 's ' : ' ') + (ev('deploy') ? 2 : 1) + ' card' + (ev('deploy') ? 's' : '') + '.'), pi);
     }
+    if (ev('patchday')) { P.lp += 500; S.fx.push({ k: 'dmg', p: pi, n: 500 }); }
     S.phase = 'main1';
   }
   function setPhase(ph) {
@@ -427,7 +480,7 @@
     var P = S.p[1], O = S.p[0], c, k;
     // scripts
     if ((c = aiHand('pull')) && !spellReason(1, c) && P.deck.length > 4) await aiStep(function () { useSpell(1, c.uid); });
-    if ((c = aiHand('hotfix')) && P.lp <= 7000) await aiStep(function () { useSpell(1, c.uid); });
+    if ((c = aiHand('hotfix')) && !spellReason(1, c) && P.lp <= 7000) await aiStep(function () { useSpell(1, c.uid); });
     if ((c = aiHand('rollback')) && !spellReason(1, c)) {
       var ti = -1, tv = -1;
       O.mz.forEach(function (m, i) { if (!m) return; var v = m.face ? Math.max(atkOf(m), C[m.id].def) : 1500; if (v > tv) { tv = v; ti = i; } });
@@ -442,8 +495,8 @@
       var si = O.sz.findIndex(function (s) { return !!s; });
       await aiStep(function () { useSpell(1, c.uid, { p: 0, z: 's', i: si }); });
     }
-    // summon
-    if (!P.ns) {
+    // summon (twice in rush hour)
+    for (var round = 0; round < 2 && (P.ns || 0) < nsMax(); round++) {
       var mine = [];
       P.mz.forEach(function (m, i) { if (m) mine.push({ i: i, m: m, atk: atkOf(m) }); });
       mine.sort(function (a, b) { return a.atk - b.atk; });
@@ -463,7 +516,7 @@
         var bd = C[best.h.id], threat = threatAtk(0);
         var set = !best.fod.length && threat >= bd.atk;
         await aiStep(function () { doSummon(1, best.h.uid, set, best.fod.map(function (f) { return f.m.uid; })); });
-      }
+      } else break;
     }
     // traps
     for (k = P.hand.length - 1; k >= 0; k--) {
@@ -497,10 +550,12 @@
     for (var k = 0; k < order.length; k++) {
       if (S.over || S.battleOver) break;
       var i = order[k], m = P.mz[i];
-      if (!m || atkReason(1, i)) continue;
-      var t = aiPickTarget(atkOf(m));
-      if (t === null) continue;
-      await attack(1, i, t);
+      while (m && !atkReason(1, i) && !S.over && !S.battleOver) {
+        var t = aiPickTarget(atkOf(m));
+        if (t === null) break;
+        await attack(1, i, t);
+        m = P.mz[i];
+      }
     }
   }
   async function aiTurn() {
@@ -618,7 +673,25 @@
         { say: ['Mantap, 2700 damage. Sekarang <b>akhiri giliran</b> dan lihat apa yang terjadi kalau lawan menyerang ke arah jebakanmu.', 'Nice, 2700 damage. Now <b>end your turn</b> and see what happens when your opponent attacks into your trap.'], hl: '[data-act="end"], [data-act="main2"]', allow: function (a) { return is(a, 'end') || is(a, 'main2'); }, done: function () { return S.cur === 1; } },
         { say: ['Giliran lawan. Lawan memanggil Ksatria Patch (ATK 1800) dan menyerang Golem kamu (1700, Overclock sudah habis). Jebakanmu sudah di-set sejak giliran lalu, jadi sekarang bisa dipakai. Pilih <b>Honeypot</b>!', 'Your opponent\'s turn. They summon Patch Knight (ATK 1800) and attack your Golem (1700, the Overclock has worn off). Your trap was set last turn, so you can use it now. Choose <b>Honeypot</b>!'], hl: '[data-act="trap"]', allow: function (a) { return is(a, 'trap', 'honeypot'); }, opp: async function () { await oppSummon('patch', false); await oppAttack('patch', 'golem'); await oppEnd(); } },
         { say: ['Honeypot menghancurkan Ksatria Patch sebelum serangannya kena. Golem kamu selamat! Inilah serunya jebakan: lawan ga pernah tahu kartu tertutupmu itu apa.', 'Honeypot destroyed Patch Knight before its attack landed. Your Golem is safe! That\'s what makes traps fun: your opponent never knows what your face-down cards are.'], hl: '.dl-side.op .dl-pile[data-act="gy"]', next: 1 },
-        { say: ['Semua pelajaran selesai! Kamu sudah tahu dasar TCG: LP, fase, Normal dan Tribute Summon, posisi, battle, skrip, dan jebakan. Sekarang coba <b>duel lawan AI</b>. Mode bantuan akan memberi petunjuk tiap langkah. Penasaran padanan istilahnya dengan Yu-Gi-Oh! asli? Lihat bagian <b>aturan</b>.', 'All lessons done! You know the TCG basics now: LP, phases, Normal and Tribute Summons, positions, battle, scripts, and traps. Now try a <b>duel against the AI</b>. Help mode will give you hints along the way. Curious how the terms map to the real Yu-Gi-Oh!? Check the <b>rules</b> page.'], next: 1, fin: 1 }
+        { say: ['Pelajaran 4 selesai! Kamu sudah tahu dasar TCG: LP, fase, Normal dan Tribute Summon, posisi, battle, skrip, dan jebakan. Satu lagi: efek unit dan kejadian server, yang bikin tiap giliran beda.', 'Lesson 4 done! You know the TCG basics now: LP, phases, Normal and Tribute Summons, positions, battle, scripts, and traps. One more: unit effects and server events, which make every turn different.'], next: 1, fin: 1 }
+      ]
+    },
+    {
+      t: ['Efek unit dan kejadian server', 'Unit effects and server events'],
+      sum: ['Pakai unit dengan efek khusus dan manfaatkan kejadian server acak yang mengubah aturan tiap giliran.', 'Use units with special effects and take advantage of the random server events that change the rules each turn.'],
+      setup: function () {
+        setupBoard({ turn: 5, me: { hand: ['cron', 'cache', 'golem'], gy: ['rollback'], deck: ['hawk', 'ping', 'pull', 'golem', 'cron'] }, ai: { hand: ['cron', 'hawk'], mz: [['portguard', 'def', false]] } });
+        S.ev = 'rush';
+        S.fx.push({ k: 'banner', p: 0 });
+      },
+      steps: [
+        { say: ['Di duel lawan AI, tiap giliran dibuka dengan <b>kejadian server</b> acak yang berlaku 1 giliran saja. Kali ini <b>Jam sibuk</b>: kamu boleh Normal Summon <b>2 kali</b>. Ketuk label ⚡ di tengah papan kapan saja untuk membaca kejadiannya.', 'In a duel against the AI, every turn opens with a random <b>server event</b> that lasts that turn only. This time it\'s <b>Rush hour</b>: you may Normal Summon <b>twice</b>. Tap the ⚡ label in the middle of the board any time to read the event.'], hl: '.dl-ev', next: 1 },
+        { say: ['Kartu unit bertanda <b>✦</b> punya <b>efek</b>. Kucing Cron: saat di-summon, ambil 1 kartu. Summon <b>Kucing Cron</b> sekarang.', 'Unit cards marked <b>✦</b> have an <b>effect</b>. Cron Cat: when summoned, draw 1 card. Summon <b>Cron Cat</b> now.'], hl: '.dl-hand [data-cid="cron"], [data-act="summon"]', allow: function (a) { return is(a, 'summon', 'cron') && !a.set; }, done: function () { return onField(0, 'cron') >= 0; } },
+        { say: ['Efeknya jalan otomatis: kamu dapat Elang Paket. Efek Elang Paket itu <b>tembus</b>: kalau menyerang unit bertahan dan menang, lawan tetap kena selisihnya.', 'Its effect resolved on its own: you got Packet Hawk. Packet Hawk\'s effect is <b>piercing</b>: if it attacks a defending unit and wins, your opponent still takes the difference.'], hl: '.dl-hand [data-cid="hawk"]', next: 1 },
+        { say: ['Biasanya jatah Normal Summon cuma 1, tapi Jam sibuk memberi 2. Summon <b>Rubah Cache</b>: efeknya mengambil kembali skrip terakhir dari Graveyard kamu.', 'Normally you only get 1 Normal Summon, but Rush hour gives you 2. Summon <b>Cache Fox</b>: its effect returns the most recent script in your Graveyard to your hand.'], hl: '.dl-hand [data-cid="cache"], [data-act="summon"]', allow: function (a) { return is(a, 'summon', 'cache') && !a.set; }, done: function () { return onField(0, 'cache') >= 0; } },
+        { say: ['Rollback kembali ke tanganmu! Pakai untuk menghancurkan unit tertutup lawan: ketuk Rollback, <b>aktifkan</b>, lalu ketuk unit tertutup itu.', 'Rollback is back in your hand! Use it on your opponent\'s face-down unit: tap Rollback, <b>activate</b>, then tap that face-down unit.'], hl: '.dl-hand [data-cid="rollback"], [data-act="activate"], .dl-row-m.op .dl-card', allow: function (a) { return is(a, 'activate', 'rollback') || is(a, 'target', 'rollback'); }, done: function () { return inGy(1, 'portguard'); } },
+        { say: ['Kejadian lain yang bisa muncul: <b>Lonjakan trafik</b> (semua ATK +500), <b>Insiden kritis</b> (damage battle 2x), <b>Change freeze</b> (skrip dilarang), <b>Audit keamanan</b> (kartu tertutup kelihatan), <b>Hari deploy</b> (draw tambahan), dan <b>Patch Tuesday</b> (+500 LP). Baca kejadiannya di awal giliran, lalu atur strategimu.', 'Other events that can show up: <b>Traffic spike</b> (all ATK +500), <b>Critical incident</b> (battle damage x2), <b>Change freeze</b> (no scripts), <b>Security audit</b> (face-down cards revealed), <b>Deploy day</b> (extra draw), and <b>Patch Tuesday</b> (+500 LP). Read the event at the start of a turn, then plan around it.'], hl: '.dl-ev', next: 1 },
+        { say: ['Semua pelajaran selesai! Sekarang coba <b>duel lawan AI</b>. Mode bantuan memberi petunjuk tiap langkah, dan bagian <b>aturan</b> punya tabel padanan istilah dengan Yu-Gi-Oh! asli.', 'All lessons done! Now try a <b>duel against the AI</b>. Help mode gives you hints along the way, and the <b>rules</b> page has a table matching the terms to the real Yu-Gi-Oh!.'], next: 1, fin: 1 }
       ]
     }
   ];
@@ -684,7 +757,7 @@
     var stat = d.k === 'unit' ? '<span class="dl-cs"><b>' + (extra && extra.atk != null ? extra.atk : d.atk) + '</b>/' + d.def + '</span>' :
       '<span class="dl-cs">' + L(KIND[d.k]) + '</span>';
     return '<span class="dl-cn">' + esc(name(id)) + '</span>' +
-      (d.k === 'unit' ? '<span class="dl-lv">Lv' + d.lv + '</span>' : '') +
+      (d.k === 'unit' ? '<span class="dl-lv">' + (d.e ? '<i class="dl-fxb" title="' + esc(tr('unit efek', 'effect unit')) + '">✦</i>' : '') + 'Lv' + d.lv + '</span>' : '') +
       '<span class="dl-art">' + svg(id) + '</span>' + stat;
   }
   var BACK = '<span class="dl-back" aria-hidden="true">❯_</span>';
@@ -694,7 +767,7 @@
     var cls = 'dl-card k-' + (opts.down ? 'down' : d.k) + (opts.def ? ' is-def' : '') + (opts.cls || '');
     if (S.sel === c.uid && opts.p === 0) cls += ' is-sel';
     var extra = {};
-    if (opts.z === 'm' && c.boost) { extra.atk = atkOf(c); cls += ' is-boost'; }
+    if (opts.z === 'm' && atkOf(c) !== C[c.id].atk) { extra.atk = atkOf(c); cls += ' is-boost'; }
     var aria = opts.down ? (opts.z === 'h' ? tr('kartu lawan', 'opponent card') : tr('kartu tertutup', 'face-down card')) : name(c.id);
     if (opts.down && opts.p === 0) aria = name(c.id) + tr(' (tertutup)', ' (face-down)');
     return '<button type="button" class="' + cls + '" data-act="card" data-p="' + opts.p + '" data-z="' + opts.z + '" data-i="' + opts.i + '" data-uid="' + c.uid + '"' +
@@ -715,7 +788,7 @@
     for (var i = 0; i < ZONES; i++) {
       var c = arr[i], cls = 'dl-zone' + (isTarget(p, z, i) ? ' is-target' : '');
       if (S.pend && S.pend.k === 'trib' && c && S.pend.chosen.indexOf(c.uid) >= 0) cls += ' is-picked';
-      h += '<div class="' + cls + '">' + (c ? cardBtn({ c: c, p: p, z: z, i: i, down: !c.face && z === 'm' || z === 's', def: z === 'm' && c.pos === 'def' }) : '') + '</div>';
+      h += '<div class="' + cls + '">' + (c ? cardBtn({ c: c, p: p, z: z, i: i, down: !c.face && z === 'm' || z === 's' && !ev('audit'), cls: z === 's' && ev('audit') ? ' is-reveal' : '', def: z === 'm' && c.pos === 'def' }) : '') + '</div>';
     }
     return '<div class="dl-row dl-row-' + z + ' ' + (p ? 'op' : 'me') + '" aria-label="' + esc((p ? tr('Lawan: ', 'Opponent: ') : tr('Kamu: ', 'You: ')) + (z === 'm' ? tr('zona unit', 'unit zones') : tr('zona skrip/jebakan', 'script/trap zones'))) + '">' + h + '</div>';
   }
@@ -739,7 +812,8 @@
     if (mine && S.phase === 'battle') btns += '<button type="button" data-act="main2">main 2</button>';
     if (mine && S.phase !== 'end') btns += '<button type="button" class="dl-primary" data-act="end">' + tr('akhiri giliran', 'end turn') + '</button>';
     if (!mine && !S.over) btns += '<span class="dl-wait">' + (S.cur === 1 ? tr('giliran AI…', 'AI\'s turn…') : '…') + '</span>';
-    return '<div class="dl-mid"><span class="dl-turn">' + tr('giliran ', 'turn ') + S.turn + '</span><ol class="dl-phases" aria-label="' + esc(tr('Fase', 'Phases')) + '">' + chips + '</ol><div class="dl-acts">' + btns + '</div></div>';
+    var evc = S.ev ? '<button type="button" class="dl-ev ev-' + S.ev + '" data-act="evinfo" title="' + esc(L(EVENTS[S.ev].d)) + '">⚡ ' + esc(L(EVENTS[S.ev].n)) + '</button>' : '';
+    return '<div class="dl-mid"><span class="dl-turn">' + tr('giliran ', 'turn ') + S.turn + '</span>' + evc + '<ol class="dl-phases" aria-label="' + esc(tr('Fase', 'Phases')) + '">' + chips + '</ol><div class="dl-acts">' + btns + '</div></div>';
   }
   function handHTML() {
     var P = S.p[0];
@@ -749,9 +823,9 @@
   function infoHTML(id, extra) {
     var d = C[id];
     var head = '<div class="dl-info"><div class="dl-big k-' + d.k + '">' + cardFace(id, extra) + '</div><div class="dl-txt">' +
-      '<h3>' + esc(name(id)) + '</h3><p class="dl-kind">' + L(KIND[d.k]) + ' <span>(' + KIND_ALT[d.k] + ')</span>' +
+      '<h3>' + esc(name(id)) + '</h3><p class="dl-kind">' + L(KIND[d.k]) + (d.k === 'unit' ? (d.e ? tr(' efek', ' · effect') : tr(' normal', ' · normal')) : '') + ' <span>(' + (d.k === 'unit' ? (d.e ? 'Effect ' : 'Normal ') : '') + KIND_ALT[d.k] + ')</span>' +
       (d.k === 'unit' ? ' · Level ' + d.lv + (tribNeed(d.lv) ? tr(' · butuh ' + tribNeed(d.lv) + ' tumbal', ' · needs ' + tribNeed(d.lv) + ' tribute' + (tribNeed(d.lv) > 1 ? 's' : '')) : '') : '') + '</p>';
-    if (d.k === 'unit') head += '<p class="dl-stat">ATK <b>' + (extra && extra.atk != null ? extra.atk : d.atk) + '</b> · DEF <b>' + d.def + '</b></p><p class="dl-flav">' + esc(L(d.f)) + '</p>';
+    if (d.k === 'unit') head += '<p class="dl-stat">ATK <b>' + (extra && extra.atk != null ? extra.atk : d.atk) + '</b> · DEF <b>' + d.def + '</b></p>' + (d.e ? '<p class="dl-eff">✦ ' + esc(L(d.e)) + '</p>' : '') + '<p class="dl-flav">' + esc(L(d.f)) + '</p>';
     else head += '<p class="dl-eff">' + esc(L(d.d)) + '</p>';
     return head + '</div></div>';
   }
@@ -765,7 +839,7 @@
     if (S.phase === 'main1' || S.phase === 'main2') {
       var canSum = P.hand.some(function (c) { return C[c.id].k === 'unit' && !summonReason(0, c); });
       if (canSum) tips.push(tr('Kamu masih punya jatah Normal Summon. Ketuk unit di tanganmu.', 'You still have your Normal Summon. Tap a unit in your hand.'));
-      else if (!P.ns && P.hand.some(function (c) { return C[c.id].k === 'unit'; })) tips.push(tr('Unit di tanganmu belum bisa dipanggil (cek tumbal yang dibutuhkan).', 'The units in your hand can\'t be summoned yet (check how many tributes they need).'));
+      else if ((P.ns || 0) < nsMax() && P.hand.some(function (c) { return C[c.id].k === 'unit'; })) tips.push(tr('Unit di tanganmu belum bisa dipanggil (cek tumbal yang dibutuhkan).', 'The units in your hand can\'t be summoned yet (check how many tributes they need).'));
       if (P.hand.some(function (c) { return C[c.id].k === 'skrip' && !spellReason(0, c); })) tips.push(tr('Ada skrip yang bisa diaktifkan sekarang.', 'You have a script you can activate now.'));
       if (P.hand.some(function (c) { return C[c.id].k === 'jebakan'; }) && P.sz.indexOf(null) >= 0) tips.push(tr('Set jebakan sekarang supaya siap di giliran lawan.', 'Set a trap now so it\'s ready on your opponent\'s turn.'));
       if (S.phase === 'main1' && S.turn > 1 && P.mz.some(function (m, i) { return m && m.face && m.pos === 'atk' && !m.att; })) tips.push(tr('Kalau sudah siap, ketuk "battle" untuk menyerang.', 'When you\'re ready, tap "battle" to attack.'));
@@ -816,7 +890,7 @@
       if (owner === 1 && (f.z === 's' || !c.face)) {
         h = '<p class="dl-sub">' + (f.z === 's' ? tr('Kartu tertutup lawan di zona skrip/jebakan. Bisa jadi jebakan!', 'A face-down card in the opponent\'s script/trap zone. Could be a trap!') : tr('Unit tertutup lawan di posisi bertahan. Isinya baru kelihatan saat diserang.', 'A face-down opponent unit in defense position. You\'ll see what it is once it\'s attacked.')) + '</p>';
       } else {
-        h = infoHTML(c.id, f.z === 'm' && c.boost ? { atk: atkOf(c) } : null);
+        h = infoHTML(c.id, f.z === 'm' && atkOf(c) !== C[c.id].atk ? { atk: atkOf(c) } : null);
         if (f.z === 'm') h += '<p class="dl-sub">' + tr('Posisi: ', 'Position: ') + (c.pos === 'atk' ? tr('serang', 'attack') : tr('bertahan', 'defense')) + (c.face ? '' : tr(' (tertutup)', ' (face-down)')) + (c.att ? tr(' · sudah menyerang', ' · already attacked') : '') + '</p>';
         if (owner === 0) {
           var acts = '';
@@ -870,7 +944,7 @@
   function topHTML() {
     var lesson = S.lesson != null;
     return '<div class="dl-top"><button type="button" class="dl-link" data-act="menu">← menu</button>' +
-      (lesson ? '' : '<label class="dl-toggle"><input type="checkbox" data-act="help"' + (S.help ? ' checked' : '') + '> ' + tr('mode bantuan', 'help mode') + '</label>') +
+      (lesson ? '' : '<label class="dl-toggle"><input type="checkbox" data-act="help"' + (S.help ? ' checked' : '') + '> ' + tr('bantuan', 'help') + '</label><label class="dl-toggle"><input type="checkbox" data-act="fast"' + (fast ? ' checked' : '') + '> ' + tr('AI cepat', 'fast AI') + '</label>') +
       '<button type="button" class="dl-link" data-act="rules">' + tr('aturan', 'rules') + '</button></div>';
   }
   function renderGame() {
@@ -900,9 +974,28 @@
         s.textContent = (f.n > 0 ? '+' : '') + f.n;
         el.appendChild(s);
         el.classList.add('is-shake');
+      } else if (f.k === 'banner' || f.k === 'cast') {
+        var board = root.querySelector('.dl-board');
+        if (!board) return;
+        var b = document.createElement('div');
+        if (f.k === 'banner') {
+          b.className = 'dl-banner ' + (f.p ? 'op' : 'me');
+          var e = S.ev && S.ev !== 'calm' ? EVENTS[S.ev] : null;
+          b.innerHTML = '<b>' + (f.p ? tr('giliran AI', 'AI\'s turn') : tr('giliranmu!', 'your turn!')) + '</b>' + (e ? '<span>⚡ ' + esc(L(e.n)) + '</span><small>' + esc(L(e.d)) + '</small>' : '');
+        } else {
+          b.className = 'dl-banner is-cast k-' + C[f.id].k;
+          b.innerHTML = '<span>' + svg(f.id) + esc(name(f.id)) + '</span>';
+        }
+        board.appendChild(b);
+        setTimeout(function () { b.remove(); }, f.k === 'banner' && S && S.ev && S.ev !== 'calm' ? 2400 : 1500);
+      } else if (f.k === 'boom') {
+        var z = root.querySelectorAll('.dl-row-m.' + (f.p ? 'op' : 'me') + ' .dl-zone')[f.i];
+        if (z) { z.classList.remove('fx-boom'); void z.offsetWidth; z.classList.add('fx-boom'); }
       } else if (f.uid) {
         el = root.querySelector('[data-uid="' + f.uid + '"]');
-        if (el) el.classList.add('fx-' + f.k);
+        if (!el) return;
+        el.classList.add('fx-' + f.k);
+        if (f.k === 'atk') el.classList.add(el.closest('.op') ? 'fx-lunge-down' : 'fx-lunge-up');
       }
     });
   }
@@ -919,7 +1012,7 @@
       '</p></div></section>' +
       '<section class="dl-menu"><h2 class="dl-ph">1 · ' + tr('belajar dulu', 'learn first') + ' <span>' + done.length + '/' + LESSONS.length + '</span></h2><ol class="dl-lessons">' + ls + '</ol>' +
       '<h2 class="dl-ph">2 · ' + tr('duel lawan AI', 'duel the AI') + ' <span>' + st.w + 'W ' + st.l + 'L</span></h2>' +
-      '<p class="dl-sub">' + tr('Deck 30 kartu diacak, lempar koin siapa jalan duluan. Mode bantuan memberi petunjuk apa yang bisa kamu lakukan tiap fase.', 'Both 30-card decks are shuffled and a coin toss decides who goes first. Help mode tells you what you can do in each phase.') + '</p>' +
+      '<p class="dl-sub">' + tr('Deck 30 kartu diacak, lempar koin siapa jalan duluan. Tiap giliran ada kejadian server acak yang mengubah aturan, jadi siapkan strategi. Mode bantuan memberi petunjuk apa yang bisa kamu lakukan tiap fase.', 'Both 30-card decks are shuffled and a coin toss decides who goes first. Every turn brings a random server event that bends the rules, so stay sharp. Help mode tells you what you can do in each phase.') + '</p>' +
       '<button type="button" class="dl-primary dl-wide" data-act="duel">' + tr('mulai duel', 'start duel') + '</button>' +
       '<h2 class="dl-ph">3 · ' + tr('contekan', 'reference') + '</h2><div class="dl-btns"><button type="button" data-act="rules">' + tr('aturan singkat', 'quick rules') + '</button><button type="button" data-act="compare">' + tr('vs Yu-Gi-Oh! asli', 'vs real Yu-Gi-Oh!') + '</button><button type="button" data-act="cards">' + tr('semua kartu', 'all cards') + ' (' + Object.keys(C).length + ')</button></div></section>';
   }
@@ -931,6 +1024,8 @@
       [tr('Memanggil unit', 'Summoning units'), tr('1 kali <b>Normal Summon</b> (atau Set) per giliran. Level 1–4 langsung; level 5–6 butuh 1 tumbal; level 7+ butuh 2 tumbal. <b>Set</b> = taruh tertutup di posisi bertahan. <b>Special Summon</b> (misal dari Restore Backup) tidak memakai jatah Normal Summon.', 'One <b>Normal Summon</b> (or Set) per turn. Level 1–4 needs nothing; level 5–6 needs 1 tribute; level 7+ needs 2. <b>Set</b> = place face-down in defense position. A <b>Special Summon</b> (e.g. from Restore Backup) doesn\'t use up your Normal Summon.')],
       [tr('Posisi', 'Positions'), tr('Posisi serang (tegak) memakai ATK; posisi bertahan (miring) memakai DEF. Ubah posisi sekali per giliran di Main Phase, kecuali unit yang baru dipanggil giliran itu atau yang sudah menyerang. Unit tertutup bisa dibuka ke posisi serang (Flip Summon).', 'Attack position (upright) uses ATK; defense position (sideways) uses DEF. Change position once per turn in a Main Phase, except for units summoned that turn or that already attacked. A face-down unit can be flipped into attack position (Flip Summon).')],
       [tr('Menghitung battle', 'Working out a battle'), tr('<b>ATK lawan ATK</b>: yang lebih kecil hancur, pemiliknya kena selisih. Sama besar: dua-duanya hancur, tidak ada damage.<br><b>ATK lawan DEF</b>: ATK lebih besar, unit bertahan hancur tanpa damage. ATK lebih kecil, penyerang kena selisih. Sama: tidak terjadi apa-apa.<br><b>Serang langsung</b>: hanya jika lawan tidak punya unit; seluruh ATK jadi damage.', '<b>ATK vs ATK</b>: the lower one is destroyed and its owner takes the difference. Equal: both are destroyed, no damage.<br><b>ATK vs DEF</b>: higher ATK destroys the defender with no damage. Lower ATK: the attacker takes the difference. Equal: nothing happens.<br><b>Direct attack</b>: only when your opponent has no units; the full ATK becomes damage.')],
+      [tr('Efek unit', 'Unit effects'), tr('Unit bertanda ✦ punya efek: ada yang jalan saat di-summon (termasuk Flip Summon), saat hancur, saat menang battle, tembus DEF, atau bisa menyerang 2 kali. Ketuk kartunya untuk membaca efeknya. Unit tanpa ✦ adalah unit normal.', 'Units marked ✦ have effects: some trigger when summoned (Flip Summon included), when destroyed, when they win a battle, pierce through DEF, or can attack twice. Tap a card to read its effect. Units without ✦ are normal units.')],
+      [tr('Kejadian server', 'Server events'), tr('Di duel lawan AI, mulai giliran 2 setiap giliran dibuka dengan 1 kejadian acak yang berlaku untuk giliran itu saja: ' + Object.keys(EVENTS).map(function (k) { return '<b>' + L(EVENTS[k].n) + '</b> (' + L(EVENTS[k].d).replace(/\.$/, '').toLowerCase() + ')'; }).join(', ') + '. Ketuk label ⚡ di tengah papan untuk melihat kejadian yang sedang aktif.', 'In a duel against the AI, from turn 2 every turn opens with 1 random event that lasts for that turn only: ' + Object.keys(EVENTS).map(function (k) { return '<b>' + L(EVENTS[k].n) + '</b> (' + L(EVENTS[k].d).replace(/\.$/, '').toLowerCase() + ')'; }).join(', ') + '. Tap the ⚡ label in the middle of the board to see the current one.')],
       [tr('Skrip dan jebakan', 'Scripts and traps'), tr('Skrip diaktifkan dari tangan (atau setelah di-set) di Main Phase giliranmu. Jebakan harus di-set dulu, dan baru bisa aktif mulai giliran lawan, saat unit lawan menyerang. Kartu yang sudah dipakai masuk Graveyard.', 'Scripts are activated from your hand (or after being set) in your own Main Phase. Traps must be set first, and can only go off from your opponent\'s turn onward, when one of their units attacks. Used cards go to the Graveyard.')]
     ];
     return '<div class="dl-top"><button type="button" class="dl-link" data-act="' + (S && view === 'rules' && S.backTo ? 'back' : 'menu') + '">← ' + (S && S.backTo ? tr('kembali ke duel', 'back to the duel') : 'menu') + '</button></div><section class="dl-rules"><h2 class="dl-ph">' + tr('aturan singkat', 'quick rules') + '</h2>' +
@@ -954,13 +1049,15 @@
     [['Serang langsung', 'Direct attack'], 'Direct Attack', ['Sama.', 'Same.']],
     [['Graveyard (GY)', 'Graveyard (GY)'], 'Graveyard (GY)', ['Sama. Yu-Gi-Oh! juga punya zona banished.', 'Same. Yu-Gi-Oh! also has a banished zone.']],
     [['Batas tangan 6', 'Hand limit 6'], 'Hand size limit 6', ['Sama.', 'Same.']],
-    [['(belum ada)', '(not in this game)'], 'Chain, Spell Speed, efek monster', ['Ini yang bikin Yu-Gi-Oh! asli lebih rumit. Kuasai dasarnya di sini dulu, lalu pelajari bagian ini dari rulebook resmi.', 'This is what makes real Yu-Gi-Oh! more involved. Get the basics down here first, then learn these from the official rulebook.']]
+    [['Unit efek', 'Effect unit'], 'Effect Monster', ['Sama idenya: unit dengan kemampuan khusus (✦). Efek di sini lebih sederhana dan selalu jalan otomatis.', 'Same idea: a unit with a special ability (✦). Effects here are simpler and always resolve automatically.']],
+    [['Kejadian server', 'Server events'], ['(tidak ada)', '(none)'], ['Aturan khas Stack Duel supaya tiap giliran beda. Mirip Field Spell yang cuma aktif 1 giliran, tapi muncul acak sendiri.', 'A Stack Duel-only rule so every turn feels different. A bit like a Field Spell that lasts one turn, except it shows up at random.']],
+    [['(belum ada)', '(not in this game)'], 'Chain, Spell Speed', ['Ini yang bikin Yu-Gi-Oh! asli lebih rumit. Kuasai dasarnya di sini dulu, lalu pelajari bagian ini dari rulebook resmi.', 'This is what makes real Yu-Gi-Oh! more involved. Get the basics down here first, then learn these from the official rulebook.']]
   ];
   function compareHTML() {
     return '<h3 id="dl-banding">' + tr('Perbandingan dengan Yu-Gi-Oh! asli', 'Compared with the real Yu-Gi-Oh!') + '</h3>' +
       '<p>' + tr('Stack Duel memakai aturan dasar yang mirip Yu-Gi-Oh! TCG, tapi kartu, nama, dan gambarnya buatan sendiri. Ini padanan istilahnya, supaya yang kamu pelajari di sini langsung kepakai di meja duel beneran:', 'Stack Duel uses core rules similar to the Yu-Gi-Oh! TCG, but its cards, names, and art are all original. Here\'s how the terms line up, so what you learn here carries straight over to a real duel:') + '</p>' +
       '<div class="dl-table"><table><thead><tr><th>Stack Duel</th><th>Yu-Gi-Oh! TCG</th><th>' + tr('catatan', 'notes') + '</th></tr></thead><tbody>' +
-      COMPARE.map(function (r) { return '<tr><td>' + esc(L(r[0])) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(L(r[2])) + '</td></tr>'; }).join('') +
+      COMPARE.map(function (r) { return '<tr><td>' + esc(L(r[0])) + '</td><td>' + esc(L(r[1])) + '</td><td>' + esc(L(r[2])) + '</td></tr>'; }).join('') +
       '</tbody></table></div>' +
       '<p>' + tr('Mau lanjut ke aturan lengkapnya? Baca ', 'Ready for the full rules? Read the ') + '<a href="' + RULEBOOK + '" target="_blank" rel="noopener">' + tr('rulebook resmi Yu-Gi-Oh! TCG', 'official Yu-Gi-Oh! TCG rulebook') + '</a>' + tr(' di situs Konami.', ' on Konami\'s site.') + '</p>' +
       '<p class="dl-sub">' + tr('Stack Duel adalah game fan-made yang tidak berafiliasi dengan, atau didukung oleh, Konami. Yu-Gi-Oh! adalah merek dagang milik pemiliknya.', 'Stack Duel is a fan-made game, not affiliated with or endorsed by Konami. Yu-Gi-Oh! is a trademark of its respective owner.') + '</p>';
@@ -969,7 +1066,7 @@
     var groups = ['unit', 'skrip', 'jebakan'].map(function (k) {
       var ids = Object.keys(C).filter(function (id) { return C[id].k === k; });
       return '<h3 class="dl-ph">' + L(KIND[k]) + ' <span>(' + KIND_ALT[k] + ', ' + ids.length + ')</span></h3><div class="dl-gallery">' +
-        ids.map(function (id) { var n = DECK.filter(function (x) { return x === id; }).length; return '<div class="dl-gi"><div class="dl-card k-' + k + ' is-show">' + cardFace(id) + '</div><p><b>' + esc(name(id)) + '</b> <span>×' + n + '</span><br>' + esc(C[id].k === 'unit' ? L(C[id].f) : L(C[id].d)) + '</p></div>'; }).join('') + '</div>';
+        ids.map(function (id) { var n = DECK.filter(function (x) { return x === id; }).length; return '<div class="dl-gi"><div class="dl-card k-' + k + ' is-show">' + cardFace(id) + '</div><p><b>' + esc(name(id)) + '</b> <span>×' + n + '</span><br>' + (C[id].k === 'unit' ? (C[id].e ? '<span class="dl-eff">✦ ' + esc(L(C[id].e)) + '</span><br>' : '') + '<i>' + esc(L(C[id].f)) + '</i>' : esc(L(C[id].d))) + '</p></div>'; }).join('') + '</div>';
     }).join('');
     return '<div class="dl-top"><button type="button" class="dl-link" data-act="menu">← menu</button></div><section class="dl-rules"><h2 class="dl-ph">' + tr('semua kartu', 'all cards') + '</h2><p class="dl-sub">' + tr('Isi deck 30 kartu yang dipakai kamu dan AI. Angka ×N adalah jumlah salinan di deck.', 'The 30-card deck that both you and the AI use. ×N is the number of copies in the deck.') + '</p>' + groups + '</section>';
   }
@@ -1046,7 +1143,8 @@
     var el = e.target.closest('[data-act]');
     if (!el || !root.contains(el) || el.disabled) return;
     var act = el.dataset.act;
-    if (act === 'help') return;
+    if (act === 'help' || act === 'fast') return;
+    if (act === 'evinfo') { if (S && S.ev) toast('⚡ ' + L(EVENTS[S.ev].n) + ': ' + L(EVENTS[S.ev].d)); return; }
     if (act === 'menu') { view = 'menu'; S = null; render(); return scrollTop(); }
     if (act === 'lesson') return startLesson(+el.dataset.i);
     if (act === 'duel') return startDuel();
@@ -1142,6 +1240,7 @@
   });
   root.addEventListener('change', function (e) {
     if (e.target.dataset.act === 'help' && S) { S.help = e.target.checked; store.set('help', S.help); render(); }
+    if (e.target.dataset.act === 'fast') { fast = e.target.checked; store.set('fast', fast); }
   });
 
   // test hook (used by the automated check, harmless otherwise)
