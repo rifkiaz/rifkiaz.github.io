@@ -39,5 +39,5 @@ groups:
     desc: Buat iseng.
     desc_en: Just for fun.
     items:
-      - { url: /duel/, name: Stack Duel, icon: duel, desc: "Game kartu duel lawan AI ala TCG, lengkap dengan 4 pelajaran interaktif buat yang baru belajar.", desc_en: "A TCG-style card duel against an AI, with 4 interactive lessons for beginners." }
+      - { url: /duel/, name: Stack Duel, icon: duel, desc: "Game kartu duel lawan AI ala TCG dengan efek unit, kejadian acak tiap giliran, dan 5 pelajaran interaktif.", desc_en: "A TCG-style card duel against an AI with unit effects, random events every turn, and 5 interactive lessons." }
       - { url: /terminal/, name: Terminal, icon: terminal, desc: "Terminal mini: jelajahi tulisan pakai ls dan cat, atau main game.", desc_en: "A mini terminal: browse posts with ls and cat, or play games." }
