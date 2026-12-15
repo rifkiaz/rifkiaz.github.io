@@ -38,6 +38,8 @@ I'm also an **openSUSE Member**. You can see my contributions on [openSUSE Kudos
 
 This blog is a collection of technical notes I write so I can read them again later, for myself and for anyone who runs into the same problem. The example configs are kept generic on purpose, so adjust them to your own environment before using them in production.
 
+A note: the posts on this blog are written with help from AI. The material and the experience come from my own work, and AI helps me shape them into articles that are easy to read. If you spot something wrong or unclear, just let me know by email below.
+
 Most posts were first written in Indonesian. I'm translating them to English bit by bit; the ones that are done show an **EN** link at the top of the page.
 
 ## Contact

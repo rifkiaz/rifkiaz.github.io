@@ -290,6 +290,7 @@
 /* Author box + related posts (extend_post_content.html) */
 .author-box, .related-posts { margin: 24px 0 8px; padding: 14px 18px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--entry); font-size: 15px; }
 .author-box p { margin: 0; }
+.author-box .ai-note { margin-top: 8px; font-size: 13.5px; color: var(--secondary); }
 .author-box a, .related-posts a { box-shadow: none; text-decoration: underline; text-underline-offset: 3px; }
 .related-posts .related-title { margin: 0 0 6px; font-family: "JetBrains Mono", monospace; font-size: 14px; color: var(--secondary); }
 .related-posts ul { margin: 0; padding-inline-start: 22px; }

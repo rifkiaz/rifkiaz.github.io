@@ -33,3 +33,5 @@
   translation: "{{ .Count }} bln"
 - id: xp_now
   translation: "sekarang"
+- id: ai_note
+  translation: 'Tulisan ini disusun dengan bantuan AI. Isinya berangkat dari pengalaman dan catatan kerja saya sendiri. <a href="{{ .url }}#tentang-blog-ini">Selengkapnya</a>.'
