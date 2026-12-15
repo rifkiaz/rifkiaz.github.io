@@ -117,12 +117,12 @@
   // Added in the "more cards" update (Dec 2026).
   C.lograt = { k: 'unit', lv: 1, atk: 500, def: 400, n: ['Tikus Log', 'Log Rat'], tr: 'destroy', e: ['Saat hancur: ambil 1 kartu dari deck.', 'When destroyed: draw 1 card.'], f: ['Menggerogoti disk sedikit demi sedikit sampai ada yang sadar.', 'Nibbles away at the disk until someone finally notices.'] };
   C.canary = { k: 'unit', lv: 2, atk: 600, def: 700, n: ['Burung Canary', 'Canary Bird'], tr: 'summon', e: ['Saat di-summon: kamu dapat 500 LP.', 'When summoned: gain 500 LP.'], f: ['Rilis duluan ke 5% pengguna. Kalau dia masih berkicau, aman.', 'Ships first to 5% of users. If it keeps singing, you\'re safe.'] };
-  C.sidecar = { k: 'unit', lv: 3, atk: 1100, def: 1400, n: ['Sidecar', 'Sidecar'], f: ['Selalu menempel di samping, mencatat semua yang lewat.', 'Always riding alongside, logging everything that passes.'] };
+  C.sidecar = { k: 'unit', lv: 3, atk: 1200, def: 1600, n: ['Sidecar', 'Sidecar'], f: ['Selalu menempel di samping, mencatat semua yang lewat.', 'Always riding alongside, logging everything that passes.'] };
   C.pod = { k: 'unit', lv: 4, atk: 1500, def: 1500, n: ['Pod Kembar', 'Twin Pod'], f: ['Satu mati, satu lagi langsung dijadwalkan ulang.', 'When one dies, the other is rescheduled right away.'] };
   C.ddos = { k: 'unit', lv: 4, atk: 1900, def: 300, n: ['Gerombolan DDoS', 'DDoS Swarm'], f: ['Ribuan request sekaligus. Kuat menyerang, rapuh kalau diserang balik.', 'Thousands of requests at once. Hits hard, crumbles when hit back.'] };
   C.sentinel = { k: 'unit', lv: 5, atk: 1800, def: 2300, n: ['Sentinel Monitoring', 'Monitoring Sentinel'], f: ['Tidak pernah tidur. Alert-nya juga tidak.', 'Never sleeps. Neither do its alerts.'] };
-  C.mesh = { k: 'unit', lv: 6, atk: 2300, def: 2000, n: ['Hydra Service Mesh', 'Service Mesh Hydra'], f: ['Potong satu jalur, lalu lintas pindah ke kepala lain.', 'Cut one route and the traffic flows through another head.'] };
-  C.mainframe = { k: 'unit', lv: 8, atk: 2600, def: 3000, n: ['Leviathan Mainframe', 'Mainframe Leviathan'], f: ['Sudah jalan sejak 1987 dan menolak dipensiunkan.', 'Running since 1987 and refusing to retire.'] };
+  C.mesh = { k: 'unit', lv: 6, atk: 2400, def: 2200, n: ['Hydra Service Mesh', 'Service Mesh Hydra'], f: ['Potong satu jalur, lalu lintas pindah ke kepala lain.', 'Cut one route and the traffic flows through another head.'] };
+  C.mainframe = { k: 'unit', lv: 8, atk: 2800, def: 3000, n: ['Leviathan Mainframe', 'Mainframe Leviathan'], f: ['Sudah jalan sejak 1987 dan menolak dipensiunkan.', 'Running since 1987 and refusing to retire.'] };
   C.snapshot = { k: 'skrip', fx: 'snapshot', n: ['Snapshot', 'Snapshot'], d: ['Tambah 500 LP kamu, lalu ambil 1 kartu.', 'Gain 500 LP, then draw 1 card.'] };
   C.autoscale = { k: 'skrip', fx: 'autoscale', n: ['Autoscale', 'Autoscale'], d: ['Semua unit kamu yang terbuka ATK +500 sampai akhir giliran ini.', 'All of your face-up units gain 500 ATK until the end of this turn.'] };
   C.kill9 = { k: 'skrip', fx: 'kill9', n: ['kill -9', 'kill -9'], d: ['Pilih 1 unit lawan yang terbuka dengan ATK 1500 atau kurang, hancurkan.', 'Choose 1 face-up opponent unit with 1500 ATK or less and destroy it.'] };
@@ -263,6 +263,7 @@
     P.ns = (P.ns || 0) + 1;
     S.fx.push({ k: 'in', uid: uid });
     var tn = tribs && tribs.length ? tr(' (tumbal ' + tribs.length + ')', ' (' + tribs.length + ' tribute' + (tribs.length > 1 ? 's' : '') + ')') : '';
+    if (P.ns > 1) tn += tr(' — summon ke-' + P.ns + ' berkat ' + L(EVENTS.rush.n), ' — summon #' + P.ns + ' thanks to ' + L(EVENTS.rush.n));
     if (set) log(tr(who(pi) + ' men-set 1 unit tertutup di posisi bertahan' + tn + '.', who(pi) + ' set' + (pi ? 's' : '') + ' 1 face-down unit in defense position' + tn + '.'), pi);
     else { log(tr(who(pi) + ' Normal Summon ' + name(h.c.id) + tn + '.', who(pi) + ' Normal Summon' + (pi ? 's ' : ' ') + name(h.c.id) + tn + '.'), pi); onSummon(pi, P.mz[z]); }
   }
@@ -571,7 +572,7 @@
       var best = null;
       P.hand.forEach(function (h) {
         var d = C[h.id];
-        if (d.k !== 'unit') return;
+        if (d.k !== 'unit' || summonReason(1, h)) return;
         var need = tribNeed(d.lv);
         if (mine.length < need || (!need && P.mz.indexOf(null) < 0)) return;
         var fod = mine.slice(0, need), cost = 0;
@@ -819,7 +820,7 @@
   // ---------- online (peer-to-peer) ----------
   // Lockstep: a seed from the host shuffles both decks and drives every
   // random roll, and each side replays the other's actions as player 1.
-  var PROTO = 2;
+  var PROTO = 3;
   var ROOM_PREFIX = 'rifkiaz-stackduel-';
   var CODE_CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   var net = null;
