@@ -183,6 +183,7 @@
   function oppPoss() { return online() ? 'your opponent\'s' : 'AI\'s'; }
   function who(pi) { return pi === 0 ? tr('Kamu', 'You') : oppName(); }
   function log(msg, pi) {
+    S.logN = (S.logN || 0) + 1;
     S.log.unshift({ t: msg, p: pi });
     if (S.log.length > 80) S.log.length = 80;
   }
@@ -339,7 +340,22 @@
     return false;
   }
   // target: {p, z, i}
+  // Script and trap activations remember what their effect did (the log
+  // lines it wrote), so the other player gets a reveal popup with the card
+  // and its outcome instead of a banner that is easy to miss.
+  function withResult(id, fn) {
+    var n0 = S.logN || 0;
+    fn();
+    var cf = null;
+    for (var i = S.fx.length - 1; i >= 0; i--) if (S.fx[i].k === 'cast' && S.fx[i].id === id) { cf = S.fx[i]; break; }
+    if (cf) cf.res = S.log.slice(0, (S.logN || 0) - n0).reverse().slice(1).map(function (l) { return l.t; });
+  }
   function useSpell(pi, uid, tg) {
+    var f0 = findUid(pi, uid);
+    if (!f0) return;
+    withResult(f0.c.id, function () { useSpellCore(pi, uid, tg); });
+  }
+  function useSpellCore(pi, uid, tg) {
     var P = S.p[pi], O = S.p[1 - pi];
     var f = findUid(pi, uid);
     if (!f) return;
@@ -382,6 +398,10 @@
     return out;
   }
   function applyTrap(d, si, ap, ai) {
+    var t0 = S.p[d].sz[si];
+    withResult(t0.id, function () { applyTrapCore(d, si, ap, ai); });
+  }
+  function applyTrapCore(d, si, ap, ai) {
     var P = S.p[d], t = P.sz[si];
     P.sz[si] = null;
     toGy(d, t);
@@ -1288,8 +1308,32 @@
       document.title = on ? '● ' + tr('Giliranmu!', 'Your turn!') : base;
     }, 900);
   }
+  // Popups live outside #dl so a re-render of the board doesn't wipe them.
+  function popHost() {
+    var h = document.querySelector('.dl-pop');
+    if (!h) { h = document.createElement('div'); h.className = 'dl dl-pop'; document.body.appendChild(h); }
+    return h;
+  }
+  function showReveal(f) {
+    var d = C[f.id], host = popHost(), box = host.querySelector('.dl-reveals');
+    if (!box) { box = document.createElement('div'); box.className = 'dl-reveals'; host.appendChild(box); }
+    while (box.children.length >= 2) box.firstChild.remove();
+    var el = document.createElement('div');
+    el.className = 'dl-reveal k-' + d.k;
+    el.setAttribute('role', 'alert');
+    var who2 = online() ? tr('Lawan', 'Your opponent') : 'AI';
+    el.innerHTML = '<p class="dl-reveal-h">' + (d.k === 'jebakan' ? tr(who2 + ' membuka jebakan!', who2 + ' sprang a trap!') : tr(who2 + ' mengaktifkan skrip', who2 + ' activated a script')) + '</p>' +
+      '<div class="dl-info"><div class="dl-big k-' + d.k + '">' + cardFace(f.id) + '</div><div class="dl-txt"><h3>' + esc(name(f.id)) + '</h3><p class="dl-eff">' + esc(L(d.d)) + '</p>' +
+      (f.res && f.res.length ? '<ul class="dl-reveal-res">' + f.res.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '') + '</div></div>' +
+      '<button type="button" class="dl-reveal-x" data-x aria-label="' + esc(tr('tutup', 'close')) + '">✕</button>';
+    box.appendChild(el);
+    var close = function () { el.classList.add('is-out'); setTimeout(function () { el.remove(); }, 250); };
+    el.querySelector('[data-x]').addEventListener('click', close);
+    setTimeout(close, 6000);
+  }
   function playFx() {
     var list = S.fx; S.fx = [];
+    list.forEach(function (f) { if (f.k === 'cast' && f.p === 1) showReveal(f); });
     if (reduceMotion) return;
     list.forEach(function (f) {
       var el;
@@ -1301,14 +1345,14 @@
         s.textContent = (f.n > 0 ? '+' : '') + f.n;
         el.appendChild(s);
         el.classList.add('is-shake');
-      } else if (f.k === 'banner' || f.k === 'cast') {
+      } else if (f.k === 'banner' || (f.k === 'cast' && f.p !== 1)) {
         var board = root.querySelector('.dl-board');
         if (!board) return;
         var b = document.createElement('div');
         if (f.k === 'banner') {
           // Turn banner: fixed to the middle of the screen (the board can be
           // taller than the screen on phones), with a sweep and the turn number.
-          var old = root.querySelector('.dl-banner.is-turnb');
+          var old = document.querySelector('.dl-banner.is-turnb');
           if (old) old.remove();
           b.className = 'dl-banner is-turnb ' + (f.p ? 'op' : 'me');
           var e = S.ev && S.ev !== 'calm' ? EVENTS[S.ev] : null;
@@ -1322,7 +1366,7 @@
           b.className = 'dl-banner is-cast k-' + C[f.id].k;
           b.innerHTML = '<span>' + svg(f.id) + esc(name(f.id)) + '</span>';
         }
-        (f.k === 'banner' ? root : board).appendChild(b);
+        (f.k === 'banner' ? popHost() : board).appendChild(b);
         setTimeout(function () { b.remove(); }, f.k === 'banner' ? (S && S.ev && S.ev !== 'calm' ? 2600 : 1800) : 1500);
       } else if (f.k === 'boom') {
         var z = root.querySelectorAll('.dl-row-m.' + (f.p ? 'op' : 'me') + ' .dl-zone')[f.i];
@@ -1499,7 +1543,7 @@
     var act = el.dataset.act;
     if (act === 'help' || act === 'fast') return;
     if (act === 'evinfo') { if (S && S.ev) toast('⚡ ' + L(EVENTS[S.ev].n) + ': ' + L(EVENTS[S.ev].d)); return; }
-    if (act === 'menu') { netClose(); view = 'menu'; S = null; render(); return scrollTop(); }
+    if (act === 'menu') { var ph = document.querySelector('.dl-pop'); if (ph) ph.innerHTML = ''; netClose(); view = 'menu'; S = null; render(); return scrollTop(); }
     if (act === 'host') { S = null; return hostRoom(0); }
     if (act === 'rejoin') { var rc = net && net.code; S = null; return joinRoom(rc); }
     if (act === 'copylink' || act === 'sharelink') {
