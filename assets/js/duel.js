@@ -1124,7 +1124,7 @@
     if (mine && S.phase !== 'end') btns += '<button type="button" class="dl-primary" data-act="end">' + tr('akhiri giliran', 'end turn') + '</button>';
     if (!mine && !S.over) btns += '<span class="dl-wait">' + (S.cur === 1 ? (online() ? tr('giliran lawan…', 'opponent\'s turn…') : tr('giliran AI…', 'AI\'s turn…')) : '…') + '</span>';
     var evc = S.ev ? '<button type="button" class="dl-ev ev-' + S.ev + '" data-act="evinfo" title="' + esc(L(EVENTS[S.ev].d)) + '">⚡ ' + esc(L(EVENTS[S.ev].n)) + '</button>' : '';
-    return '<div class="dl-mid"><span class="dl-turn">' + tr('giliran ', 'turn ') + S.turn + '</span>' + evc + '<ol class="dl-phases" aria-label="' + esc(tr('Fase', 'Phases')) + '">' + chips + '</ol><div class="dl-acts">' + btns + '</div></div>';
+    return '<div class="dl-mid"><span class="dl-turn ' + (S.cur ? 'op' : 'me') + '"><i aria-hidden="true"></i>' + (S.over ? tr('giliran ', 'turn ') : S.cur ? (online() ? tr('lawan · ', 'opponent · ') : tr('AI · ', 'AI · ')) : tr('kamu · ', 'you · ')) + S.turn + '</span>' + evc + '<ol class="dl-phases" aria-label="' + esc(tr('Fase', 'Phases')) + '">' + chips + '</ol><div class="dl-acts">' + btns + '</div></div>';
   }
   function handHTML() {
     var P = S.p[0];
@@ -1265,7 +1265,7 @@
     var handScroll = root.querySelector('.dl-hand');
     var sx = handScroll ? handScroll.scrollLeft : 0;
     root.innerHTML = topHTML() + coachHTML() + netLostHTML() + overHTML() +
-      '<div class="dl-board' + (S.busy ? ' is-busy' : '') + '">' + sideHTML(1) + rowHTML(1, 's') + rowHTML(1, 'm') + phaseHTML() + rowHTML(0, 'm') + rowHTML(0, 's') + sideHTML(0) + '</div>' +
+      '<div class="dl-board' + (S.busy ? ' is-busy' : '') + (S.over ? '' : (S.cur ? ' turn-op' : ' turn-me')) + '">' + sideHTML(1) + rowHTML(1, 's') + rowHTML(1, 'm') + phaseHTML() + rowHTML(0, 'm') + rowHTML(0, 's') + sideHTML(0) + '</div>' +
       handHTML() + panelHTML() + logHTML();
     var hs = root.querySelector('.dl-hand');
     if (hs) hs.scrollLeft = sx;
@@ -1274,6 +1274,18 @@
       try { root.querySelectorAll(st.hl).forEach(function (el) { el.classList.add('is-coach'); }); } catch (e) { /* bad selector */ }
     }
     playFx();
+  }
+  // Online: when your turn starts while this tab is in the background, the
+  // tab title blinks until you come back.
+  var titleT = null;
+  function titleBlink() {
+    if (titleT) return;
+    var base = document.title, on = false;
+    titleT = setInterval(function () {
+      if (!document.hidden) { clearInterval(titleT); titleT = null; document.title = base; return; }
+      on = !on;
+      document.title = on ? '● ' + tr('Giliranmu!', 'Your turn!') : base;
+    }, 900);
   }
   function playFx() {
     var list = S.fx; S.fx = [];
@@ -1293,15 +1305,24 @@
         if (!board) return;
         var b = document.createElement('div');
         if (f.k === 'banner') {
-          b.className = 'dl-banner ' + (f.p ? 'op' : 'me');
+          // Turn banner: fixed to the middle of the screen (the board can be
+          // taller than the screen on phones), with a sweep and the turn number.
+          var old = root.querySelector('.dl-banner.is-turnb');
+          if (old) old.remove();
+          b.className = 'dl-banner is-turnb ' + (f.p ? 'op' : 'me');
           var e = S.ev && S.ev !== 'calm' ? EVENTS[S.ev] : null;
-          b.innerHTML = '<b>' + (f.p ? (online() ? tr('giliran lawan', 'opponent\'s turn') : tr('giliran AI', 'AI\'s turn')) : tr('giliranmu!', 'your turn!')) + '</b>' + (e ? '<span>⚡ ' + esc(L(e.n)) + '</span><small>' + esc(L(e.d)) + '</small>' : '');
+          b.innerHTML = '<em>' + tr('giliran ', 'turn ') + S.turn + '</em><b>' + (f.p ? (online() ? tr('giliran lawan', 'opponent\'s turn') : tr('giliran AI', 'AI\'s turn')) : tr('giliranmu!', 'your turn!')) + '</b>' + (e ? '<span>⚡ ' + esc(L(e.n)) + '</span><small>' + esc(L(e.d)) + '</small>' : '');
+          board.classList.remove('fx-turn'); void board.offsetWidth; board.classList.add('fx-turn');
+          if (!f.p) {
+            if (navigator.vibrate && S.mode === 'online') { try { navigator.vibrate(60); } catch (er) { /* not allowed */ } }
+            if (document.hidden && S.mode === 'online') titleBlink();
+          }
         } else {
           b.className = 'dl-banner is-cast k-' + C[f.id].k;
           b.innerHTML = '<span>' + svg(f.id) + esc(name(f.id)) + '</span>';
         }
-        board.appendChild(b);
-        setTimeout(function () { b.remove(); }, f.k === 'banner' && S && S.ev && S.ev !== 'calm' ? 2400 : 1500);
+        (f.k === 'banner' ? root : board).appendChild(b);
+        setTimeout(function () { b.remove(); }, f.k === 'banner' ? (S && S.ev && S.ev !== 'calm' ? 2600 : 1800) : 1500);
       } else if (f.k === 'boom') {
         var z = root.querySelectorAll('.dl-row-m.' + (f.p ? 'op' : 'me') + ' .dl-zone')[f.i];
         if (z) { z.classList.remove('fx-boom'); void z.offsetWidth; z.classList.add('fx-boom'); }
