@@ -2709,3 +2709,50 @@ transition: opacity 0.15s ease; pointer-events: none;
   .dl-panel.is-dock .dl-big .dl-cn, .dl-panel.is-dock .dl-big .dl-cs { font-size: 9px; }
   .dl-panel.is-dock { max-height: 42vh; }
 }
+
+/* Stack Duel: whose turn it is */
+.dl-turn { display: inline-flex; align-items: center; gap: 5px; padding: 2px 8px; border-radius: 999px; font-weight: 700; border: 1px solid currentColor; }
+.dl-turn.me { color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.dl-turn.op { color: var(--dl-bad); background: color-mix(in srgb, var(--dl-bad) 10%, transparent); }
+.dl-turn i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; animation: dl-dot 1.2s ease-in-out infinite; }
+@keyframes dl-dot { 50% { transform: scale(.55); opacity: .5; } }
+/* the half of the board whose turn it is glows softly */
+.dl-board::before {
+  content: ""; position: absolute; left: 0; right: 0; height: 50%; pointer-events: none; border-radius: inherit;
+  opacity: 0; transition: opacity .4s;
+}
+.dl-board.turn-me::before { bottom: 0; opacity: 1; background: linear-gradient(to top, color-mix(in srgb, var(--accent) 13%, transparent), transparent 75%); animation: dl-breathe 2.6s ease-in-out infinite; }
+.dl-board.turn-op::before { top: 0; opacity: 1; background: linear-gradient(to bottom, color-mix(in srgb, var(--dl-bad) 12%, transparent), transparent 75%); animation: dl-breathe 2.6s ease-in-out infinite; }
+@keyframes dl-breathe { 50% { opacity: .45; } }
+.dl-board.turn-me { border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); }
+.dl-board.turn-op { border-color: color-mix(in srgb, var(--dl-bad) 40%, var(--border)); }
+.dl-board.fx-turn { animation: dl-turnflash .9s ease-out; }
+.dl-board.turn-me.fx-turn { --tf: var(--accent); }
+.dl-board.turn-op.fx-turn { --tf: var(--dl-bad); }
+@keyframes dl-turnflash { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--tf) 60%, transparent); } 100% { box-shadow: 0 0 0 14px transparent; } }
+.dl-side.is-turn .dl-who { animation: dl-whopulse 1.6s ease-in-out infinite; }
+.dl-side.op.is-turn .dl-who { color: var(--dl-bad); }
+@keyframes dl-whopulse { 50% { opacity: .55; } }
+/* big turn banner, fixed to the middle of the screen */
+.dl-banner.is-turnb {
+  position: fixed; top: 45%; z-index: 60; width: min(86vw, 400px); padding: 16px 20px 14px; overflow: hidden;
+  border-width: 2px; animation: dl-turnb 1.8s cubic-bezier(.2, .8, .2, 1) forwards;
+}
+.dl-banner.is-turnb:has(small) { animation-duration: 2.6s; }
+.dl-banner.is-turnb b { font-size: 24px; }
+.dl-banner.is-turnb em { font-style: normal; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--secondary); }
+.dl-banner.is-turnb::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--accent) 28%, transparent) 50%, transparent 65%);
+  transform: translateX(-100%); animation: dl-sweep .9s .15s ease-out forwards;
+}
+.dl-banner.is-turnb.op::after { background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--dl-bad) 24%, transparent) 50%, transparent 65%); }
+@keyframes dl-sweep { to { transform: translateX(100%); } }
+@keyframes dl-turnb {
+  0% { opacity: 0; transform: translate(-150%, -50%) skewX(-8deg); }
+  16% { opacity: 1; transform: translate(-48%, -50%) skewX(0); }
+  24% { transform: translate(-50%, -50%); }
+  82% { opacity: 1; transform: translate(-50%, -50%); }
+  100% { opacity: 0; transform: translate(50%, -50%); }
+}
+.dl-board > :not(.dl-banner) { position: relative; z-index: 1; }
