@@ -7,12 +7,13 @@
     {{- end }}
 </header>
 
-<div class="dl" id="dl">
+{{- $pj := resources.Get "js/vendor/peerjs.min.js" | fingerprint }}
+<div class="dl" id="dl" data-peerjs="{{ $pj.RelPermalink }}" data-peerjs-sri="{{ $pj.Data.Integrity }}">
     <p class="dl-sub">{{ cond $en "loading the duel…" "memuat duel…" }}</p>
 </div>
 <p class="pg-foot">
-{{- if $en }}Lesson progress and your win/loss record are stored only in this browser. All cards, names, and art are original to this site.
-{{- else }}Progres pelajaran dan rekor menang/kalah cuma disimpan di browser ini. Semua kartu, nama, dan gambarnya buatan sendiri.
+{{- if $en }}Lesson progress and your win/loss record are stored only in this browser. Online duels use the free public PeerJS server only to introduce the two browsers; after that the duel data goes directly between them (so each side can see the other's IP address, as with any peer-to-peer connection). All cards, names, and art are original to this site.
+{{- else }}Progres pelajaran dan rekor menang/kalah cuma disimpan di browser ini. Duel online memakai server publik gratis PeerJS cuma untuk mempertemukan dua browser; setelah itu data duel dikirim langsung antar-browser (jadi tiap pihak bisa melihat alamat IP lawannya, seperti koneksi peer-to-peer pada umumnya). Semua kartu, nama, dan gambarnya buatan sendiri.
 {{- end }}
 {{- with site.GetPage "/lab" }} {{ cond $en "More games in the" "Game lain ada di" }} <a href="{{ .RelPermalink }}#lab-fun">Lab</a>.{{ end }}</p>
 <noscript><p class="term-noscript">{{ cond $en "This game needs JavaScript." "Game ini butuh JavaScript." }}</p></noscript>
