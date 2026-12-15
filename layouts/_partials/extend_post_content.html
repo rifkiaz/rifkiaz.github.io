@@ -18,6 +18,7 @@
 {{- if and (eq .Section "posts") .IsPage }}
 <aside class="author-box" aria-label="{{ i18n "about_author" }}">
   <p>{{ i18n "author_box" (dict "url" (site.Params.aboutURL | default "tentang/" | absLangURL) "name" site.Params.author) | safeHTML }}</p>
+  <p class="ai-note">{{ i18n "ai_note" (dict "url" (site.Params.aboutURL | default "tentang/" | absLangURL)) | safeHTML }}</p>
 </aside>
 {{- if site.Params.ShowRelated }}
 {{- with first 3 (where (site.RegularPages.Related .) "Section" "posts") }}

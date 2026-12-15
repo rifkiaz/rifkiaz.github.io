@@ -42,6 +42,8 @@ Saya juga terdaftar sebagai **openSUSE Member**. Profil kontribusi saya bisa kam
 
 Blog ini isinya catatan teknis yang saya tulis supaya bisa dibaca ulang, buat saya sendiri dan buat siapa saja yang lagi ketemu masalah serupa. Contoh konfigurasinya sengaja dibuat generik, jadi sesuaikan dulu dengan lingkunganmu sebelum dipakai di produksi.
 
+Sebagai catatan, tulisan di blog ini saya susun dengan bantuan AI. Bahan dan pengalamannya dari kerjaan saya sendiri, sedangkan AI membantu merapikan dan menuliskannya jadi artikel yang enak dibaca. Kalau ada yang keliru atau kurang jelas, kabari saja lewat email di bawah.
+
 ## Kontak
 
 Mau ngobrol soal kerjaan, kolaborasi, atau sekadar tanya-tanya? Kirim email saja ke <a class="contact-mail" href="mailto:rifkiaz@opensuse.org">rifkiaz@opensuse.org</a>. Selain itu, saya juga ada di:

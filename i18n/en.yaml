@@ -37,3 +37,5 @@
   translation: "Most of my older posts are only in Indonesian for now."
 - id: id_only_link
   translation: "Browse all posts in Indonesian"
+- id: ai_note
+  translation: 'This post was written with help from AI. The content comes from my own work experience and notes. <a href="{{ .url }}#about-this-blog">More</a>.'
