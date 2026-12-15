@@ -2694,3 +2694,18 @@ transition: opacity 0.15s ease; pointer-events: none;
 .dl-net::before { content: "● "; }
 .dl-net.is-on { color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .dl-netwait { animation: none; } }
+
+/* Stack Duel: action panel docks to the bottom of the screen */
+.dl-panel.is-dock {
+  position: sticky; bottom: 8px; z-index: 20; max-height: 46vh; overflow-y: auto;
+  box-shadow: 0 -4px 22px rgba(0, 0, 0, .22);
+}
+.dl-dock-btns { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+.dl-dock-btns .dl-link { margin-left: auto; }
+@media (max-width: 600px) {
+  .dl-panel.is-dock .dl-flav { display: none; }
+  .dl-panel.is-dock .dl-why { font-size: 11.5px; }
+  .dl-panel.is-dock .dl-info .dl-big { width: 64px; flex-basis: 64px; }
+  .dl-panel.is-dock .dl-big .dl-cn, .dl-panel.is-dock .dl-big .dl-cs { font-size: 9px; }
+  .dl-panel.is-dock { max-height: 42vh; }
+}
