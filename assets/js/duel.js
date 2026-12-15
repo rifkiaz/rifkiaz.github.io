@@ -1,8 +1,14 @@
 // Stack Duel (/duel/, /en/duel/): an original trading-card duel against a
-// simple AI, plus step-by-step lessons that teach how a TCG turn works
-// (life points, phases, summoning, tributes, battle, spells and traps).
-// Plain JS, no libraries. Lesson progress and win/loss count are kept in
-// localStorage (prefix "duel:") on this device only.
+// simple AI or a friend online, plus step-by-step lessons that teach how a
+// TCG turn works (life points, phases, summoning, tributes, battle, spells
+// and traps). Plain JS; the online mode lazy-loads the vendored PeerJS
+// library. Lesson progress and win/loss count are kept in localStorage
+// (prefix "duel:") on this device only.
+//
+// Online mode is peer-to-peer lockstep: both browsers run this same engine
+// from one shared random seed, each with itself as player 0. Every action is
+// sent as indexes from the sender's point of view and replayed on the other
+// side as player 1, so both boards stay identical without a game server.
 (function () {
   'use strict';
 
@@ -21,9 +27,20 @@
     get: function (k, d) { try { var v = localStorage.getItem('duel:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
     set: function (k, v) { try { localStorage.setItem('duel:' + k, JSON.stringify(v)); } catch (e) { /* private mode */ } }
   };
-  function shuffle(a) {
+  // Seeded generator for online duels: both peers must draw the same numbers.
+  function mulberry(a) {
+    return function () {
+      a = (a + 0x6D2B79F5) | 0;
+      var t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  function rnd() { return S && S.rng ? S.rng() : Math.random(); }
+  function shuffle(a, r) {
     a = a.slice();
-    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    r = r || Math.random;
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(r() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
     return a;
   }
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -109,7 +126,7 @@
   function rollEvent() {
     var bag = [];
     Object.keys(EVENTS).forEach(function (k) { if (k !== S.ev || k === 'calm') for (var i = 0; i < EVENTS[k].w; i++) bag.push(k); });
-    return bag[Math.floor(Math.random() * bag.length)];
+    return bag[Math.floor(rnd() * bag.length)];
   }
   function ev(k) { return S && S.ev === k; }
   function nsMax() { return ev('rush') ? 2 : 1; }
@@ -134,7 +151,11 @@
       lesson: null, step: 0, help: store.get('help', true), showLog: false
     };
   }
-  function who(pi) { return pi === 0 ? tr('Kamu', 'You') : 'AI'; }
+  function online() { return !!S && S.mode === 'online'; }
+  function oppName() { return online() ? tr('Lawan', 'Opponent') : 'AI'; }
+  function oppLow() { return online() ? tr('lawan', 'opponent') : 'AI'; }
+  function oppPoss() { return online() ? 'your opponent\'s' : 'AI\'s'; }
+  function who(pi) { return pi === 0 ? tr('Kamu', 'You') : oppName(); }
   function log(msg, pi) {
     S.log.unshift({ t: msg, p: pi });
     if (S.log.length > 80) S.log.length = 80;
@@ -159,10 +180,11 @@
     S.pend = null;
     log(why === 'deck' ? tr(who(pi) + ' harus draw tapi deck habis.', who(pi) + ' had to draw from an empty deck.') :
       tr('LP ' + who(pi) + ' habis.', who(pi) + ' ran out of LP.'), pi);
-    if (S.mode === 'duel') {
-      var st = store.get('stats', { w: 0, l: 0 });
+    if (S.mode === 'duel' || S.mode === 'online') {
+      var key = S.mode === 'online' ? 'ostats' : 'stats';
+      var st = store.get(key, { w: 0, l: 0 });
       if (S.over.win === 0) st.w++; else st.l++;
-      store.set('stats', st);
+      store.set(key, st);
     }
   }
   function draw(pi, n) {
@@ -187,7 +209,7 @@
     S.p[pi].mz[i] = null;
     toGy(pi, m);
     S.fx.push({ k: 'boom', p: pi, i: i });
-    log(tr(name(m.id) + (pi ? ' milik AI' : ' milikmu') + ' hancur, masuk Graveyard.', who(pi) === 'AI' ? 'AI\'s ' + name(m.id) + ' is destroyed and goes to the Graveyard.' : 'Your ' + name(m.id) + ' is destroyed and goes to the Graveyard.'), pi);
+    log(tr(name(m.id) + (pi ? ' milik ' + oppLow() : ' milikmu') + ' hancur, masuk Graveyard.', pi ? (online() ? 'Your opponent\'s ' : 'AI\'s ') + name(m.id) + ' is destroyed and goes to the Graveyard.' : 'Your ' + name(m.id) + ' is destroyed and goes to the Graveyard.'), pi);
     if (m.id === 'zombie' && !S.over) { log('✦ ' + name('zombie') + ': ' + tr('lawan kena 500 damage.', 'the opponent takes 500 damage.'), pi); damage(1 - pi, 500); }
   }
   function myMain(pi) { return !S.over && S.cur === pi && (S.phase === 'main1' || S.phase === 'main2'); }
@@ -229,7 +251,7 @@
       for (k = P.gy.length - 1; k >= 0; k--) if (C[P.gy[k].id].k === 'skrip') { var g = P.gy.splice(k, 1)[0]; P.hand.push(inst(g.id)); said(name(g.id) + ' kembali ke tangan.', name(g.id) + ' returns to the hand.'); return; }
     } else if (m.id === 'shell') {
       var ids = []; O.sz.forEach(function (c, j) { if (c) ids.push(j); });
-      if (ids.length) { var j = ids[Math.floor(Math.random() * ids.length)], c = O.sz[j]; O.sz[j] = null; toGy(1 - pi, c); said(name(c.id) + ' milik lawan hancur.', 'the opponent\'s ' + name(c.id) + ' is destroyed.'); }
+      if (ids.length) { var j = ids[Math.floor(rnd() * ids.length)], c = O.sz[j]; O.sz[j] = null; toGy(1 - pi, c); said(name(c.id) + ' milik lawan hancur.', 'the opponent\'s ' + name(c.id) + ' is destroyed.'); }
     } else if (m.id === 'titan') {
       var n = 0; O.mz.forEach(function (x) { if (x && x.face && x.pos === 'atk') { x.pos = 'def'; n++; } });
       if (n) said(n + ' unit lawan dipaksa bertahan.', n + ' opposing unit' + (n > 1 ? 's are' : ' is') + ' forced into defense.');
@@ -335,7 +357,7 @@
     else if (fx === 'honeypot') destroyM(ap, ai);
     else if (fx === 'breaker') {
       S.p[ap].mz.forEach(function (m) { if (m && m.face && m.pos === 'atk') m.pos = 'def'; });
-      log(tr('Semua unit posisi serang ' + who(ap) + ' pindah ke posisi bertahan.', 'All of ' + (ap ? 'AI\'s' : 'your') + ' attack-position units switch to defense.'), d);
+      log(tr('Semua unit posisi serang ' + who(ap) + ' pindah ke posisi bertahan.', 'All of ' + (ap ? oppPoss() : 'your') + ' attack-position units switch to defense.'), d);
     }
   }
   function aiTrapPick(list, ai, ti) {
@@ -356,7 +378,7 @@
   function askTrap(d, ai, ti) {
     var list = trapList(d);
     if (!list.length) return Promise.resolve(-1);
-    if (d === 1) return Promise.resolve(aiTrapPick(list, ai, ti));
+    if (d === 1) return online() ? take('trap').then(function (m) { return m.si; }) : Promise.resolve(aiTrapPick(list, ai, ti));
     return new Promise(function (res) { S.pend = { k: 'trap', list: list, ai: ai, ti: ti, res: res }; render(); });
   }
   async function attack(pi, ai, ti) {
@@ -407,11 +429,11 @@
     P.ns = 0;
     P.mz.forEach(function (m) { if (m) { m.att = false; m.an = 0; m.chg = false; } });
     S.phase = 'draw';
-    log(tr('— Giliran ' + S.turn + ': ' + who(pi) + ' —', '— Turn ' + S.turn + ': ' + (pi ? 'AI' : 'you') + ' —'), pi);
-    if (S.mode === 'duel' && S.turn > 1) {
+    log(tr('— Giliran ' + S.turn + ': ' + who(pi) + ' —', '— Turn ' + S.turn + ': ' + (pi ? oppLow() : 'you') + ' —'), pi);
+    if (S.mode !== 'lesson' && S.turn > 1) {
       S.ev = rollEvent();
       if (S.ev !== 'calm') log('⚡ ' + tr('Kejadian server: ', 'Server event: ') + L(EVENTS[S.ev].n) + '. ' + L(EVENTS[S.ev].d), -1);
-    } else if (S.mode === 'duel') S.ev = null;
+    } else if (S.mode !== 'lesson') S.ev = null;
     S.fx.push({ k: 'banner', p: pi });
     if (S.turn > 1) {
       if (!draw(pi, ev('deploy') ? 2 : 1)) return;
@@ -432,6 +454,11 @@
     while (P.hand.length > HAND_MAX && !S.over) {
       if (pi === 0) {
         await new Promise(function (res) { S.pend = { k: 'discard', res: res }; render(); });
+      } else if (online()) {
+        var dm = await take('discard');
+        var dc = P.hand.splice(dm.i, 1)[0];
+        toGy(1, dc);
+        log(tr('Lawan membuang ' + name(dc.id) + ' (batas tangan ' + HAND_MAX + ').', 'Your opponent discards ' + name(dc.id) + ' (hand limit ' + HAND_MAX + ').'), 1);
       } else {
         var idx = aiDiscardPick();
         var c = P.hand.splice(idx, 1)[0];
@@ -748,6 +775,249 @@
     if (first === 1) aiTurn();
   }
 
+  // ---------- online (peer-to-peer) ----------
+  // Lockstep: a seed from the host shuffles both decks and drives every
+  // random roll, and each side replays the other's actions as player 1.
+  var PROTO = 1;
+  var ROOM_PREFIX = 'rifkiaz-stackduel-';
+  var CODE_CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  var net = null;
+  function newCode() { var c = ''; for (var i = 0; i < 5; i++) c += CODE_CH[Math.floor(Math.random() * CODE_CH.length)]; return c; }
+  function cleanCode(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 5); }
+  function roomLink(code) { return location.origin + location.pathname + '#room=' + code; }
+  function loadPeer() {
+    if (window.Peer) return Promise.resolve();
+    return new Promise(function (res, rej) {
+      var sc = document.createElement('script');
+      sc.src = root.dataset.peerjs;
+      if (root.dataset.peerjsSri) { sc.integrity = root.dataset.peerjsSri; sc.crossOrigin = 'anonymous'; }
+      sc.onload = function () { window.Peer ? res() : rej(new Error('peerjs')); };
+      sc.onerror = function () { rej(new Error('peerjs')); };
+      document.head.appendChild(sc);
+    });
+  }
+  // window.STACKDUEL_PEER lets an automated test point PeerJS at a local
+  // signaling server; normally the free public PeerJS server is used.
+  function peerOpts() { return window.STACKDUEL_PEER || { debug: 0 }; }
+  function freshNet(host, code) {
+    netClose();
+    net = { host: host, code: code, st: 'loading', err: null, open: false, q: [], box: { trap: [], discard: [] }, waits: {}, pumping: false };
+    return net;
+  }
+  function netClose() {
+    var n = net;
+    net = null;
+    if (!n) return;
+    try { if (n.open) n.conn.send({ t: 'bye' }); } catch (e) { /* closing anyway */ }
+    clearTimeout(n.jt);
+    setTimeout(function () { try { if (n.conn) n.conn.close(); if (n.peer) n.peer.destroy(); } catch (e) { /* already gone */ } }, 150);
+  }
+  function netFail(n, type) {
+    if (net !== n) return;
+    n.st = 'error'; n.err = type; n.open = false;
+    try { if (n.peer) n.peer.destroy(); } catch (e) { /* ignore */ }
+    if (S && S.mode === 'online' && view === 'game') { S.netLost = true; render(); return; }
+    view = 'online';
+    render();
+  }
+  function netLost() {
+    var n = net;
+    if (!n || !n.open) return;
+    n.open = false;
+    if (S && S.mode === 'online' && view === 'game') {
+      S.netLost = true;
+      toast(tr('Koneksi dengan lawan terputus.', 'The connection to your opponent was lost.'));
+      render();
+    } else netFail(n, 'lost');
+  }
+  function hostRoom(tries) {
+    var n = freshNet(true, newCode());
+    view = 'online'; render(); scrollTop();
+    loadPeer().then(function () {
+      if (net !== n) return;
+      var peer = n.peer = new window.Peer(ROOM_PREFIX + n.code, peerOpts());
+      peer.on('open', function () { if (net !== n) return; n.st = 'wait'; render(); });
+      peer.on('connection', function (conn) {
+        if (net !== n) return;
+        if (n.conn) { conn.on('open', function () { conn.send({ t: 'full' }); setTimeout(function () { conn.close(); }, 400); }); return; }
+        wire(n, conn);
+      });
+      // The signaling link may drop while waiting (phone sleep); reconnect so
+      // the room code keeps working. An open duel doesn't need it any more.
+      peer.on('disconnected', function () { if (net === n && !n.conn) { try { peer.reconnect(); } catch (e) { /* error event follows */ } } });
+      peer.on('error', function (e) {
+        if (net !== n) return;
+        if (e.type === 'unavailable-id' && (tries || 0) < 3) return hostRoom((tries || 0) + 1);
+        if (n.open && e.type !== 'peer-unavailable') return;
+        netFail(n, e.type || 'network');
+      });
+    }, function () { netFail(n, 'load'); });
+  }
+  function joinRoom(code) {
+    code = cleanCode(code);
+    if (code.length !== 5) return toast(tr('Kode room terdiri dari 5 huruf/angka.', 'A room code has 5 letters/digits.'));
+    var n = freshNet(false, code);
+    view = 'online'; render(); scrollTop();
+    loadPeer().then(function () {
+      if (net !== n) return;
+      var peer = n.peer = new window.Peer(peerOpts());
+      peer.on('open', function () {
+        if (net !== n) return;
+        n.st = 'joining'; render();
+        wire(n, peer.connect(ROOM_PREFIX + code, { reliable: true, serialization: 'json' }));
+        n.jt = setTimeout(function () { if (net === n && !n.open) netFail(n, 'timeout'); }, 20000);
+      });
+      peer.on('error', function (e) { if (net === n && !(n.open && e.type === 'network')) netFail(n, e.type || 'network'); });
+    }, function () { netFail(n, 'load'); });
+  }
+  function wire(n, conn) {
+    n.conn = conn;
+    conn.on('open', function () {
+      if (net !== n) return;
+      n.open = true; clearTimeout(n.jt);
+      if (n.host) startNet();
+      else { n.st = 'syncing'; render(); }
+    });
+    conn.on('data', function (d) { if (net === n) onData(d); });
+    conn.on('close', function () { if (net === n) netLost(); });
+    conn.on('error', function () { if (net === n) netLost(); });
+  }
+  function send(o) { if (net && net.open) { try { net.conn.send(o); } catch (e) { netLost(); } } }
+  function out(m) { if (online()) send({ t: 'act', g: S.gid, m: m }); }
+  function startNet() {
+    var seed = Math.floor(Math.random() * 4294967296);
+    send({ t: 'start', v: PROTO, seed: seed });
+    startOnline(seed);
+  }
+  function onData(d) {
+    if (!d || typeof d !== 'object') return;
+    if (d.t === 'start') {
+      if (d.v !== PROTO) return netFail(net, 'version');
+      startOnline(d.seed);
+    } else if (d.t === 'again') {
+      if (net.host) startNet();
+    } else if (d.t === 'act') {
+      if (!online() || d.g !== S.gid || !d.m) return;
+      if (d.m.a === 'trap' || d.m.a === 'discard') put(d.m.a, d.m);
+      else { net.q.push(d.m); pump(); }
+    } else if (d.t === 'full') netFail(net, 'full');
+    else if (d.t === 'bye') netLost();
+  }
+  // Answers to a prompt (trap, discard) go to a mailbox the engine awaits;
+  // everything else is replayed in order.
+  function put(k, m) {
+    var w = net.waits[k];
+    if (w) { delete net.waits[k]; w(m); } else net.box[k].push(m);
+  }
+  function take(k) {
+    var n = net;
+    if (!n) return new Promise(function () {});
+    if (n.box[k].length) return Promise.resolve(n.box[k].shift());
+    return new Promise(function (r) { n.waits[k] = r; });
+  }
+  async function pump() {
+    var n = net;
+    if (!n || n.pumping) return;
+    n.pumping = true;
+    var g = S;
+    while (net === n && S === g && n.q.length) {
+      var m = n.q.shift();
+      try { await applyRemote(m); } catch (e) { desync(); }
+      if (S === g) { render(); progress(); }
+    }
+    if (S === g) n.pumping = false;
+  }
+  function applyRemote(m) {
+    var P = S.p[1];
+    if (S.over) return;
+    if (S.cur !== 1) return desync();
+    switch (m.a) {
+      case 'summon': doSummon(1, P.hand[m.h].uid, !!m.set, (m.tribs || []).map(function (i) { return P.mz[i].uid; })); return;
+      case 'spell': useSpell(1, (m.z === 's' ? P.sz[m.i] : P.hand[m.i]).uid, m.tg ? { p: 1 - m.tg.p, z: m.tg.z, i: m.tg.i } : undefined); return;
+      case 'setst': doSetST(1, P.hand[m.h].uid); return;
+      case 'pos': doPos(1, m.i); return;
+      case 'phase': setPhase(m.ph); return;
+      case 'attack':
+        S.busy = true; render();
+        return attack(1, m.ai, m.ti).then(function () { S.busy = false; if (S.battleOver && !S.over) setPhase('main2'); });
+      case 'end':
+        if (m.h && m.h !== sig(1)) desync();
+        return endTurn();
+    }
+  }
+  // Short summary of the board from one player's side, sent with every end
+  // of turn so a desync shows up instead of silently splitting the game.
+  function sig(me) {
+    var out2 = [S.turn, S.ev || ''];
+    [me, 1 - me].forEach(function (pi) {
+      var P = S.p[pi];
+      out2.push(P.lp, P.deck.length, P.hand.map(function (c) { return c.id; }).join('.'), P.gy.length,
+        P.mz.map(function (c) { return c ? c.id + c.pos : '-'; }).join('.'), P.sz.map(function (c) { return c ? c.id : '-'; }).join('.'));
+    });
+    return out2.join('|');
+  }
+  function desync() {
+    if (!S || S.desync) return;
+    S.desync = true;
+    toast(tr('Papan kalian tidak sinkron. Mulai duel baru ya.', 'Your boards got out of sync. Please start a new duel.'));
+  }
+  function startOnline(seed) {
+    var n = net;
+    n.q = []; n.box = { trap: [], discard: [] }; n.waits = {}; n.pumping = false; n.st = 'play';
+    newState('online');
+    S.rng = mulberry(seed); S.gid = seed;
+    var h = n.host ? 0 : 1;
+    S.p[h].deck = shuffle(DECK, S.rng).map(inst);
+    S.p[1 - h].deck = shuffle(DECK, S.rng).map(inst);
+    draw(h, 5); draw(1 - h, 5);
+    var first = S.rng() < 0.5 ? h : 1 - h;
+    log(first === 0 ? tr('Lempar koin: kamu jalan duluan.', 'Coin toss: you go first.') : tr('Lempar koin: lawan jalan duluan.', 'Coin toss: your opponent goes first.'));
+    view = 'game';
+    startTurn(first);
+    render();
+    scrollTop();
+  }
+  function netErrText(t) {
+    return ({
+      'peer-unavailable': tr('Room tidak ditemukan. Cek lagi kodenya, atau mungkin pembuat room sudah menutup halamannya.', 'Room not found. Check the code, or the host may have closed the page.'),
+      full: tr('Room ini sudah berisi 2 pemain.', 'This room already has 2 players.'),
+      timeout: tr('Ga bisa tersambung ke lawan. Coba lagi, atau pakai jaringan lain (beberapa jaringan kantor/kampus memblokir koneksi langsung).', 'Couldn\'t reach your opponent. Try again, or switch networks (some office/campus networks block direct connections).'),
+      load: tr('Gagal memuat modul online. Cek koneksi internet kamu.', 'Couldn\'t load the online module. Check your internet connection.'),
+      'browser-incompatible': tr('Browser ini tidak mendukung WebRTC.', 'This browser doesn\'t support WebRTC.'),
+      version: tr('Versi game kalian beda. Muat ulang halaman di kedua perangkat.', 'You\'re running different versions of the game. Reload the page on both devices.'),
+      lost: tr('Koneksi dengan lawan terputus.', 'The connection to your opponent was lost.')
+    })[t] || tr('Ga bisa terhubung ke server sinyal. Cek koneksi internet lalu coba lagi.', 'Couldn\'t reach the signaling server. Check your connection and try again.');
+  }
+  function lobbyHTML() {
+    var n = net, h = '';
+    if (!n) return '';
+    if (n.st === 'error') {
+      h = '<p class="dl-ask dl-alert">' + esc(netErrText(n.err)) + '</p><div class="dl-btns">' +
+        (n.host ? '<button type="button" class="dl-primary" data-act="host">' + tr('buat room baru', 'create a new room') + '</button>' : '<button type="button" class="dl-primary" data-act="rejoin">' + tr('coba lagi', 'try again') + '</button>') +
+        '<button type="button" data-act="menu">menu</button></div>';
+    } else if (n.host && n.st === 'wait') {
+      h = '<p class="dl-sub">' + tr('Kirim link ini ke temanmu, atau minta dia buka Stack Duel lalu masukkan kodenya.', 'Send this link to your friend, or have them open Stack Duel and enter the code.') + '</p>' +
+        '<p class="dl-code" aria-label="' + esc(tr('kode room', 'room code')) + '">' + n.code + '</p>' +
+        '<input class="dl-link-in" type="text" readonly value="' + esc(roomLink(n.code)) + '" aria-label="' + esc(tr('link room', 'room link')) + '">' +
+        '<div class="dl-btns"><button type="button" class="dl-primary" data-act="copylink">' + tr('salin link', 'copy link') + '</button>' +
+        (navigator.share ? '<button type="button" data-act="sharelink">' + tr('bagikan', 'share') + '</button>' : '') + '</div>' +
+        '<p class="dl-wait dl-netwait">' + tr('menunggu lawan bergabung…', 'waiting for an opponent…') + '</p>' +
+        '<p class="dl-sub">' + tr('Biarkan halaman ini tetap terbuka. Duel mulai otomatis begitu temanmu masuk.', 'Keep this page open. The duel starts as soon as your friend joins.') + '</p>';
+    } else {
+      var msg = n.st === 'joining' ? tr('Bergabung ke room ' + n.code + '…', 'Joining room ' + n.code + '…') :
+        n.st === 'syncing' ? tr('Tersambung! Menyiapkan duel…', 'Connected! Setting up the duel…') :
+          tr('Menghubungkan ke server sinyal…', 'Connecting to the signaling server…');
+      h = '<p class="dl-wait dl-netwait">' + msg + '</p>';
+    }
+    return '<div class="dl-top"><button type="button" class="dl-link" data-act="menu">← menu</button></div><section class="dl-rules dl-online"><h2 class="dl-ph">' + tr('duel online', 'online duel') + (n.host ? tr(' · kamu pembuat room', ' · you are the host') : '') + '</h2>' + h + '</section>';
+  }
+  function netLostHTML() {
+    if (!online() || !S.netLost || S.over) return '';
+    return '<section class="dl-over is-lose"><p class="dl-over-h">' + tr('Koneksi terputus', 'Connection lost') + '</p><p class="dl-sub">' +
+      tr('Lawan menutup halaman atau jaringannya putus. Duel ini ga bisa dilanjutkan.', 'Your opponent closed the page or lost their connection. This duel can\'t continue.') +
+      '</p><div class="dl-btns"><button type="button" class="dl-primary" data-act="host">' + tr('buat room baru', 'create a new room') + '</button><button type="button" data-act="menu">menu</button></div></section>';
+  }
+
   // ---------- rendering ----------
   function svg(id, cls) {
     return '<svg class="' + (cls || 'dl-ico') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + ART[id] + '</svg>';
@@ -795,7 +1065,7 @@
   function sideHTML(p) {
     var P = S.p[p], pct = Math.max(0, Math.min(100, P.lp / START_LP * 100));
     return '<div class="dl-side ' + (p ? 'op' : 'me') + (S.cur === p && !S.over ? ' is-turn' : '') + '">' +
-      '<span class="dl-who">' + (p ? 'AI' : tr('kamu', 'you')) + '</span>' +
+      '<span class="dl-who">' + (p ? oppLow() : tr('kamu', 'you')) + '</span>' +
       '<div class="dl-lp" data-p="' + p + '"><span>LP <b>' + P.lp + '</b></span><i style="width:' + pct + '%"></i></div>' +
       '<span class="dl-pile" title="deck">' + tr('deck ', 'deck ') + P.deck.length + '</span>' +
       (p ? '<span class="dl-pile">' + tr('tangan ', 'hand ') + P.hand.length + '</span>' : '') +
@@ -811,7 +1081,7 @@
     if (mine && S.phase === 'main1') btns += '<button type="button" data-act="battle"' + (S.turn === 1 ? ' disabled title="' + esc(tr('Giliran pertama ga boleh menyerang', 'No attacks on the first turn')) + '"' : '') + '>battle →</button>';
     if (mine && S.phase === 'battle') btns += '<button type="button" data-act="main2">main 2</button>';
     if (mine && S.phase !== 'end') btns += '<button type="button" class="dl-primary" data-act="end">' + tr('akhiri giliran', 'end turn') + '</button>';
-    if (!mine && !S.over) btns += '<span class="dl-wait">' + (S.cur === 1 ? tr('giliran AI…', 'AI\'s turn…') : '…') + '</span>';
+    if (!mine && !S.over) btns += '<span class="dl-wait">' + (S.cur === 1 ? (online() ? tr('giliran lawan…', 'opponent\'s turn…') : tr('giliran AI…', 'AI\'s turn…')) : '…') + '</span>';
     var evc = S.ev ? '<button type="button" class="dl-ev ev-' + S.ev + '" data-act="evinfo" title="' + esc(L(EVENTS[S.ev].d)) + '">⚡ ' + esc(L(EVENTS[S.ev].n)) + '</button>' : '';
     return '<div class="dl-mid"><span class="dl-turn">' + tr('giliran ', 'turn ') + S.turn + '</span>' + evc + '<ol class="dl-phases" aria-label="' + esc(tr('Fase', 'Phases')) + '">' + chips + '</ol><div class="dl-acts">' + btns + '</div></div>';
   }
@@ -834,7 +1104,7 @@
   }
   function hintText() {
     if (S.over) return '';
-    if (S.cur !== 0) return tr('AI sedang jalan. Perhatikan log di bawah.', 'The AI is playing. Keep an eye on the log below.');
+    if (S.cur !== 0) return online() ? tr('Lawan sedang jalan. Perhatikan log di bawah.', 'Your opponent is playing. Keep an eye on the log below.') : tr('AI sedang jalan. Perhatikan log di bawah.', 'The AI is playing. Keep an eye on the log below.');
     var P = S.p[0], tips = [];
     if (S.phase === 'main1' || S.phase === 'main2') {
       var canSum = P.hand.some(function (c) { return C[c.id].k === 'unit' && !summonReason(0, c); });
@@ -879,7 +1149,7 @@
     }
     if (S.gyView != null) {
       var G = S.p[S.gyView].gy;
-      h = '<h3 class="dl-ph">Graveyard ' + (S.gyView ? 'AI' : tr('kamu', 'yours')) + ' (' + G.length + ')</h3>' +
+      h = '<h3 class="dl-ph">Graveyard ' + (S.gyView ? oppLow() : tr('kamu', 'yours')) + ' (' + G.length + ')</h3>' +
         (G.length ? '<div class="dl-list">' + G.slice().reverse().map(function (g) { return '<button type="button" data-act="peek" data-id="' + g.id + '">' + esc(name(g.id)) + '</button>'; }).join('') + '</div>' : '<p class="dl-sub">' + tr('Masih kosong.', 'Still empty.') + '</p>') +
         (S.peek ? infoHTML(S.peek) : '') + btn('close', tr('tutup', 'close'));
       return '<section class="dl-panel">' + h + '</section>';
@@ -932,10 +1202,11 @@
     var win = S.over.win === 0;
     var why = S.over.why === 'deck' ? tr('karena deck habis', 'because a deck ran out') : tr('karena LP habis', 'by bringing LP to 0');
     if (S.mode === 'lesson') return '';
-    var st = store.get('stats', { w: 0, l: 0 });
+    var on = online();
+    var st = store.get(on ? 'ostats' : 'stats', { w: 0, l: 0 });
     return '<section class="dl-over ' + (win ? 'is-win' : 'is-lose') + '"><p class="dl-over-h">' + (win ? tr('Kamu menang!', 'You win!') : tr('Kamu kalah.', 'You lost.')) + '</p>' +
-      '<p class="dl-sub">' + (win ? tr('Kamu mengalahkan AI ', 'You beat the AI ') : tr('AI menang ', 'The AI won ')) + why + tr(' di giliran ', ' on turn ') + S.turn + '. ' + tr('Rekor kamu: ', 'Your record: ') + st.w + tr(' menang, ', ' wins, ') + st.l + tr(' kalah.', ' losses.') + '</p>' +
-      '<div class="dl-btns"><button type="button" class="dl-primary" data-act="duel">' + tr('main lagi', 'play again') + '</button><button type="button" data-act="menu">menu</button></div></section>';
+      '<p class="dl-sub">' + (win ? (on ? tr('Kamu mengalahkan lawan ', 'You beat your opponent ') : tr('Kamu mengalahkan AI ', 'You beat the AI ')) : (on ? tr('Lawan menang ', 'Your opponent won ') : tr('AI menang ', 'The AI won '))) + why + tr(' di giliran ', ' on turn ') + S.turn + '. ' + tr('Rekor kamu: ', 'Your record: ') + st.w + tr(' menang, ', ' wins, ') + st.l + tr(' kalah.', ' losses.') + (on ? tr(' (online)', ' (online)') : '') + '</p>' +
+      '<div class="dl-btns"><button type="button" class="dl-primary" data-act="' + (on ? 'again' : 'duel') + '"' + (on && !(net && net.open) ? ' disabled' : '') + '>' + tr('main lagi', 'play again') + '</button><button type="button" data-act="menu">menu</button></div></section>';
   }
   function logHTML() {
     var items = S.log.slice(0, S.showLog ? 80 : 6).map(function (l) { return '<li class="' + (l.p === 1 ? 'op' : l.p === 0 ? 'me' : '') + '">' + esc(l.t) + '</li>'; }).join('');
@@ -944,13 +1215,13 @@
   function topHTML() {
     var lesson = S.lesson != null;
     return '<div class="dl-top"><button type="button" class="dl-link" data-act="menu">← menu</button>' +
-      (lesson ? '' : '<label class="dl-toggle"><input type="checkbox" data-act="help"' + (S.help ? ' checked' : '') + '> ' + tr('bantuan', 'help') + '</label><label class="dl-toggle"><input type="checkbox" data-act="fast"' + (fast ? ' checked' : '') + '> ' + tr('AI cepat', 'fast AI') + '</label>') +
+      (lesson ? '' : '<label class="dl-toggle"><input type="checkbox" data-act="help"' + (S.help ? ' checked' : '') + '> ' + tr('bantuan', 'help') + '</label>' + (online() ? '<span class="dl-net' + (net && net.open ? ' is-on' : '') + '">' + (net && net.open ? tr('online', 'online') : tr('terputus', 'offline')) + '</span>' : '<label class="dl-toggle"><input type="checkbox" data-act="fast"' + (fast ? ' checked' : '') + '> ' + tr('AI cepat', 'fast AI') + '</label>')) +
       '<button type="button" class="dl-link" data-act="rules">' + tr('aturan', 'rules') + '</button></div>';
   }
   function renderGame() {
     var handScroll = root.querySelector('.dl-hand');
     var sx = handScroll ? handScroll.scrollLeft : 0;
-    root.innerHTML = topHTML() + coachHTML() + overHTML() +
+    root.innerHTML = topHTML() + coachHTML() + netLostHTML() + overHTML() +
       '<div class="dl-board' + (S.busy ? ' is-busy' : '') + '">' + sideHTML(1) + rowHTML(1, 's') + rowHTML(1, 'm') + phaseHTML() + rowHTML(0, 'm') + rowHTML(0, 's') + sideHTML(0) + '</div>' +
       handHTML() + panelHTML() + logHTML();
     var hs = root.querySelector('.dl-hand');
@@ -981,7 +1252,7 @@
         if (f.k === 'banner') {
           b.className = 'dl-banner ' + (f.p ? 'op' : 'me');
           var e = S.ev && S.ev !== 'calm' ? EVENTS[S.ev] : null;
-          b.innerHTML = '<b>' + (f.p ? tr('giliran AI', 'AI\'s turn') : tr('giliranmu!', 'your turn!')) + '</b>' + (e ? '<span>⚡ ' + esc(L(e.n)) + '</span><small>' + esc(L(e.d)) + '</small>' : '');
+          b.innerHTML = '<b>' + (f.p ? (online() ? tr('giliran lawan', 'opponent\'s turn') : tr('giliran AI', 'AI\'s turn')) : tr('giliranmu!', 'your turn!')) + '</b>' + (e ? '<span>⚡ ' + esc(L(e.n)) + '</span><small>' + esc(L(e.d)) + '</small>' : '');
         } else {
           b.className = 'dl-banner is-cast k-' + C[f.id].k;
           b.innerHTML = '<span>' + svg(f.id) + esc(name(f.id)) + '</span>';
@@ -1001,20 +1272,24 @@
   }
 
   function menuHTML() {
-    var done = store.get('lessons', []), st = store.get('stats', { w: 0, l: 0 });
+    var done = store.get('lessons', []), st = store.get('stats', { w: 0, l: 0 }), ost = store.get('ostats', { w: 0, l: 0 });
     var ls = LESSONS.map(function (l, i) {
       var ok = done.indexOf(i) >= 0;
       return '<li><button type="button" data-act="lesson" data-i="' + i + '" class="dl-lesson' + (ok ? ' is-done' : '') + '"><span class="dl-ln">' + (ok ? '✓' : (i + 1)) + '</span><span><b>' + esc(L(l.t)) + '</b><small>' + esc(L(l.sum)) + '</small></span></button></li>';
     }).join('');
     var showcase = ['kernel', 'rollback', 'honeypot'].map(function (id) { return '<div class="dl-card k-' + C[id].k + ' is-show">' + cardFace(id) + '</div>'; }).join('');
     return '<section class="dl-hero"><div class="dl-fan">' + showcase + '</div><div><p class="dl-hero-t">Stack Duel</p><p class="dl-sub">' +
-      tr('Game kartu duel 1 lawan 1 melawan AI. Panggil unit, pakai skrip, pasang jebakan, dan habisi 8000 LP lawan. Aturannya mirip TCG pada umumnya, jadi cocok buat belajar sebelum main TCG beneran.', 'A one-on-one card duel against an AI. Summon units, cast scripts, set traps, and wipe out your opponent\'s 8000 LP. The rules follow typical TCG conventions, so it\'s a good way to learn before playing a real TCG.') +
+      tr('Game kartu duel 1 lawan 1 melawan AI atau teman secara online. Panggil unit, pakai skrip, pasang jebakan, dan habisi 8000 LP lawan. Aturannya mirip TCG pada umumnya, jadi cocok buat belajar sebelum main TCG beneran.', 'A one-on-one card duel against an AI or a friend online. Summon units, cast scripts, set traps, and wipe out your opponent\'s 8000 LP. The rules follow typical TCG conventions, so it\'s a good way to learn before playing a real TCG.') +
       '</p></div></section>' +
       '<section class="dl-menu"><h2 class="dl-ph">1 · ' + tr('belajar dulu', 'learn first') + ' <span>' + done.length + '/' + LESSONS.length + '</span></h2><ol class="dl-lessons">' + ls + '</ol>' +
       '<h2 class="dl-ph">2 · ' + tr('duel lawan AI', 'duel the AI') + ' <span>' + st.w + 'W ' + st.l + 'L</span></h2>' +
       '<p class="dl-sub">' + tr('Deck 30 kartu diacak, lempar koin siapa jalan duluan. Tiap giliran ada kejadian server acak yang mengubah aturan, jadi siapkan strategi. Mode bantuan memberi petunjuk apa yang bisa kamu lakukan tiap fase.', 'Both 30-card decks are shuffled and a coin toss decides who goes first. Every turn brings a random server event that bends the rules, so stay sharp. Help mode tells you what you can do in each phase.') + '</p>' +
       '<button type="button" class="dl-primary dl-wide" data-act="duel">' + tr('mulai duel', 'start duel') + '</button>' +
-      '<h2 class="dl-ph">3 · ' + tr('contekan', 'reference') + '</h2><div class="dl-btns"><button type="button" data-act="rules">' + tr('aturan singkat', 'quick rules') + '</button><button type="button" data-act="compare">' + tr('vs Yu-Gi-Oh! asli', 'vs real Yu-Gi-Oh!') + '</button><button type="button" data-act="cards">' + tr('semua kartu', 'all cards') + ' (' + Object.keys(C).length + ')</button></div></section>';
+      '<h2 class="dl-ph">3 · ' + tr('duel online', 'online duel') + ' <span>' + ost.w + 'W ' + ost.l + 'L</span></h2>' +
+      '<p class="dl-sub">' + tr('Lawan teman di perangkat lain. Buat room, kirim link atau kodenya, dan duel tersambung langsung antar-browser. Tanpa akun, tanpa install.', 'Play a friend on another device. Create a room, send them the link or code, and the duel runs directly between your browsers. No account, nothing to install.') + '</p>' +
+      '<div class="dl-btns"><button type="button" class="dl-primary" data-act="host">' + tr('buat room', 'create room') + '</button></div>' +
+      '<form class="dl-join"><input name="code" type="text" maxlength="5" placeholder="' + tr('KODE', 'CODE') + '" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="' + esc(tr('kode room', 'room code')) + '"><button type="submit">' + tr('gabung', 'join') + '</button></form>' +
+      '<h2 class="dl-ph">4 · ' + tr('contekan', 'reference') + '</h2><div class="dl-btns"><button type="button" data-act="rules">' + tr('aturan singkat', 'quick rules') + '</button><button type="button" data-act="compare">' + tr('vs Yu-Gi-Oh! asli', 'vs real Yu-Gi-Oh!') + '</button><button type="button" data-act="cards">' + tr('semua kartu', 'all cards') + ' (' + Object.keys(C).length + ')</button></div></section>';
   }
   function rulesHTML() {
     var sec = [
@@ -1025,7 +1300,7 @@
       [tr('Posisi', 'Positions'), tr('Posisi serang (tegak) memakai ATK; posisi bertahan (miring) memakai DEF. Ubah posisi sekali per giliran di Main Phase, kecuali unit yang baru dipanggil giliran itu atau yang sudah menyerang. Unit tertutup bisa dibuka ke posisi serang (Flip Summon).', 'Attack position (upright) uses ATK; defense position (sideways) uses DEF. Change position once per turn in a Main Phase, except for units summoned that turn or that already attacked. A face-down unit can be flipped into attack position (Flip Summon).')],
       [tr('Menghitung battle', 'Working out a battle'), tr('<b>ATK lawan ATK</b>: yang lebih kecil hancur, pemiliknya kena selisih. Sama besar: dua-duanya hancur, tidak ada damage.<br><b>ATK lawan DEF</b>: ATK lebih besar, unit bertahan hancur tanpa damage. ATK lebih kecil, penyerang kena selisih. Sama: tidak terjadi apa-apa.<br><b>Serang langsung</b>: hanya jika lawan tidak punya unit; seluruh ATK jadi damage.', '<b>ATK vs ATK</b>: the lower one is destroyed and its owner takes the difference. Equal: both are destroyed, no damage.<br><b>ATK vs DEF</b>: higher ATK destroys the defender with no damage. Lower ATK: the attacker takes the difference. Equal: nothing happens.<br><b>Direct attack</b>: only when your opponent has no units; the full ATK becomes damage.')],
       [tr('Efek unit', 'Unit effects'), tr('Unit bertanda ✦ punya efek: ada yang jalan saat di-summon (termasuk Flip Summon), saat hancur, saat menang battle, tembus DEF, atau bisa menyerang 2 kali. Ketuk kartunya untuk membaca efeknya. Unit tanpa ✦ adalah unit normal.', 'Units marked ✦ have effects: some trigger when summoned (Flip Summon included), when destroyed, when they win a battle, pierce through DEF, or can attack twice. Tap a card to read its effect. Units without ✦ are normal units.')],
-      [tr('Kejadian server', 'Server events'), tr('Di duel lawan AI, mulai giliran 2 setiap giliran dibuka dengan 1 kejadian acak yang berlaku untuk giliran itu saja: ' + Object.keys(EVENTS).map(function (k) { return '<b>' + L(EVENTS[k].n) + '</b> (' + L(EVENTS[k].d).replace(/\.$/, '').toLowerCase() + ')'; }).join(', ') + '. Ketuk label ⚡ di tengah papan untuk melihat kejadian yang sedang aktif.', 'In a duel against the AI, from turn 2 every turn opens with 1 random event that lasts for that turn only: ' + Object.keys(EVENTS).map(function (k) { return '<b>' + L(EVENTS[k].n) + '</b> (' + L(EVENTS[k].d).replace(/\.$/, '').toLowerCase() + ')'; }).join(', ') + '. Tap the ⚡ label in the middle of the board to see the current one.')],
+      [tr('Kejadian server', 'Server events'), tr('Di duel lawan AI dan duel online, mulai giliran 2 setiap giliran dibuka dengan 1 kejadian acak yang berlaku untuk giliran itu saja: ' + Object.keys(EVENTS).map(function (k) { return '<b>' + L(EVENTS[k].n) + '</b> (' + L(EVENTS[k].d).replace(/\.$/, '').toLowerCase() + ')'; }).join(', ') + '. Ketuk label ⚡ di tengah papan untuk melihat kejadian yang sedang aktif.', 'In duels against the AI or online, from turn 2 every turn opens with 1 random event that lasts for that turn only: ' + Object.keys(EVENTS).map(function (k) { return '<b>' + L(EVENTS[k].n) + '</b> (' + L(EVENTS[k].d).replace(/\.$/, '').toLowerCase() + ')'; }).join(', ') + '. Tap the ⚡ label in the middle of the board to see the current one.')],
       [tr('Skrip dan jebakan', 'Scripts and traps'), tr('Skrip diaktifkan dari tangan (atau setelah di-set) di Main Phase giliranmu. Jebakan harus di-set dulu, dan baru bisa aktif mulai giliran lawan, saat unit lawan menyerang. Kartu yang sudah dipakai masuk Graveyard.', 'Scripts are activated from your hand (or after being set) in your own Main Phase. Traps must be set first, and can only go off from your opponent\'s turn onward, when one of their units attacks. Used cards go to the Graveyard.')]
     ];
     return '<div class="dl-top"><button type="button" class="dl-link" data-act="' + (S && view === 'rules' && S.backTo ? 'back' : 'menu') + '">← ' + (S && S.backTo ? tr('kembali ke duel', 'back to the duel') : 'menu') + '</button></div><section class="dl-rules"><h2 class="dl-ph">' + tr('aturan singkat', 'quick rules') + '</h2>' +
@@ -1075,6 +1350,7 @@
     if (view === 'menu') root.innerHTML = menuHTML();
     else if (view === 'rules') root.innerHTML = rulesHTML();
     else if (view === 'cards') root.innerHTML = cardsHTML();
+    else if (view === 'online') root.innerHTML = lobbyHTML();
     else renderGame();
   }
   function scrollTop() {
@@ -1094,7 +1370,19 @@
 
   // ---------- input ----------
   function after() { render(); progress(); }
+  // Local moves that the opponent must replay in an online duel. Positions
+  // are sent as indexes, since card uids differ between the two browsers.
+  function summonNow(uid, set, tribs) {
+    out({ a: 'summon', h: findUid(0, uid).i, set: set, tribs: tribs.map(function (u) { return findUid(0, u).i; }) });
+    doSummon(0, uid, set, tribs);
+  }
+  function spellNow(uid, tg) {
+    var f = findUid(0, uid);
+    out({ a: 'spell', z: f.z, i: f.i, tg: tg || null });
+    useSpell(0, uid, tg);
+  }
   async function runAttack(i, ti) {
+    out({ a: 'attack', ai: i, ti: ti });
     S.pend = null; S.sel = null; S.busy = true;
     await attack(0, i, ti);
     S.busy = false;
@@ -1109,7 +1397,7 @@
       if (!gate({ a: 'trib' })) return;
       var k = pd.chosen.indexOf(uid);
       if (k >= 0) pd.chosen.splice(k, 1); else pd.chosen.push(uid);
-      if (pd.chosen.length === pd.need) { S.pend = null; S.sel = null; doSummon(0, pd.uid, pd.set, pd.chosen); }
+      if (pd.chosen.length === pd.need) { S.pend = null; S.sel = null; summonNow(pd.uid, pd.set, pd.chosen); }
       return after();
     }
     if (pd && pd.k === 'target') {
@@ -1117,7 +1405,7 @@
       var tgt = S.p[p][z === 'm' ? 'mz' : 'sz'][i];
       if (!gate({ a: 'target', id: pd.id, to: tgt.id })) return;
       S.pend = null; S.sel = null;
-      useSpell(0, pd.uid, { p: p, z: z, i: i });
+      spellNow(pd.uid, { p: p, z: z, i: i });
       return after();
     }
     if (pd && pd.k === 'aim') {
@@ -1128,6 +1416,7 @@
     }
     if (pd && pd.k === 'discard') {
       if (p !== 0 || z !== 'h') return;
+      out({ a: 'discard', i: i });
       var c = S.p[0].hand.splice(i, 1)[0];
       toGy(0, c);
       log(tr('Kamu membuang ' + name(c.id) + '.', 'You discard ' + name(c.id) + '.'), 0);
@@ -1145,7 +1434,22 @@
     var act = el.dataset.act;
     if (act === 'help' || act === 'fast') return;
     if (act === 'evinfo') { if (S && S.ev) toast('⚡ ' + L(EVENTS[S.ev].n) + ': ' + L(EVENTS[S.ev].d)); return; }
-    if (act === 'menu') { view = 'menu'; S = null; render(); return scrollTop(); }
+    if (act === 'menu') { netClose(); view = 'menu'; S = null; render(); return scrollTop(); }
+    if (act === 'host') { S = null; return hostRoom(0); }
+    if (act === 'rejoin') { var rc = net && net.code; S = null; return joinRoom(rc); }
+    if (act === 'copylink' || act === 'sharelink') {
+      if (!net) return;
+      var url = roomLink(net.code);
+      if (act === 'sharelink' && navigator.share) { navigator.share({ title: 'Stack Duel', text: tr('Duel Stack Duel yuk! Kode room: ', 'Duel me in Stack Duel! Room code: ') + net.code, url: url }).catch(function () {}); return; }
+      var inp = root.querySelector('.dl-link-in');
+      (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(function () { toast(tr('Link disalin.', 'Link copied.')); }, function () { if (inp) { inp.select(); try { document.execCommand('copy'); toast(tr('Link disalin.', 'Link copied.')); } catch (er) { /* select is enough */ } } });
+      return;
+    }
+    if (act === 'again') {
+      if (!net || !net.open) return;
+      if (net.host) startNet(); else { send({ t: 'again' }); toast(tr('Meminta duel baru…', 'Asking for a new duel…')); }
+      return;
+    }
     if (act === 'lesson') return startLesson(+el.dataset.i);
     if (act === 'duel') return startDuel();
     if (act === 'rules') { if (S && view === 'game') S.backTo = true; view = 'rules'; render(); return scrollTop(); }
@@ -1164,7 +1468,7 @@
       if (!pd || pd.k !== 'trap') return;
       var si = act === 'trap' ? +el.dataset.i : -1;
       if (!gate({ a: 'trap', id: si >= 0 ? S.p[0].sz[si].id : null })) return;
-      S.pend = null; pd.res(si);
+      S.pend = null; out({ a: 'trap', si: si }); pd.res(si);
       return;
     }
     if (act === 'gy') { S.sel = null; S.peek = null; S.gyView = S.gyView === +el.dataset.p ? null : +el.dataset.p; return render(); }
@@ -1177,17 +1481,19 @@
       var gi = +el.dataset.i;
       if (!gate({ a: 'target', id: pd.id, to: S.p[0].gy[gi].id })) return;
       S.pend = null; S.sel = null;
-      useSpell(0, pd.uid, { p: 0, z: 'g', i: gi });
+      spellNow(pd.uid, { p: 0, z: 'g', i: gi });
       return after();
     }
     if (pd) return;
     if (act === 'battle' || act === 'main2') {
       if (!gate({ a: act })) return;
+      out({ a: 'phase', ph: act });
       setPhase(act);
       return after();
     }
     if (act === 'end') {
       if (!gate({ a: 'end' })) return;
+      if (online()) out({ a: 'end', h: sig(0) });
       endTurn().then(after);
       return render();
     }
@@ -1201,7 +1507,7 @@
       var need = tribNeed(C[c.id].lv);
       if (need) { S.pend = { k: 'trib', uid: c.uid, need: need, chosen: [], set: set }; return render(); }
       S.sel = null;
-      doSummon(0, c.uid, set, []);
+      summonNow(c.uid, set, []);
       return after();
     }
     if (act === 'activate') {
@@ -1210,18 +1516,20 @@
       var fx = C[c.id].fx;
       if (needsTarget(fx)) { S.pend = { k: 'target', fx: fx, uid: c.uid, id: c.id }; return render(); }
       S.sel = null;
-      useSpell(0, c.uid);
+      spellNow(c.uid);
       return after();
     }
     if (act === 'setst') {
       if (setReason(0)) return;
       if (!gate({ a: 'setst', id: c.id })) return;
       S.sel = null;
+      out({ a: 'setst', h: f.i });
       doSetST(0, c.uid);
       return after();
     }
     if (act === 'pos') {
       if (posReason(0, f.i) || !gate({ a: 'pos', id: c.id })) return;
+      out({ a: 'pos', i: f.i });
       doPos(0, f.i);
       return after();
     }
@@ -1243,8 +1551,20 @@
     if (e.target.dataset.act === 'fast') { fast = e.target.checked; store.set('fast', fast); }
   });
 
-  // test hook (used by the automated check, harmless otherwise)
-  window.StackDuel = { state: function () { return S; } };
+  root.addEventListener('submit', function (e) {
+    var f = e.target.closest('.dl-join');
+    if (!f) return;
+    e.preventDefault();
+    joinRoom(f.elements.code.value);
+  });
+  window.addEventListener('pagehide', function () { if (net && net.open) send({ t: 'bye' }); });
 
-  render();
+  // test hook (used by the automated check, harmless otherwise)
+  window.StackDuel = { state: function () { return S; }, net: function () { return net; } };
+
+  var hashRoom = /[#&]room=([A-Za-z0-9]{5})/.exec(location.hash);
+  if (hashRoom) {
+    history.replaceState(null, '', location.pathname + location.search);
+    joinRoom(hashRoom[1]);
+  } else render();
 })();

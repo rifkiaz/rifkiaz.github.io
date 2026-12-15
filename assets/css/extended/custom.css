@@ -2676,3 +2676,21 @@ transition: opacity 0.15s ease; pointer-events: none;
 @keyframes dl-lunge-up { 40% { transform: translateY(-18px) scale(1.06); } }
 @keyframes dl-lunge-down { 40% { transform: translateY(18px) scale(1.06); } }
 @keyframes dl-boom { 0% { background: color-mix(in srgb, var(--dl-bad) 55%, transparent); transform: scale(1.06); } 100% { background: transparent; transform: scale(1); } }
+
+/* Stack Duel online lobby */
+.dl-join { display: flex; gap: 8px; margin-top: 8px; }
+.dl-join input, .dl-link-in {
+  font-family: var(--mono); font-size: 14px; color: var(--primary); background: var(--theme);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; min-width: 0;
+}
+.dl-join input { width: 8.5em; text-transform: uppercase; letter-spacing: .2em; }
+.dl-join input:focus, .dl-link-in:focus { outline: none; border-color: var(--accent); }
+.dl-online { display: grid; gap: 10px; }
+.dl-rules .dl-code { margin: 4px 0; line-height: 1.2; text-align: center; font-size: 34px; font-weight: 800; letter-spacing: .3em; color: var(--accent); }
+.dl-link-in { width: 100%; font-size: 12px; color: var(--secondary); }
+.dl-netwait { animation: dl-netwait 1.6s ease-in-out infinite; }
+@keyframes dl-netwait { 50% { opacity: .45; } }
+.dl-net { font-size: 11.5px; color: var(--dl-bad); }
+.dl-net::before { content: "● "; }
+.dl-net.is-on { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .dl-netwait { animation: none; } }
