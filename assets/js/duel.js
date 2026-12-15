@@ -49,7 +49,7 @@
   // so an AI turn or lesson script still running for an old duel just stops.
   function pause(ms) {
     var g = S;
-    var t = reduceMotion ? Math.min(ms, 150) : (fast ? ms * 0.45 : ms);
+    var t = S && S.sim ? 0 : reduceMotion ? Math.min(ms, 150) : (fast ? ms * 0.45 : ms);
     return new Promise(function (r) { setTimeout(function () { if (S === g) r(); }, t); });
   }
 
@@ -115,7 +115,7 @@
     breaker: { k: 'jebakan', fx: 'breaker', n: ['Circuit Breaker', 'Circuit Breaker'], d: ['Saat unit lawan menyerang: ubah semua unit lawan yang posisi serang jadi posisi bertahan.', 'When an opponent\'s unit attacks: switch all of their attack-position units to defense position.'] }
   };
   // Added in the "more cards" update (Dec 2026).
-  C.lograt = { k: 'unit', lv: 1, atk: 500, def: 400, n: ['Tikus Log', 'Log Rat'], tr: 'destroy', e: ['Saat hancur: ambil 1 kartu dari deck.', 'When destroyed: draw 1 card.'], f: ['Menggerogoti disk sedikit demi sedikit sampai ada yang sadar.', 'Nibbles away at the disk until someone finally notices.'] };
+  C.lograt = { k: 'unit', lv: 1, atk: 700, def: 500, n: ['Tikus Log', 'Log Rat'], tr: 'destroy', e: ['Saat hancur: ambil 1 kartu dari deck.', 'When destroyed: draw 1 card.'], f: ['Menggerogoti disk sedikit demi sedikit sampai ada yang sadar.', 'Nibbles away at the disk until someone finally notices.'] };
   C.canary = { k: 'unit', lv: 2, atk: 600, def: 700, n: ['Burung Canary', 'Canary Bird'], tr: 'summon', e: ['Saat di-summon: kamu dapat 500 LP.', 'When summoned: gain 500 LP.'], f: ['Rilis duluan ke 5% pengguna. Kalau dia masih berkicau, aman.', 'Ships first to 5% of users. If it keeps singing, you\'re safe.'] };
   C.sidecar = { k: 'unit', lv: 3, atk: 1200, def: 1600, n: ['Sidecar', 'Sidecar'], f: ['Selalu menempel di samping, mencatat semua yang lewat.', 'Always riding alongside, logging everything that passes.'] };
   C.pod = { k: 'unit', lv: 4, atk: 1500, def: 1500, n: ['Pod Kembar', 'Twin Pod'], f: ['Satu mati, satu lagi langsung dijadwalkan ulang.', 'When one dies, the other is rescheduled right away.'] };
@@ -125,7 +125,7 @@
   C.mainframe = { k: 'unit', lv: 8, atk: 2800, def: 3000, n: ['Leviathan Mainframe', 'Mainframe Leviathan'], f: ['Sudah jalan sejak 1987 dan menolak dipensiunkan.', 'Running since 1987 and refusing to retire.'] };
   C.snapshot = { k: 'skrip', fx: 'snapshot', n: ['Snapshot', 'Snapshot'], d: ['Tambah 500 LP kamu, lalu ambil 1 kartu.', 'Gain 500 LP, then draw 1 card.'] };
   C.autoscale = { k: 'skrip', fx: 'autoscale', n: ['Autoscale', 'Autoscale'], d: ['Semua unit kamu yang terbuka ATK +500 sampai akhir giliran ini.', 'All of your face-up units gain 500 ATK until the end of this turn.'] };
-  C.kill9 = { k: 'skrip', fx: 'kill9', n: ['kill -9', 'kill -9'], d: ['Pilih 1 unit lawan yang terbuka dengan ATK 1500 atau kurang, hancurkan.', 'Choose 1 face-up opponent unit with 1500 ATK or less and destroy it.'] };
+  C.kill9 = { k: 'skrip', fx: 'kill9', n: ['kill -9', 'kill -9'], d: ['Pilih 1 unit lawan yang terbuka dengan ATK 1800 atau kurang, hancurkan.', 'Choose 1 face-up opponent unit with 1800 ATK or less and destroy it.'] };
   C.ratelimit = { k: 'jebakan', fx: 'ratelimit', n: ['Rate Limit', 'Rate Limit'], d: ['Saat unit lawan menyerang: batalkan serangan itu dan ubah unit penyerang ke posisi bertahan.', 'When an opponent\'s unit attacks: cancel that attack and switch the attacker to defense position.'] };
   var DECK = ['cron', 'cron', 'ping', 'ping', 'zombie', 'cache', 'cache', 'portguard', 'portguard', 'golem', 'golem',
     'hawk', 'hawk', 'patch', 'patch', 'lb', 'lb', 'shell', 'titan', 'kernel',
@@ -207,7 +207,7 @@
     S.pend = null;
     log(why === 'deck' ? tr(who(pi) + ' harus draw tapi deck habis.', who(pi) + ' had to draw from an empty deck.') :
       tr('LP ' + who(pi) + ' habis.', who(pi) + ' ran out of LP.'), pi);
-    if (S.mode === 'duel' || S.mode === 'online') {
+    if ((S.mode === 'duel' && !S.sim) || S.mode === 'online') {
       var key = S.mode === 'online' ? 'ostats' : 'stats';
       var st = store.get(key, { w: 0, l: 0 });
       if (S.over.win === 0) st.w++; else st.l++;
@@ -322,7 +322,7 @@
       case 'clearcache': return count(O.sz) ? '' : tr('Lawan ga punya kartu tertutup di zona skrip/jebakan.', 'Your opponent has no face-down script/trap cards.');
       case 'snapshot': return P.deck.length ? '' : tr('Deck kamu sudah habis.', 'Your deck is empty.');
       case 'autoscale': return P.mz.some(function (m) { return m && m.face; }) ? '' : tr('Kamu butuh unit terbuka di field.', 'You need a face-up unit on the field.');
-      case 'kill9': return O.mz.some(function (m) { return m && m.face && atkOf(m) <= 1500; }) ? '' : tr('Lawan ga punya unit terbuka dengan ATK 1500 atau kurang.', 'Your opponent has no face-up unit with 1500 ATK or less.');
+      case 'kill9': return O.mz.some(function (m) { return m && m.face && atkOf(m) <= 1800; }) ? '' : tr('Lawan ga punya unit terbuka dengan ATK 1800 atau kurang.', 'Your opponent has no face-up unit with 1800 ATK or less.');
       case 'restore':
         if (P.mz.indexOf(null) < 0) return tr('Zona unit penuh.', 'Your unit zones are full.');
         return P.gy.some(function (g) { return C[g.id].k === 'unit'; }) ? '' : tr('Belum ada unit di Graveyard kamu.', 'No units in your Graveyard yet.');
@@ -333,7 +333,7 @@
   function validTarget(pi, fx, tp, z, i) {
     var P = S.p[tp], c;
     if (fx === 'rollback') return tp !== pi && z === 'm' && !!P.mz[i];
-    if (fx === 'kill9') return tp !== pi && z === 'm' && !!P.mz[i] && P.mz[i].face && atkOf(P.mz[i]) <= 1500;
+    if (fx === 'kill9') return tp !== pi && z === 'm' && !!P.mz[i] && P.mz[i].face && atkOf(P.mz[i]) <= 1800;
     if (fx === 'overclock') return tp === pi && z === 'm' && !!P.mz[i] && P.mz[i].face;
     if (fx === 'clearcache') return tp !== pi && z === 's' && !!P.sz[i];
     if (fx === 'restore') { c = S.p[pi].gy[i]; return tp === pi && z === 'g' && !!c && C[c.id].k === 'unit'; }
@@ -416,25 +416,11 @@
       log(tr('Semua unit posisi serang ' + who(ap) + ' pindah ke posisi bertahan.', 'All of ' + (ap ? oppPoss() : 'your') + ' attack-position units switch to defense.'), d);
     }
   }
-  function aiTrapPick(list, ai, ti) {
-    var A = S.p[0].mz[ai], atk = atkOf(A), D = S.p[1];
-    var bad;
-    if (ti < 0) bad = atk >= 1000;
-    else {
-      var T = D.mz[ti];
-      bad = T.pos === 'atk' ? atk >= atkOf(T) : atk > C[T.id].def;
-    }
-    if (!bad) return -1;
-    var pref = ['honeypot', 'ratelimit', 'breaker', 'firewall'];
-    for (var k = 0; k < pref.length; k++) {
-      for (var j = 0; j < list.length; j++) if (D.sz[list[j]].id === pref[k]) return list[j];
-    }
-    return -1;
-  }
   function askTrap(d, ai, ti) {
     var list = trapList(d);
     if (!list.length) return Promise.resolve(-1);
-    if (d === 1) return online() ? take('trap').then(function (m) { return m.si; }) : Promise.resolve(aiTrapPick(list, ai, ti));
+    if (d === 1) return online() ? take('trap').then(function (m) { return m.si; }) : Promise.resolve(aiTrapPick(list, ai, ti, 1));
+    if (S.sim) return Promise.resolve(aiTrapPick(list, ai, ti, 0));
     return new Promise(function (res) { S.pend = { k: 'trap', list: list, ai: ai, ti: ti, res: res }; render(); });
   }
   async function attack(pi, ai, ti) {
@@ -508,7 +494,10 @@
     S.phase = 'end';
     S.sel = null; S.pend = null;
     while (P.hand.length > HAND_MAX && !S.over) {
-      if (pi === 0) {
+      if (pi === 0 && S.sim) {
+        var sc = P.hand.splice(aiDiscardPick(0), 1)[0];
+        toGy(0, sc);
+      } else if (pi === 0) {
         await new Promise(function (res) { S.pend = { k: 'discard', res: res }; render(); });
       } else if (online()) {
         var dm = await take('discard');
@@ -516,7 +505,7 @@
         toGy(1, dc);
         log(tr('Lawan membuang ' + name(dc.id) + ' (batas tangan ' + HAND_MAX + ').', 'Your opponent discards ' + name(dc.id) + ' (hand limit ' + HAND_MAX + ').'), 1);
       } else {
-        var idx = aiDiscardPick();
+        var idx = aiDiscardPick(1);
         var c = P.hand.splice(idx, 1)[0];
         toGy(1, c);
         log(tr('AI membuang 1 kartu (batas tangan ' + HAND_MAX + ').', 'AI discards 1 card (hand limit ' + HAND_MAX + ').'), 1);
@@ -526,135 +515,229 @@
     if (S.over) { render(); return; }
     startTurn(1 - pi);
     render();
-    if (!S.over && S.cur === 1 && S.mode === 'duel') await aiTurn();
+    if (!S.over && S.mode === 'duel' && (S.cur === 1 || S.sim)) await aiTurn(S.cur);
   }
 
   // ---------- AI ----------
+  // Each duel the AI picks a play style, so it doesn't play the same way
+  // every time. All AI moves go through the same rule checks as the
+  // player's (summonReason, spellReason, posReason, atkReason) and it never
+  // looks at face-down cards. Written for any seat (me = 0 or 1) so the
+  // automated balance check can let two AIs play each other.
+  var STYLES = {
+    agresif: { n: ['Agresif', 'Aggressive'], d: ['suka menyerang duluan dan memakai jebakan dengan cepat', 'loves to strike first and springs traps quickly'], aggr: 0.9, careful: 0.2, noise: 250 },
+    bertahan: { n: ['Bertahan', 'Defensive'], d: ['main aman, rajin set unit, dan menyimpan jebakan untuk serangan besar', 'plays it safe, sets units, and saves traps for big attacks'], aggr: 0.35, careful: 0.85, noise: 200 },
+    licik: { n: ['Licik', 'Tricky'], d: ['memancing jebakanmu dengan unit kecil dan membersihkan kartu tertutupmu dulu', 'baits your traps with small units and clears your face-down cards first'], aggr: 0.6, careful: 0.6, noise: 350 }
+  };
+  function pickStyle() { var k = Object.keys(STYLES); return k[Math.floor(Math.random() * k.length)]; }
+  function sty(me) { return STYLES[(S.ai && S.ai[me]) || 'agresif']; }
+  function jitter(me) { return (Math.random() - 0.5) * 2 * sty(me).noise; }
   function threatAtk(pi) {
+    var best = 0;
+    S.p[pi].mz.forEach(function (m) { if (m && m.face && m.pos === 'atk') best = Math.max(best, atkOf(m)); });
+    return best;
+  }
+  function anyThreat(pi) {
     var best = 0;
     S.p[pi].mz.forEach(function (m) { if (m && m.face) best = Math.max(best, atkOf(m)); });
     return best;
   }
-  function aiDiscardPick() {
-    var P = S.p[1], best = 0, bv = Infinity;
-    P.hand.forEach(function (c, i) {
-      var d = C[c.id], v = d.k === 'unit' ? d.atk : 1500;
-      if (v < bv) { bv = v; best = i; }
-    });
+  // rough worth of a card in hand, used for discards
+  function cardWorth(id) {
+    var d = C[id];
+    if (d.k === 'unit') return d.atk + (d.e ? 300 : 0) - (tribNeed(d.lv) ? 400 : 0);
+    return { rollback: 2600, honeypot: 2400, restore: 2000, firewall: 2000, kill9: 1900, pull: 1800, overclock: 1700, ratelimit: 1700, breaker: 1600, clearcache: 1500, autoscale: 1400, snapshot: 1300, hotfix: 1100 }[id] || 1200;
+  }
+  function aiDiscardPick(me) {
+    var P = S.p[me == null ? 1 : me], best = 0, bv = Infinity;
+    P.hand.forEach(function (c, i) { var v = cardWorth(c.id); if (v < bv) { bv = v; best = i; } });
     return best;
   }
-  function aiPickTarget(atk) {
-    var O = S.p[0], any = false, best = null, bv = -1;
+  // Best target for an attacker with this ATK: -1 = direct attack, null = don't attack.
+  function aiPickTarget(atk, me) {
+    me = me == null ? 1 : me;
+    var O = S.p[1 - me], any = false, best = null, bv = -Infinity, st = sty(me);
     O.mz.forEach(function (m, i) {
       if (!m) return;
       any = true;
       var v;
-      if (!m.face) { if (atk >= 1600) v = 400; }
-      else if (m.pos === 'atk') { if (atk > atkOf(m)) v = atkOf(m) + 200; }
-      else if (atk > C[m.id].def) v = C[m.id].def / 2;
+      if (!m.face) { if (atk >= 1900 - st.aggr * 500) v = 500 - st.careful * 200; }
+      else if (m.pos === 'atk') { var a = atkOf(m); if (atk > a) v = a + 300 + (atk - a) * 0.3; else if (atk === a && st.aggr > 0.8 && a >= 1800) v = 200; }
+      else if (atk > C[m.id].def) v = 300 + C[m.id].atk * 0.4;
       if (v !== undefined && v > bv) { bv = v; best = i; }
     });
     return any ? best : -1;
   }
-  function aiHand(id) { var h = S.p[1].hand; for (var i = 0; i < h.length; i++) if (h[i].id === id) return h[i]; return null; }
+  function aiHand(id, me) { var h = S.p[me == null ? 1 : me].hand; for (var i = 0; i < h.length; i++) if (h[i].id === id) return h[i]; return null; }
   async function aiStep(fn) { fn(); render(); await pause(750); }
+  // Damage this side could deal directly right now (opponent has no units).
+  function directPotential(me, extra) {
+    var sum = 0;
+    S.p[me].mz.forEach(function (m) { if (m && m.face && m.pos === 'atk') sum += (atkOf(m) + (extra || 0)) * (C[m.id].tr === 'double' ? 2 : 1); });
+    return ev('incident') ? sum * 2 : sum;
+  }
+  function summonValue(me, id) {
+    var d = C[id], O = S.p[1 - me], P = S.p[me], v = d.atk;
+    if (id === 'cron') v += 500;
+    if (id === 'canary') v += 300;
+    if (id === 'ping' && O.mz.some(function (m) { return m && !m.face; })) v += 400;
+    if (id === 'cache' && P.gy.some(function (g) { return C[g.id].k === 'skrip'; })) v += 600;
+    if (id === 'shell' && count(O.sz)) v += 700;
+    if (id === 'titan' && O.mz.some(function (m) { return m && m.face && m.pos === 'atk'; })) v += 700;
+    if (id === 'kernel') v += 600;
+    return v + jitter(me);
+  }
 
-  async function aiMain() {
-    var P = S.p[1], O = S.p[0], c, k;
-    // scripts
-    if ((c = aiHand('pull')) && !spellReason(1, c) && P.deck.length > 4) await aiStep(function () { useSpell(1, c.uid); });
-    if ((c = aiHand('hotfix')) && !spellReason(1, c) && P.lp <= 7000) await aiStep(function () { useSpell(1, c.uid); });
-    if ((c = aiHand('snapshot')) && !spellReason(1, c) && P.deck.length > 3) await aiStep(function () { useSpell(1, c.uid); });
-    if ((c = aiHand('kill9')) && !spellReason(1, c)) {
+  async function aiMain(me) {
+    me = me == null ? 1 : me;
+    var op = 1 - me, P = S.p[me], O = S.p[op], st = sty(me), c, k;
+    var use = function (cc, tg) { return aiStep(function () { useSpell(me, cc.uid, tg); }); };
+    // card advantage first
+    if ((c = aiHand('pull', me)) && !spellReason(me, c) && P.deck.length > 6) await use(c);
+    if ((c = aiHand('snapshot', me)) && !spellReason(me, c) && P.deck.length > 5) await use(c);
+    if ((c = aiHand('hotfix', me)) && !spellReason(me, c) && P.lp <= 7500 - st.aggr * 1500) await use(c);
+    // removal: hit the biggest threat, or anything blocking lethal
+    var myBest = anyThreat(me);
+    if ((c = aiHand('kill9', me)) && !spellReason(me, c)) {
       var ki = -1, ka = -1;
-      O.mz.forEach(function (m, i) { if (m && m.face && atkOf(m) <= 1500 && atkOf(m) > ka) { ka = atkOf(m); ki = i; } });
-      if (ki >= 0) await aiStep(function () { useSpell(1, c.uid, { p: 0, z: 'm', i: ki }); });
+      O.mz.forEach(function (m, i) { if (m && m.face && atkOf(m) <= 1800 && atkOf(m) > ka) { ka = atkOf(m); ki = i; } });
+      if (ki >= 0 && (ka >= 1000 || st.aggr > 0.8)) await use(c, { p: op, z: 'm', i: ki });
     }
-    if ((c = aiHand('rollback')) && !spellReason(1, c)) {
+    if ((c = aiHand('rollback', me)) && !spellReason(me, c)) {
       var ti = -1, tv = -1;
-      O.mz.forEach(function (m, i) { if (!m) return; var v = m.face ? Math.max(atkOf(m), C[m.id].def) : 1500; if (v > tv) { tv = v; ti = i; } });
-      if (tv >= 1600 || tv > threatAtk(1)) await aiStep(function () { useSpell(1, c.uid, { p: 0, z: 'm', i: ti }); });
+      O.mz.forEach(function (m, i) { if (!m) return; var v = m.face ? Math.max(atkOf(m), C[m.id].def) + (C[m.id].e ? 300 : 0) : 1400; if (v > tv) { tv = v; ti = i; } });
+      var lethalAfter = count(O.mz) === 1 && directPotential(me) >= O.lp;
+      if (ti >= 0 && (lethalAfter || tv > myBest || tv >= 2400 - st.aggr * 600)) await use(c, { p: op, z: 'm', i: ti });
     }
-    if ((c = aiHand('restore')) && !spellReason(1, c)) {
+    if ((c = aiHand('restore', me)) && !spellReason(me, c)) {
       var gi = -1, ga = 0;
       P.gy.forEach(function (g, i) { if (C[g.id].k === 'unit' && C[g.id].atk > ga) { ga = C[g.id].atk; gi = i; } });
-      if (ga >= 1500) await aiStep(function () { useSpell(1, c.uid, { p: 1, z: 'g', i: gi }); });
-    }
-    if ((c = aiHand('clearcache')) && !spellReason(1, c) && count(P.mz)) {
-      var si = O.sz.findIndex(function (s) { return !!s; });
-      await aiStep(function () { useSpell(1, c.uid, { p: 0, z: 's', i: si }); });
+      if (ga >= 1500) await use(c, { p: me, z: 'g', i: gi });
     }
     // summon (twice in rush hour)
     for (var round = 0; round < 2 && (P.ns || 0) < nsMax(); round++) {
       var mine = [];
-      P.mz.forEach(function (m, i) { if (m) mine.push({ i: i, m: m, atk: atkOf(m) }); });
-      mine.sort(function (a, b) { return a.atk - b.atk; });
+      P.mz.forEach(function (m, i) { if (m) mine.push({ i: i, m: m, v: (m.face ? atkOf(m) : 1000) + (C[m.id].e ? 200 : 0) }); });
+      mine.sort(function (a, b) { return a.v - b.v; });
       var best = null;
       P.hand.forEach(function (h) {
         var d = C[h.id];
-        if (d.k !== 'unit' || summonReason(1, h)) return;
+        if (d.k !== 'unit' || summonReason(me, h)) return;
         var need = tribNeed(d.lv);
-        if (mine.length < need || (!need && P.mz.indexOf(null) < 0)) return;
         var fod = mine.slice(0, need), cost = 0;
-        fod.forEach(function (f) { cost += f.atk; });
-        if (need && cost >= d.atk * 0.75) return;
-        var val = d.atk - cost * 0.6;
+        fod.forEach(function (f) { cost += f.v; });
+        if (need && cost >= d.atk * 0.8) return;
+        var val = summonValue(me, h.id) - cost * 0.7;
         if (!best || val > best.val) best = { h: h, val: val, fod: fod };
       });
-      if (best) {
-        var bd = C[best.h.id], threat = threatAtk(0);
-        var set = !best.fod.length && threat >= bd.atk;
-        await aiStep(function () { doSummon(1, best.h.uid, set, best.fod.map(function (f) { return f.m.uid; })); });
-      } else break;
+      if (!best) break;
+      var bd = C[best.h.id], threat = threatAtk(op);
+      // set face-down when it would just get run over, more often when careful
+      var weak = bd.atk + st.aggr * 400 < threat;
+      var set = !best.fod.length && !C[best.h.id].tr && weak && (bd.def >= threat - 200 || st.careful > 0.5 || bd.def > bd.atk);
+      if (C[best.h.id].tr === 'summon' && weak && st.careful > 0.7 && bd.def > bd.atk) set = true;
+      await aiStep(function () { doSummon(me, best.h.uid, set, best.fod.map(function (f) { return f.m.uid; })); });
     }
-    // traps
-    for (k = P.hand.length - 1; k >= 0; k--) {
-      c = P.hand[k];
-      if (C[c.id].k === 'jebakan' && P.sz.indexOf(null) >= 0) { var cc = c; await aiStep(function () { doSetST(1, cc.uid); }); }
+    // clear face-down cards before attacking (tricky style always does)
+    if ((c = aiHand('clearcache', me)) && !spellReason(me, c) && (count(P.mz) || st === STYLES.licik)) {
+      var si = O.sz.findIndex(function (s) { return !!s; });
+      await use(c, { p: op, z: 's', i: si });
     }
-    // positions
-    var thr = threatAtk(0);
+    // traps go face-down; careful styles keep one card back for later turns
+    var traps = P.hand.filter(function (h) { return C[h.id].k === 'jebakan'; });
+    traps.forEach(function () {});
+    for (k = 0; k < traps.length; k++) {
+      if (setReason(me)) break;
+      if (k > 0 && st.careful > 0.8 && count(P.sz) >= 2) break;
+      var tc = traps[k];
+      await aiStep(function () { doSetST(me, tc.uid); });
+    }
+    // positions: hide weak units in defense, flip or switch strong ones back
+    var thr = threatAtk(op);
     for (k = 0; k < ZONES; k++) {
       var m = P.mz[k];
-      if (!m || posReason(1, k)) continue;
-      if (m.face && m.pos === 'atk' && atkOf(m) < thr && C[m.id].def > atkOf(m)) { var kk = k; await aiStep(function () { doPos(1, kk); }); }
-      else if (m.pos === 'def' && atkOf(m) > thr && atkOf(m) >= 1200) { var k2 = k; await aiStep(function () { doPos(1, k2); }); }
+      if (!m || posReason(me, k)) continue;
+      var a = atkOf(m), df = C[m.id].def, kk = k;
+      if (m.face && m.pos === 'atk' && a < thr - st.aggr * 300 && df > a) await aiStep(function () { doPos(me, kk); });
+      else if (m.pos === 'def' && (a > thr || (!count(O.mz) && a >= 1000)) && (a >= 1200 || st.aggr > 0.8) && (!m.face || a > df || st.aggr > 0.5)) await aiStep(function () { doPos(me, kk); });
     }
-    // overclock when it wins a fight or adds a lot of direct damage
-    if ((c = aiHand('overclock')) && !spellReason(1, c) && S.turn > 1) {
-      var pickI = -1;
-      P.mz.forEach(function (m, i) {
-        if (pickI >= 0 || !m || !m.face || m.pos !== 'atk' || m.t === S.turn && false) return;
-        var now = aiPickTarget(atkOf(m)), boosted = aiPickTarget(atkOf(m) + 1000);
-        if (now === -1 || (now === null && boosted !== null)) pickI = i;
+    if (S.turn <= 1) return;
+    // boosts: use them for lethal, or when they turn a lost fight into a win
+    var lethalNow = !count(O.mz) && directPotential(me) >= O.lp;
+    if (!lethalNow && (c = aiHand('autoscale', me)) && !spellReason(me, c)) {
+      var ready = P.mz.filter(function (x) { return x && x.face && x.pos === 'atk' && !x.att; });
+      var gains = ready.filter(function (x) { return aiPickTarget(atkOf(x), me) === null && aiPickTarget(atkOf(x) + 500, me) !== null; }).length;
+      if ((!count(O.mz) && directPotential(me, 500) >= O.lp) || gains >= 1 && ready.length >= 2 || ready.length >= 3) await use(c);
+    }
+    lethalNow = !count(O.mz) && directPotential(me) >= O.lp;
+    if (!lethalNow && (c = aiHand('overclock', me)) && !spellReason(me, c)) {
+      var pickI = -1, pv = -1;
+      P.mz.forEach(function (x, i) {
+        if (!x || !x.face || x.pos !== 'atk' || x.att) return;
+        var now = aiPickTarget(atkOf(x), me), boosted = aiPickTarget(atkOf(x) + 1000, me);
+        var v = (now === -1 ? 600 : 0) + (now === null && boosted !== null ? 1000 : 0) + (!count(O.mz) && directPotential(me, 0) + 1000 >= O.lp ? 3000 : 0);
+        if (v > pv && v > 0) { pv = v; pickI = i; }
       });
-      if (pickI >= 0) await aiStep(function () { useSpell(1, c.uid, { p: 1, z: 'm', i: pickI }); });
+      if (pickI >= 0 && (pv >= 1000 || st.aggr > 0.5)) await use(c, { p: me, z: 'm', i: pickI });
     }
   }
-  async function aiBattle() {
-    var P = S.p[1];
+  async function aiBattle(me) {
+    me = me == null ? 1 : me;
+    var P = S.p[me], O = S.p[1 - me], st = sty(me);
     var order = [];
     P.mz.forEach(function (m, i) { if (m) order.push(i); });
-    order.sort(function (a, b) { return atkOf(P.mz[b]) - atkOf(P.mz[a]); });
+    // with face-down cards waiting, tricky/careful AIs lead with their weakest unit as bait
+    var bait = count(O.sz) > 0 && st.careful >= 0.6 && !( !count(O.mz) && directPotential(me) >= O.lp);
+    order.sort(function (a, b) { return bait ? atkOf(P.mz[a]) - atkOf(P.mz[b]) : atkOf(P.mz[b]) - atkOf(P.mz[a]); });
     for (var k = 0; k < order.length; k++) {
       if (S.over || S.battleOver) break;
       var i = order[k], m = P.mz[i];
-      while (m && !atkReason(1, i) && !S.over && !S.battleOver) {
-        var t = aiPickTarget(atkOf(m));
+      while (m && !atkReason(me, i) && !S.over && !S.battleOver) {
+        var t = aiPickTarget(atkOf(m), me);
         if (t === null) break;
-        await attack(1, i, t);
+        await attack(me, i, t);
         m = P.mz[i];
       }
     }
   }
-  async function aiTurn() {
+  // Trap choice when the other side attacks; d is the defender.
+  function aiTrapPick(list, ai, ti, d) {
+    d = d == null ? 1 : d;
+    var ap = 1 - d, A = S.p[ap].mz[ai], atk = atkOf(A), D = S.p[d], st = sty(d);
+    var lethal = ti < 0 && (ev('incident') ? atk * 2 : atk) >= D.lp;
+    var loss = 0;
+    if (ti < 0) loss = atk;
+    else {
+      var T = D.mz[ti];
+      if (T.pos === 'atk') loss = atk > atkOf(T) ? atkOf(T) + (atk - atkOf(T)) : (atk === atkOf(T) ? atkOf(T) / 2 : 0);
+      else if (atk > C[T.id].def) loss = C[T.id].atk * 0.6 + (A.id === 'hawk' ? atk - C[T.id].def : 0);
+    }
+    var attackers = S.p[ap].mz.filter(function (m) { return m && m.face && m.pos === 'atk' && (m.an || 0) < maxAttacks(m); }).length;
+    var bar = lethal ? 0 : (900 + st.careful * 900 - st.aggr * 400);
+    if (loss < bar) return -1;
+    var best = -1, bv = -1;
+    list.forEach(function (si) {
+      var id = D.sz[si].id, v = 0;
+      if (id === 'honeypot') v = atk + (C[A.id].e ? 300 : 0);
+      else if (id === 'firewall') v = loss + (attackers - 1) * 700;
+      else if (id === 'breaker') v = attackers >= 2 ? loss + attackers * 500 : loss * 0.6;
+      else if (id === 'ratelimit') v = loss * 0.9 + 200;
+      // careful AIs keep the strongest trap for a bigger attacker
+      if (id === 'honeypot' && !lethal && atk < 1700 && st.careful > 0.7) v *= 0.4;
+      v += jitter(d) * 0.5;
+      if (v > bv) { bv = v; best = si; }
+    });
+    return best;
+  }
+  async function aiTurn(me) {
+    me = me == null ? 1 : me;
     S.busy = true;
     render();
     await pause(700);
-    if (!S.over) await aiMain();
+    if (!S.over) await aiMain(me);
     if (!S.over && S.turn > 1) {
       setPhase('battle'); render(); await pause(500);
-      await aiBattle();
+      await aiBattle(me);
     }
     if (!S.over) { setPhase('main2'); render(); await pause(400); }
     S.busy = false;
@@ -829,18 +912,21 @@
     S.p[1].deck = shuffle(DECK).map(inst);
     draw(0, 5); draw(1, 5);
     var first = Math.random() < 0.5 ? 0 : 1;
+    S.ai = [pickStyle(), pickStyle()];
     log(first === 0 ? tr('Lempar koin: kamu jalan duluan.', 'Coin toss: you go first.') : tr('Lempar koin: AI jalan duluan.', 'Coin toss: the AI goes first.'));
+    var sy = STYLES[S.ai[1]];
+    log('🤖 ' + tr('Gaya AI duel ini: ', 'AI style this duel: ') + L(sy.n) + ' (' + L(sy.d) + ').', 1);
     view = 'game';
     startTurn(first);
     render();
     scrollTop();
-    if (first === 1) aiTurn();
+    if (first === 1) aiTurn(1);
   }
 
   // ---------- online (peer-to-peer) ----------
   // Lockstep: a seed from the host shuffles both decks and drives every
   // random roll, and each side replays the other's actions as player 1.
-  var PROTO = 3;
+  var PROTO = 4;
   var ROOM_PREFIX = 'rifkiaz-stackduel-';
   var CODE_CH = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
   var net = null;
@@ -1127,7 +1213,7 @@
   function sideHTML(p) {
     var P = S.p[p], pct = Math.max(0, Math.min(100, P.lp / START_LP * 100));
     return '<div class="dl-side ' + (p ? 'op' : 'me') + (S.cur === p && !S.over ? ' is-turn' : '') + '">' +
-      '<span class="dl-who">' + (p ? oppLow() : tr('kamu', 'you')) + '</span>' +
+      '<span class="dl-who">' + (p ? oppLow() : tr('kamu', 'you')) + (p && S.mode === 'duel' && S.ai ? ' <small class="dl-style" title="' + esc(L(STYLES[S.ai[1]].d)) + '">' + esc(L(STYLES[S.ai[1]].n).toLowerCase()) + '</small>' : '') + '</span>' +
       '<div class="dl-lp" data-p="' + p + '"><span>LP <b>' + P.lp + '</b></span><i style="width:' + pct + '%"></i></div>' +
       '<span class="dl-pile" title="deck">' + tr('deck ', 'deck ') + P.deck.length + '</span>' +
       (p ? '<span class="dl-pile">' + tr('tangan ', 'hand ') + P.hand.length + '</span>' : '') +
@@ -1190,7 +1276,7 @@
     if (pd) {
       if (pd.k === 'trib') h = '<p class="dl-ask">' + tr('Pilih ' + pd.need + ' unit kamu di field sebagai tumbal (' + pd.chosen.length + '/' + pd.need + ').', 'Choose ' + pd.need + ' of your units on the field as tributes (' + pd.chosen.length + '/' + pd.need + ').') + '</p>' + btn('cancel', tr('batal', 'cancel'));
       else if (pd.k === 'target') {
-        var tx = { rollback: tr('Pilih unit lawan yang mau dihancurkan.', 'Choose the opponent\'s unit to destroy.'), overclock: tr('Pilih unit kamu yang terbuka.', 'Choose one of your face-up units.'), clearcache: tr('Pilih kartu tertutup lawan di zona skrip/jebakan.', 'Choose a face-down card in the opponent\'s script/trap zone.'), restore: tr('Pilih unit di Graveyard kamu:', 'Choose a unit from your Graveyard:'), kill9: tr('Pilih unit lawan yang terbuka dengan ATK 1500 atau kurang.', 'Choose a face-up opponent unit with 1500 ATK or less.') }[pd.fx];
+        var tx = { rollback: tr('Pilih unit lawan yang mau dihancurkan.', 'Choose the opponent\'s unit to destroy.'), overclock: tr('Pilih unit kamu yang terbuka.', 'Choose one of your face-up units.'), clearcache: tr('Pilih kartu tertutup lawan di zona skrip/jebakan.', 'Choose a face-down card in the opponent\'s script/trap zone.'), restore: tr('Pilih unit di Graveyard kamu:', 'Choose a unit from your Graveyard:'), kill9: tr('Pilih unit lawan yang terbuka dengan ATK 1800 atau kurang.', 'Choose a face-up opponent unit with 1800 ATK or less.') }[pd.fx];
         h = '<p class="dl-ask">' + tx + '</p>';
         if (pd.fx === 'restore') {
           h += '<div class="dl-list">' + S.p[0].gy.map(function (g, i) { return C[g.id].k === 'unit' ? '<button type="button" data-act="gypick" data-i="' + i + '">' + esc(name(g.id)) + ' <small>ATK ' + C[g.id].atk + '</small></button>' : ''; }).join('') + '</div>';
@@ -1670,7 +1756,20 @@
   window.addEventListener('pagehide', function () { if (net && net.open) send({ t: 'bye' }); });
 
   // test hook (used by the automated check, harmless otherwise)
-  window.StackDuel = { state: function () { return S; }, net: function () { return net; } };
+  window.StackDuel = {
+    state: function () { return S; }, net: function () { return net; },
+    // AI vs AI for the balance check: resolves with { win, turn, first, styles }.
+    sim: function (styles) {
+      return new Promise(function (res) {
+        startDuel();
+        S.sim = true; S.p[0].lp = START_LP;
+        if (styles) S.ai = styles.slice();
+        var first = S.cur, g = S;
+        var iv = setInterval(function () { if (S !== g) { clearInterval(iv); return; } if (S.over || S.turn > 200) { clearInterval(iv); res({ win: S.over ? S.over.win : -1, why: S.over && S.over.why, turn: S.turn, first: first, styles: S.ai }); } }, 5);
+        if (first === 0) aiTurn(0);
+      });
+    }
+  };
 
   var hashRoom = /[#&]room=([A-Za-z0-9]{5})/.exec(location.hash);
   if (hashRoom) {
