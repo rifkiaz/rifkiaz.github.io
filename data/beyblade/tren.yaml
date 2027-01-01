@@ -6,57 +6,58 @@
 # Sejak 15 November 2026 dihitung dari deck juara 1 BEYWATCH.GG (bukan peringkat
 # BBXHub): daftar turnamen BBXHub sempat salah tanggal (event Januari tercatat
 # November), jadi peringkat mingguannya tidak bisa dipakai. Minggu pembanding:
-# 29 November–5 Desember. Urutan yang jumlahnya sama: alfabetis.
+# 14–20 Desember. Urutan yang jumlahnya sama: alfabetis.
 # `combo_juara`: combo yang paling sering ada di deck juara minggu ini.
-periode: "6–12 Desember 2026"
-event: 37
-combo: 122
+periode: "21–27 Desember 2026"
+event: 27
+combo: 88
 sumber:
   nama: BEYWATCH.GG
   url: https://beywatch.gg/tournaments
 blade:
-  - { nama: Shark Scale, combo: "1-70 Low Rush", pakai: 24, naik: 0 }
-  - { nama: Wizard Rod, combo: "1-60 Free Ball", pakai: 20, naik: 0 }
-  - { nama: Glory Valkyrie, combo: "Kick", pakai: 16, naik: 2 }
-  - { nama: Aero Pegasus, combo: "1-50 Rush", pakai: 12, naik: -1 }
-  - { nama: Hells Nether, combo: "Narrow", pakai: 7, naik: 4 }
-  - { nama: Cobalt Dragoon, combo: "9-60 Elevate", pakai: 6, naik: 1 }
-  - { nama: Sieg Superion, combo: "9-60 Hexa", pakai: 6, naik: -3 }
-  - { nama: Knight Shield, combo: "9-60 Free Ball", pakai: 5, naik: 0 }
-  - { nama: Meteor Dragoon, combo: "9-60 Elevate", pakai: 5, naik: -3 }
-  - { nama: Luster Dragoon, combo: "7-60 Rubber Accel", pakai: 4, naik: 8 }
-  - { nama: Phoenix Wing, combo: "7-60 Level", pakai: 2, naik: 9 }
-  - { nama: Scorpio Spear, combo: "9-60 Yielding", pakai: 2, baru: true }
-  - { nama: Silver Wolf, combo: "9-70 Free Ball", pakai: 2, naik: -3 }
-  - { nama: Bullet Griffon, combo: "Point", pakai: 1, baru: true }
-  - { nama: Dran Strike, combo: "6-60 Kick", pakai: 1, baru: true }
-  - { nama: Emperor Blast Wheel, combo: "9-60 Kick", pakai: 1, baru: true }
-  - { nama: Golem Rock, combo: "9-60 Free Ball", pakai: 1, baru: true }
-  - { nama: Hells Scythe, combo: "1-60 Elevate", pakai: 1, naik: -3 }
-  - { nama: Hover Wyvern, combo: "3-60 Jolt", pakai: 1, naik: -3 }
-  - { nama: Knight Mail, combo: "3-70 Ball", pakai: 1, naik: -3 }
-  - { nama: Mummy Curse, combo: "1-60 Wedge", pakai: 1, baru: true }
-  - { nama: Orochi Cluster, combo: "3-60 Narrow", pakai: 1, baru: true }
-  - { nama: Shatter Horus, combo: "1-50 Rubber Accel", pakai: 1, baru: true }
-  - { nama: Tyranno Beat, combo: "9-70 Low Rush", pakai: 1, baru: true }
+  - { nama: Shark Scale, combo: "3-60 Narrow", pakai: 15, naik: 0 }
+  - { nama: Wizard Rod, combo: "1-60 Hexa", pakai: 11, naik: 0 }
+  - { nama: Glory Valkyrie, combo: "Kick", pakai: 8, naik: 2 }
+  - { nama: Aero Pegasus, combo: "1-50 Rush", pakai: 7, naik: -1 }
+  - { nama: Sieg Superion, combo: "1-60 Hexa", pakai: 7, naik: -1 }
+  - { nama: Meteor Dragoon, combo: "7-70 Level", pakai: 5, naik: 6 }
+  - { nama: Cobalt Dragoon, combo: "5-60 Elevate", pakai: 3, naik: -1 }
+  - { nama: Dran Strike, combo: "3-60 Kick", pakai: 3, naik: 9 }
+  - { nama: Hells Scythe, combo: "3-60 Narrow", pakai: 3, naik: 2 }
+  - { nama: Bullet Griffon, combo: "Hexa", pakai: 2, naik: 5 }
+  - { nama: Dran Dagger, combo: "9-60 Level", pakai: 2, naik: 5 }
+  - { nama: Emperor Delta Peak Heavy, combo: "9-60 Narrow", pakai: 2, baru: true }
+  - { nama: Hells Nether, combo: "Free Ball", pakai: 2, naik: -4 }
+  - { nama: Hover Wyvern, combo: "1-60 Rush", pakai: 2, naik: 9 }
+  - { nama: Shark Edge, combo: "9-60 Kick", pakai: 2, baru: true }
+  - { nama: Shatter Horus, combo: "9-80 Low Orb", pakai: 2, baru: true }
+  - { nama: Silver Wolf, combo: "9-60 Free Ball", pakai: 2, naik: -4 }
+  - { nama: Valkyrie Delta Weight Heavy, combo: "8-70 Metal Taper", pakai: 2, naik: 11 }
+  - { nama: Valor Bison, combo: "Level", pakai: 2, naik: -5 }
+  - { nama: Crimson Garuda, combo: "3-70 Taper", pakai: 1, baru: true }
+  - { nama: Cutter Shinobi, combo: "Free Ball", pakai: 1, baru: true }
+  - { nama: Emperor Blast Heavy, combo: "9-60 Jolt", pakai: 1, naik: -3 }
+  - { nama: Knight Shield, combo: "1-60 Rush", pakai: 1, naik: -16 }
+  - { nama: Phoenix Wing, combo: "1-50 Metal Taper", pakai: 1, naik: -14 }
+  - { nama: Seize Jaguar, combo: "Wall Wedge", pakai: 1, baru: true }
 ratchet:
-  - { nama: "1-60", pakai: 26 }
-  - { nama: "9-60", pakai: 19 }
+  - { nama: "1-60", pakai: 18 }
   - { nama: "3-60", pakai: 11 }
+  - { nama: "9-60", pakai: 11 }
 bit:
-  - { nama: Free Ball, pakai: 20 }
-  - { nama: Narrow, pakai: 16 }
-  - { nama: Low Rush, pakai: 11 }
-  - { nama: Kick, pakai: 10 }
-  - { nama: Rush, pakai: 10 }
+  - { nama: Free Ball, pakai: 11 }
+  - { nama: Hexa, pakai: 10 }
+  - { nama: Level, pakai: 10 }
+  - { nama: Narrow, pakai: 10 }
+  - { nama: Low Rush, pakai: 8 }
 combo_juara:
   sumber:
     nama: BEYWATCH.GG
     url: https://beywatch.gg/tournaments
-  event: 37
+  event: 27
   daftar:
-    - { nama: Wizard Rod, combo: "1-60 Free Ball", pakai: 9 }
-    - { nama: Wizard Rod, combo: "1-60 Hexa", pakai: 7 }
-    - { nama: Aero Pegasus, combo: "1-50 Rush", pakai: 5 }
-    - { nama: Glory Valkyrie, combo: "Kick", pakai: 4 }
-    - { nama: Glory Valkyrie, combo: "Metal Taper", pakai: 4 }
+    - { nama: Wizard Rod, combo: "1-60 Hexa", pakai: 6 }
+    - { nama: Shark Scale, combo: "3-60 Narrow", pakai: 5 }
+    - { nama: Meteor Dragoon, combo: "7-70 Level", pakai: 3 }
+    - { nama: Shark Scale, combo: "1-70 Low Rush", pakai: 3 }
+    - { nama: Aero Pegasus, combo: "1-50 Rush", pakai: 2 }
